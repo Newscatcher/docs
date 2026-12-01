@@ -52,6 +52,8 @@ Platform. A request with an API key sees only your own items.
   `permission` (`view`, `edit` or `manage`) and who shared it, and when.
   Actions that spend credits, such as running a monitor, stay the owner's: for
   anyone else they get `403` `not_allowed`.
+- To get your own copy of a shared monitor, see
+  [Copy a shared monitor](/agent/monitors#copy-a-shared-monitor).
 - `project_id` on `POST /runs`, `POST /monitors` and `POST /companies/lists`
   puts the new item in a Platform project. On `GET /monitors` and
   `GET /companies/lists`, it lists only that project's items. A request with

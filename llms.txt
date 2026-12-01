@@ -91,6 +91,7 @@ Parameters and response schema of every endpoint, as Markdown.
 - [Get Monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/get-monitor.md): `GET /monitors/{monitor_id}`
 - [Update Monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/update-monitor.md): `PATCH /monitors/{monitor_id}`
 - [Delete Monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/delete-monitor.md): `DELETE /monitors/{monitor_id}`
+- [Copy Monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/copy-monitor.md): `POST /monitors/{monitor_id}/copy`
 - [Run Monitor Now](https://www.newscatcherapi.com/docs/api-reference/monitors/run-monitor-now.md): `POST /monitors/{monitor_id}/run`
 - [Deliver Monitor Webhooks](https://www.newscatcherapi.com/docs/api-reference/monitors/deliver-monitor-webhooks.md): `POST /monitors/{monitor_id}/webhooks/deliver`
 - [Monitor Runs](https://www.newscatcherapi.com/docs/api-reference/monitors/monitor-runs.md): `GET /monitors/{monitor_id}/runs`

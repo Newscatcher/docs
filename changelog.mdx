@@ -3,6 +3,33 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 1, 2026" description="Agent 1.24.3">
+  ## Whole monitor feeds, monitor copies and the free monitor
+
+  - **Free monitor**: a company monitor is no longer your organization's free
+    monitor. The free monitor is now your oldest enabled `fast` event monitor
+    that runs daily or weekly, and every company monitor's updates are
+    charged from its next update. See
+    [Free monitor](/get-started/credits-and-pricing#free-monitor).
+  - **Whole story feed**: `GET /monitors/{monitor_id}/stories` reads the
+    monitor's whole history by default, with no 5,000-story cap. `days` is
+    optional, has no upper limit and only narrows the feed. `truncated` is
+    always `false`. See
+    [Page through the story feed](/agent/monitors#page-through-the-story-feed).
+  - **Run of each story**: each story in the feed has `run_id`, the run of the
+    monitor that showed it, so you can group the feed by run.
+  - **Event monitor rows**: `GET /monitors/{monitor_id}/rows` takes `offset`
+    and returns `total` and `offset`, so you can read every row page by page.
+  - **Copy a monitor**: signed in to the Platform, copy a monitor shared with
+    you with `POST /monitors/{monitor_id}/copy`. The copy keeps what the
+    monitor has shown so far and runs on your credits. See
+    [Copy a shared monitor](/agent/monitors#copy-a-shared-monitor).
+  - **Fixed**: a company monitor's feed now holds only the stories its runs
+    showed, so people it is shared with see what its owner sees.
+  - **Fixed**: people a monitor is shared with can open the run it was made
+    from.
+</Update>
+
 <Update label="November 27, 2026" description="Agent 1.21.0">
   ## Page through a monitor's story feed
 
