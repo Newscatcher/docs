@@ -188,6 +188,15 @@ names are ignored; if none is valid, every toolset loads.
 Tools answer in compact text. Most take `format=json` for machine-readable
 output.
 
+`get_monitor_updates(feed=true)` returns one page of a monitor's feed. It
+says which items of the feed's total it shows and the `offset` of the next
+page; call it again with that `offset` to read the rest. A company monitor's
+story feed covers the monitor's whole history by default; `days` only narrows
+it.
+
+`resend_results` is marked destructive, because a webhook delivery cannot be
+undone. Your client may ask the person to confirm before you call it.
+
 The server also has two guides you can read as resources:
 `newscatcher://guides/query-syntax` and `newscatcher://guides/research-agent`.
 

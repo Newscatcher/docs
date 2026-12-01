@@ -369,6 +369,15 @@ Defaults to know:
   `webhook_ids` to `start_research` or `create_monitor`.
 - `get_monitor` and `get_company_list` take `search`, `limit` and `cursor`
   for long lists.
+- `get_monitor_updates` with `feed=true` shows everything a monitor has
+  found, one page at a time. It says which items of the feed's total it shows
+  and where the next page starts; the assistant passes that as `offset`. A
+  company monitor's story feed covers the monitor's whole history unless you
+  ask for the last few days (`days`). See
+  [Get what a monitor delivered](/agent/monitors#get-what-a-monitor-delivered).
+- `resend_results` is marked as an action that cannot be undone, because a
+  webhook delivery cannot be taken back. Your client may ask you to confirm
+  before the assistant calls it.
 
 The server also has two guides the assistant can read
 (`newscatcher://guides/query-syntax` and
