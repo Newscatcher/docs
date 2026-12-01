@@ -351,7 +351,7 @@ The server has 16 tools in four toolsets.
 | `research` | `cancel_research` | Stops a run | [Runs](/agent/runs) |
 | `research` | `resend_results` | Sends a run's or a monitor run's results to its webhooks again | [Webhooks](/agent/runs#webhooks) |
 | `lists` | `save_company_list`, `get_company_list`, `edit_company_list` | Reusable lists of companies. `get_company_list` finds a list by name or by a company in it | [Company lists](/agent/company-lists) |
-| `monitors` | `create_monitor`, `get_monitor`, `get_monitor_updates`, `update_monitor` | Repeat research on a schedule and read only what is new. `get_monitor` finds a monitor by name or topic and marks your free monitor | [Monitors](/agent/monitors) |
+| `monitors` | `create_monitor`, `get_monitor`, `get_monitor_updates`, `update_monitor` | Repeat research on a schedule and read only what is new. `get_monitor` finds a monitor by name or topic and marks your free monitor. `get_monitor_updates` can page through a monitor's whole feed | [Monitors](/agent/monitors) |
 
 Defaults to know:
 
@@ -369,6 +369,13 @@ Defaults to know:
   `webhook_ids` to `start_research` or `create_monitor`.
 - `get_monitor` and `get_company_list` take `search`, `limit` and `cursor`
   for long lists.
+- `get_monitor_updates` shows what a monitor's latest run delivered. With
+  `feed` set to `true`, it pages through everything the monitor has, newest
+  first: a company monitor's stories or an event monitor's rows. Each page
+  shows 25 items by default (`limit`, up to 200), says which items of the
+  total it shows and gives the `offset` of the next page. A company monitor's
+  feed covers the whole feed unless you set `days`. See
+  [Get what a monitor delivered](/agent/monitors#get-what-a-monitor-delivered).
 
 The server also has two guides the assistant can read
 (`newscatcher://guides/query-syntax` and
