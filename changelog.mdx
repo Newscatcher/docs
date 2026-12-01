@@ -3,6 +3,21 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 1, 2026" description="MCP server 0.5.0">
+  ## Whole monitor feeds in the MCP server
+
+  - **Monitor feeds**: `get_monitor_updates` with `feed=true` pages through
+    everything a monitor has found. A company monitor's story feed covers its
+    whole history by default, and `days` only narrows it. See
+    [Tools](/integrations/mcp#tools).
+  - **Confirm before resending**: `resend_results` is marked as an action that
+    cannot be undone, so your client may ask you to confirm before the
+    assistant sends results to your webhooks again.
+  - **Fixed**: an event monitor's feed packed each row into a single cell.
+    It now shows the row's own columns and counts all of the monitor's rows,
+    not only those on the page.
+</Update>
+
 <Update label="December 1, 2026" description="Agent 1.24.3">
   ## Whole monitor feeds, monitor copies and the free monitor
 
