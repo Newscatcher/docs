@@ -129,11 +129,13 @@ The answer has `monitors`, `next_cursor` (`null` on the last page) and
 Each delivered row has a `change`: `new`, or `update` for a story that grew
 materially since it was last delivered (its `version` rises).
 
-A company monitor made from a companies run also shows that run's stories in
-its story feed, even before its first scheduled run. They follow the feed's
-usual filters: only companies the monitor still follows, and market activity
-only when the monitor keeps it. A story the monitor also delivered is shown
-once.
+A company monitor's story feed holds what its runs showed: the stories of the
+run it was made from, if any, and the stories its scheduled runs delivered.
+Stories a run set aside as already seen are left out. A monitor made from a
+companies run shows that run's stories from the start, before its first
+scheduled run. They follow the feed's usual filters: only companies the
+monitor still follows, and market activity only when the monitor keeps it. A
+story the monitor also delivered is shown once.
 
 A new company monitor's first delivery covers only the last 7 days; older
 stories count as already delivered. Each run delivers at most 100 stories; the
@@ -141,26 +143,32 @@ rest come in the next run.
 
 ### Page through the story feed
 
-`GET /monitors/{monitor_id}/stories` returns one page of the feed at a time.
-A monitor made from a run includes that run's stories in its feed from the
-start, before its first scheduled run.
+`GET /monitors/{monitor_id}/stories` returns one page of the feed at a time,
+from the newest story to the oldest, over the monitor's whole history.
 
 | Parameter | What it does |
 |---|---|
-| `days` | How many days back the feed goes, 1 to 90. Default `30`. |
+| `days` | Only stories last covered in this many days, 1 or more. Omit it for the whole feed. |
 | `limit` | Page size, 1 to 500. Default `100`. |
-| `offset` | Stories to skip, 0 to 5,000. Default `0`. |
+| `offset` | Stories to skip, 0 or more. Default `0`. |
 
 The answer has `stories`, `total`, the number of stories in the whole feed,
 and `offset`. To read the next page, ask again with `offset` plus the number
 of stories on this page, until you reach `total`. Without `offset`, you get
-the first page.
+the first page. `truncated` is always `false`.
 
-<Warning>
-  The feed holds at most the 5,000 most recent stories. When there are more,
-  `truncated` is `true`, `total` counts only those 5,000, and older stories are
-  left out.
-</Warning>
+Each story has `run_id`, the run of this monitor that showed it: the run the
+monitor was made from, or the scheduled run that delivered it. Use it to
+group the feed by run, as `GET /monitors/{monitor_id}/runs` lists them. It is
+`null` for a story that came with a [copy](#copy-a-shared-monitor).
+
+### Page through an event monitor's rows
+
+`GET /monitors/{monitor_id}/rows` pages the same way: `limit` (1 to 500,
+default `100`) and `offset` (default `0`). The answer has `rows`, `total`, the
+number of rows the monitor has, and `offset`. Each row has the `run_id` it
+came from, and a run's rows are next to each other, so you can group them by
+run. `run_id` is `null` for a row that came with a copy.
 
 ## Pause, resume and change
 
@@ -177,3 +185,22 @@ The service pauses a monitor by itself in two cases, shown in `paused_reason`:
   it.
 
 Deleting a monitor keeps its past runs in your history.
+
+## Copy a shared monitor
+
+Signed in to the Platform, `POST /monitors/{monitor_id}/copy` copies a monitor
+someone shared with you, or shared publicly, into your workspace. The copy
+has the same setup and brings what the monitor has shown so far: its feed's
+stories, or the rows it delivered.
+
+- Nothing runs and nothing is charged when you copy. The copy runs on its
+  schedule and spends your credits.
+- Your plan's limits apply, for example `monitor_limit`, `too_many_companies`
+  or `invalid_schedule`.
+- A monitor from a list follows its companies as plain companies.
+- Webhooks, the project and the original's runs are not copied.
+- The copy's `copied_from` is the id of the original monitor. In its feed or
+  rows, `run_id` is `null` for what came with the copy.
+
+When a monitor is shared with you, or shared publicly, you can also open the
+run it was made from, as its owner does.

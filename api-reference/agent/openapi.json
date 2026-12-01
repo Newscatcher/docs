@@ -3,7 +3,7 @@
   "info": {
     "title": "NewsCatcher Agent API",
     "description": "Agent runs (events from a query, or news about companies), company lists and monitors. Authenticate with your API key in the x-api-key header.",
-    "version": "1.21.0"
+    "version": "1.24.3"
   },
   "servers": [
     {
@@ -5448,6 +5448,125 @@
         ]
       }
     },
+    "/monitors/{monitor_id}/copy": {
+      "post": {
+        "tags": [
+          "monitors"
+        ],
+        "summary": "Copy Monitor",
+        "description": "Copy a monitor shared with the caller, or shared publicly, into their account (\"Copy to my account\"), in the\norganization they work in: same setup, with what it has shown so far (stories or rows, `run_id` null). Nothing\nruns and nothing is charged now; it runs on its schedule and spends the caller's credits. Their plan's limits\napply (`monitor_limit`, `too_many_companies`, `invalid_schedule`).",
+        "operationId": "copy_monitor_monitors__monitor_id__copy_post",
+        "parameters": [
+          {
+            "name": "monitor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Monitor Id"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitorOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/monitors/{monitor_id}/run": {
       "post": {
         "tags": [
@@ -5573,7 +5692,7 @@
           "monitors"
         ],
         "summary": "Monitor Stories",
-        "description": "The monitor's story feed: its companies' stories, most recent first, as its settings filter them, one page\nat a time (`total` says how many there are; ask again with `offset` for the next page).",
+        "description": "The monitor's story feed: its companies' stories, most recent first, as its settings filter them, one page\nat a time (`total` says how many there are; ask again with `offset` for the next page). Each story has the run\nof this monitor that found it (`run_id`), to group the feed by run.",
         "operationId": "monitor_stories_monitors__monitor_id__stories_get",
         "parameters": [
           {
@@ -5591,12 +5710,19 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "integer",
-              "maximum": 90,
-              "minimum": 1,
-              "default": 30,
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only stories last covered in this many days; omit for all of them.",
               "title": "Days"
-            }
+            },
+            "description": "Only stories last covered in this many days; omit for all of them."
           },
           {
             "name": "limit",
@@ -5616,7 +5742,6 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 5000,
               "minimum": 0,
               "description": "Stories to skip, to page through `total`.",
               "default": 0,
@@ -5730,7 +5855,7 @@
           "monitors"
         ],
         "summary": "Monitor Rows",
-        "description": "A dataset monitor's rows: what it delivered and the source run's rows, newest first.",
+        "description": "A dataset monitor's rows: what it delivered and the source run's rows, newest first, one page at a time\n(`total` says how many there are; ask again with `offset` for the next page). Each row has the run it came from\n(`run_id`), to group the rows by run; a run's rows are next to each other.",
         "operationId": "monitor_rows_monitors__monitor_id__rows_get",
         "parameters": [
           {
@@ -5754,6 +5879,19 @@
               "default": 100,
               "title": "Limit"
             }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Rows to skip, to page through `total`.",
+              "default": 0,
+              "title": "Offset"
+            },
+            "description": "Rows to skip, to page through `total`."
           }
         ],
         "responses": {
@@ -7802,6 +7940,19 @@
             "title": "Source Run Id",
             "description": "The run it was made from (\"Keep updated\", \"Monitor this\"): its first run."
           },
+          "copied_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Copied From",
+            "description": "The monitor it was copied from (POST /monitors/{id}/copy); its feed's or rows' run_id null marks what came with the copy."
+          },
           "created_at": {
             "anyOf": [
               {
@@ -7840,7 +7991,7 @@
           "free": {
             "type": "boolean",
             "title": "Free",
-            "description": "The organization's free monitor (its oldest enabled company monitor or Fast daily/weekly dataset monitor; the next one when it is paused): its runs and updates cost nothing. False for a monitor of another workspace.",
+            "description": "The organization's free monitor (its oldest enabled Fast daily/weekly dataset monitor; the next one when it is paused): its runs cost nothing. Never a company monitor (1.23.0). False for a monitor of another workspace.",
             "default": false
           }
         },
@@ -8202,6 +8353,18 @@
             "type": "array",
             "title": "Rows",
             "description": "Each: row (column -> value), run_id (where it came from), created_at."
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "Rows the monitor has; page with `offset`.",
+            "default": 0
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset",
+            "description": "Rows skipped before this page.",
+            "default": 0
           }
         },
         "type": "object",
@@ -8209,7 +8372,7 @@
           "rows"
         ],
         "title": "RowListResponse",
-        "description": "A dataset monitor's rows, newest first."
+        "description": "A dataset monitor's rows, newest first: one page of them."
       },
       "RunDetail": {
         "properties": {
@@ -8844,7 +9007,7 @@
           "total": {
             "type": "integer",
             "title": "Total",
-            "description": "Stories in the whole feed (at most 5000); page with `offset`.",
+            "description": "Stories in the whole feed; page with `offset`.",
             "default": 0
           },
           "offset": {
@@ -8856,7 +9019,7 @@
           "truncated": {
             "type": "boolean",
             "title": "Truncated",
-            "description": "True when the feed holds more than 5000 stories: `total` counts the 5000 most recent and the older ones are left out.",
+            "description": "Always false since 1.22.0 (the whole feed pages); kept for clients that read it.",
             "default": false
           }
         },
@@ -8919,6 +9082,18 @@
             "type": "integer",
             "title": "Version",
             "description": "Rises when the story grows materially; a monitor delivers it again then."
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id",
+            "description": "The run of this monitor that showed it, to group the feed by run: a part of the run it was made from (role source in its runs), else the last scheduled run that delivered it. Since 1.24.1 the feed holds only what its runs showed; null for a story that came with a copy (the monitor's copied_from showed it)."
           }
         },
         "type": "object",

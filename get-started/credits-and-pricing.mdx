@@ -74,18 +74,14 @@ about 3,000 NCC a month either way.
 
 ### Free monitor
 
-Each organization has one free monitor. It is your oldest enabled monitor that
-is either:
+Each organization has one free monitor: your oldest enabled `fast` event
+monitor that runs daily or weekly. A company monitor is never the free
+monitor; its company updates are charged as above.
 
-- a company monitor, with any number of companies up to your plan's list limit
-  (10 on Free, 50 on pay as you go), or
-- a `fast` event monitor that runs daily or weekly.
-
-Its runs and its company updates cost nothing, and it has `"free": true` in
-`GET /monitors` and `GET /monitors/{monitor_id}`. When it is paused, your
-next oldest such monitor becomes the free one. It pauses itself
-(`paused_reason: "idle"`) when its results are not opened for 14 days; resume
-it to go on.
+Its runs cost nothing, and it has `"free": true` in `GET /monitors` and
+`GET /monitors/{monitor_id}`. When it is paused, your next oldest such monitor
+becomes the free one. It pauses itself (`paused_reason: "idle"`) when its
+results are not opened for 14 days; resume it to go on.
 
 ## When your balance runs out
 
