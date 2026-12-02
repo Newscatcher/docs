@@ -585,6 +585,100 @@
       }
     ]
   },
+  "redirects": [
+    {
+      "source": "/news-api/guides-and-concepts/nlp-features",
+      "destination": "/news-api/guides-and-concepts/nlp-enrichments"
+    },
+    {
+      "source": "/v3/documentation/troubleshooting/request-tracing-correlation-ids",
+      "destination": "/news-api/troubleshooting/request-tracing-correlation-ids"
+    },
+    {
+      "source": "/v3/api-reference/libraries/typescript",
+      "destination": "/news-api/libraries/typescript"
+    },
+    {
+      "source": "/web-search-api/guides-and-concepts/jobs",
+      "destination": "/web-search-api/concepts/jobs"
+    },
+    {
+      "source": "/web-search-api/guides-and-concepts/monitors",
+      "destination": "/web-search-api/concepts/event-monitors"
+    },
+    {
+      "source": "/web-search-api/guides-and-concepts/projects",
+      "destination": "/web-search-api/concepts/projects"
+    },
+    {
+      "source": "/web-search-api/guides-and-concepts/index-and-search-depth",
+      "destination": "/web-search-api/concepts/index-and-search-depth"
+    },
+    {
+      "source": "/web-search-api/guides-and-concepts/dynamic-schemas",
+      "destination": "/web-search-api/concepts/dynamic-schemas"
+    },
+    {
+      "source": "/web-search-api/concepts/monitors",
+      "destination": "/web-search-api/concepts/event-monitors"
+    },
+    {
+      "source": "/web-search-api/concepts/company-search",
+      "destination": "/web-search-api/concepts/company-monitors"
+    },
+    {
+      "source": "/web-search-api/how-to/configure-monitors",
+      "destination": "/web-search-api/how-to/configure-event-monitors"
+    },
+    {
+      "source": "/web-search-api/how-to/troubleshoot-monitors",
+      "destination": "/web-search-api/how-to/troubleshoot-event-monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/create-monitor",
+      "destination": "/web-search-api/api-reference/event-monitors/create-monitor"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/delete-monitor",
+      "destination": "/web-search-api/api-reference/event-monitors/delete-monitor"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/disable-monitor",
+      "destination": "/web-search-api/api-reference/event-monitors/disable-monitor"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/enable-monitor",
+      "destination": "/web-search-api/api-reference/event-monitors/enable-monitor"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/get-latest-monitor-results-as-csv",
+      "destination": "/web-search-api/api-reference/event-monitors/get-latest-monitor-results-as-csv"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/get-monitor-results",
+      "destination": "/web-search-api/api-reference/event-monitors/get-monitor-results"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/get-monitor-status-history",
+      "destination": "/web-search-api/api-reference/event-monitors/get-monitor-status-history"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/list-monitor-jobs",
+      "destination": "/web-search-api/api-reference/event-monitors/list-monitor-jobs"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/list-monitors",
+      "destination": "/web-search-api/api-reference/event-monitors/list-monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/monitors/update-monitor",
+      "destination": "/web-search-api/api-reference/event-monitors/update-monitor"
+    },
+    {
+      "source": "/resources/docs-for-agents",
+      "destination": "/agent-onboarding"
+    }
+  ],
   "logo": {
     "light": "/logos/full_black.png",
     "dark": "/logos/full_white.png"
