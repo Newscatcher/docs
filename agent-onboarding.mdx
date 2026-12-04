@@ -241,7 +241,9 @@ For every price and plan limit, see
 - `401`: the key is missing or wrong. Fix it; do not retry.
 - `402`: not enough credits. Nothing was charged. Tell the person to top up.
 - `403`: the plan does not allow this (a field, a page depth, a mode, a window
-  older than the plan's history). Do not retry unchanged.
+  older than the plan's history). Do not retry unchanged. For the agent,
+  `no_agent_access` means the organization does not have the Agent product;
+  tell the person, since no request can fix it.
 - `422`: the request is invalid; the message names the field. Fix it and retry
   once.
 - `429`: wait for `Retry-After` when it is sent (for the daily limit it is the
