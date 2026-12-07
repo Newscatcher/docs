@@ -45,7 +45,9 @@ description: Get better results and spend fewer credits with the News API.
   what you asked for.
 
 <Warning>
-  Only a `search_window` you send is marked `clamped` when it is cut. When you
-  send none, the default 7 days is cut to your plan's history with no mark. A
-  `search_window` longer than 30 days is refused with `422`.
+  Only a window you ask for, with `search_window` or a
+  [date filter in `q`](/news/filters#date-filters-in-q), is marked `clamped`
+  when it is cut. When you ask for none, the default 7 days is cut to your
+  plan's history with no mark. A `search_window` longer than 30 days is
+  refused with `422`.
 </Warning>

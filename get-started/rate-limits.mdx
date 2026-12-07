@@ -45,7 +45,9 @@ Over a rate limit you get `429` with a `Retry-After` header. Wait that many
 seconds, then retry the same request.
 
 A `search_window` longer than your plan's history is not refused: it is cut to
-your history, and the response says `"clamped": true` in `window`. The same
+your history, and the response says `"clamped": true` in `window`. So is a
+[date filter in `q`](/news/filters#date-filters-in-q) that starts before your
+history. The same
 goes for a `from_date` of `/articles` earlier than its history.
 
 Two windows are refused instead:
