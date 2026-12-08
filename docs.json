@@ -221,178 +221,6 @@
             ]
           },
           {
-            "tab": "Web Search API",
-            "groups": [
-              {
-                "group": "Get started",
-                "pages": [
-                  "web-search-api/get-started/introduction",
-                  "web-search-api/get-started/quickstart",
-                  "web-search-api/get-started/changelog"
-                ]
-              },
-              {
-                "group": "Concepts",
-                "pages": [
-                  "web-search-api/concepts/jobs",
-                  "web-search-api/concepts/event-monitors",
-                  "web-search-api/concepts/company-monitors",
-                  "web-search-api/concepts/projects",
-                  "web-search-api/concepts/source-groups",
-                  "web-search-api/concepts/index-and-search-depth",
-                  "web-search-api/concepts/dynamic-schemas"
-                ]
-              },
-              {
-                "group": "How to",
-                "pages": [
-                  "web-search-api/how-to/write-effective-queries",
-                  "web-search-api/how-to/set-up-webhooks",
-                  "web-search-api/how-to/configure-event-monitors",
-                  "web-search-api/how-to/troubleshoot-event-monitors",
-                  "web-search-api/how-to/build-an-event-feed",
-                  "web-search-api/how-to/monitor-a-portfolio",
-                  "web-search-api/how-to/send-events-to-slack"
-                ]
-              },
-              {
-                "group": "API Reference",
-                "pages": [
-                  {
-                    "group": "Jobs",
-                    "pages": [
-                      "web-search-api/api-reference/jobs/validate-query",
-                      "web-search-api/api-reference/jobs/initialize-job",
-                      "web-search-api/api-reference/jobs/create-job",
-                      "web-search-api/api-reference/jobs/get-job-status",
-                      "web-search-api/api-reference/jobs/get-job-results",
-                      "web-search-api/api-reference/jobs/get-job-results-as-csv",
-                      "web-search-api/api-reference/jobs/continue-job",
-                      "web-search-api/api-reference/jobs/list-user-jobs",
-                      "web-search-api/api-reference/jobs/delete-job",
-                      "web-search-api/api-reference/jobs/list-source-groups",
-                      "web-search-api/api-reference/jobs/company-enrichment-dto"
-                    ]
-                  },
-                  {
-                    "group": "Event Monitors",
-                    "pages": [
-                      "web-search-api/api-reference/event-monitors/create-monitor",
-                      "web-search-api/api-reference/event-monitors/get-monitor-results",
-                      "web-search-api/api-reference/event-monitors/get-latest-monitor-results-as-csv",
-                      "web-search-api/api-reference/event-monitors/list-monitors",
-                      "web-search-api/api-reference/event-monitors/list-monitor-jobs",
-                      "web-search-api/api-reference/event-monitors/get-monitor-status-history",
-                      "web-search-api/api-reference/event-monitors/enable-monitor",
-                      "web-search-api/api-reference/event-monitors/disable-monitor",
-                      "web-search-api/api-reference/event-monitors/update-monitor",
-                      "web-search-api/api-reference/event-monitors/delete-monitor"
-                    ]
-                  },
-                  {
-                    "group": "Webhooks",
-                    "pages": [
-                      "web-search-api/api-reference/webhooks/create-webhook",
-                      "web-search-api/api-reference/webhooks/list-webhooks",
-                      "web-search-api/api-reference/webhooks/get-webhook",
-                      "web-search-api/api-reference/webhooks/update-webhook",
-                      "web-search-api/api-reference/webhooks/delete-webhook",
-                      "web-search-api/api-reference/webhooks/test-webhook",
-                      "web-search-api/api-reference/webhooks/assign-resource",
-                      "web-search-api/api-reference/webhooks/list-webhook-resources",
-                      "web-search-api/api-reference/webhooks/remove-resource",
-                      "web-search-api/api-reference/webhooks/list-resource-webhooks",
-                      "web-search-api/api-reference/webhooks/get-delivery-history",
-                      "web-search-api/api-reference/webhooks/trigger-webhook",
-                      "web-search-api/api-reference/webhooks/webhook-payload"
-                    ]
-                  },
-                  {
-                    "group": "Entities",
-                    "pages": [
-                      "web-search-api/api-reference/entities/list-entities",
-                      "web-search-api/api-reference/entities/create-entity",
-                      "web-search-api/api-reference/entities/create-entities-batch",
-                      "web-search-api/api-reference/entities/get-entity",
-                      "web-search-api/api-reference/entities/update-entity",
-                      "web-search-api/api-reference/entities/delete-entity"
-                    ]
-                  },
-                  {
-                    "group": "Datasets",
-                    "pages": [
-                      "web-search-api/api-reference/datasets/list-datasets",
-                      "web-search-api/api-reference/datasets/create-dataset",
-                      "web-search-api/api-reference/datasets/create-dataset-from-csv",
-                      "web-search-api/api-reference/datasets/get-dataset",
-                      "web-search-api/api-reference/datasets/update-dataset",
-                      "web-search-api/api-reference/datasets/delete-dataset",
-                      "web-search-api/api-reference/datasets/list-entities-in-dataset",
-                      "web-search-api/api-reference/datasets/add-entities-to-dataset",
-                      "web-search-api/api-reference/datasets/remove-entities-from-dataset",
-                      "web-search-api/api-reference/datasets/get-dataset-status-history",
-                      "web-search-api/api-reference/datasets/upload-csv-to-dataset"
-                    ]
-                  },
-                  {
-                    "group": "Projects",
-                    "pages": [
-                      "web-search-api/api-reference/projects/list-projects",
-                      "web-search-api/api-reference/projects/create-project",
-                      "web-search-api/api-reference/projects/get-project",
-                      "web-search-api/api-reference/projects/update-project",
-                      "web-search-api/api-reference/projects/delete-project",
-                      "web-search-api/api-reference/projects/get-project-overview",
-                      "web-search-api/api-reference/projects/list-resources",
-                      "web-search-api/api-reference/projects/add-resource",
-                      "web-search-api/api-reference/projects/remove-resource"
-                    ]
-                  },
-                  {
-                    "group": "Meta",
-                    "pages": [
-                      "web-search-api/api-reference/meta/health",
-                      "web-search-api/api-reference/meta/version",
-                      "web-search-api/api-reference/meta/get-plan-limits"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "Integrations",
-                "pages": [
-                  "web-search-api/integrations/mcp",
-                  "web-search-api/integrations/skill",
-                  "web-search-api/integrations/claude",
-                  "web-search-api/integrations/langchain",
-                  "web-search-api/integrations/make",
-                  "web-search-api/integrations/n8n",
-                  "web-search-api/integrations/apify"
-                ]
-              },
-              {
-                "group": "Libraries",
-                "pages": [
-                  "web-search-api/libraries/python",
-                  "web-search-api/libraries/typescript",
-                  "web-search-api/libraries/java"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Event Monitors",
-            "pages": [
-              "web-search-api/concepts/event-monitors"
-            ]
-          },
-          {
-            "tab": "Company Monitors",
-            "pages": [
-              "web-search-api/concepts/company-monitors"
-            ]
-          },
-          {
             "tab": "News API",
             "groups": [
               {
@@ -600,83 +428,447 @@
     },
     {
       "source": "/web-search-api/guides-and-concepts/jobs",
-      "destination": "/web-search-api/concepts/jobs"
+      "destination": "/agent/runs"
     },
     {
       "source": "/web-search-api/guides-and-concepts/monitors",
-      "destination": "/web-search-api/concepts/event-monitors"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/guides-and-concepts/projects",
-      "destination": "/web-search-api/concepts/projects"
+      "destination": "/agent/overview"
     },
     {
       "source": "/web-search-api/guides-and-concepts/index-and-search-depth",
-      "destination": "/web-search-api/concepts/index-and-search-depth"
+      "destination": "/agent/event-research"
     },
     {
       "source": "/web-search-api/guides-and-concepts/dynamic-schemas",
-      "destination": "/web-search-api/concepts/dynamic-schemas"
+      "destination": "/agent/results-and-exports"
     },
     {
       "source": "/web-search-api/concepts/monitors",
-      "destination": "/web-search-api/concepts/event-monitors"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/concepts/company-search",
-      "destination": "/web-search-api/concepts/company-monitors"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/how-to/configure-monitors",
-      "destination": "/web-search-api/how-to/configure-event-monitors"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/how-to/troubleshoot-monitors",
-      "destination": "/web-search-api/how-to/troubleshoot-event-monitors"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/create-monitor",
-      "destination": "/web-search-api/api-reference/event-monitors/create-monitor"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/delete-monitor",
-      "destination": "/web-search-api/api-reference/event-monitors/delete-monitor"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/disable-monitor",
-      "destination": "/web-search-api/api-reference/event-monitors/disable-monitor"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/enable-monitor",
-      "destination": "/web-search-api/api-reference/event-monitors/enable-monitor"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/get-latest-monitor-results-as-csv",
-      "destination": "/web-search-api/api-reference/event-monitors/get-latest-monitor-results-as-csv"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/get-monitor-results",
-      "destination": "/web-search-api/api-reference/event-monitors/get-monitor-results"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/get-monitor-status-history",
-      "destination": "/web-search-api/api-reference/event-monitors/get-monitor-status-history"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/list-monitor-jobs",
-      "destination": "/web-search-api/api-reference/event-monitors/list-monitor-jobs"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/list-monitors",
-      "destination": "/web-search-api/api-reference/event-monitors/list-monitors"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/web-search-api/api-reference/monitors/update-monitor",
-      "destination": "/web-search-api/api-reference/event-monitors/update-monitor"
+      "destination": "/agent/monitors"
     },
     {
       "source": "/resources/docs-for-agents",
       "destination": "/agent-onboarding"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/add-entities-to-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/create-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/create-dataset-from-csv",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/delete-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/get-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/get-dataset-status-history",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/list-datasets",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/list-entities-in-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/remove-entities-from-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/update-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/datasets/upload-csv-to-dataset",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/entities/create-entities-batch",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/entities/create-entity",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/entities/delete-entity",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/entities/get-entity",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/entities/list-entities",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/entities/update-entity",
+      "destination": "/agent/company-lists"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/create-monitor",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/delete-monitor",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/disable-monitor",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/enable-monitor",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/get-latest-monitor-results-as-csv",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/get-monitor-results",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/get-monitor-status-history",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/list-monitor-jobs",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/list-monitors",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/event-monitors/update-monitor",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/company-enrichment-dto",
+      "destination": "/agent/company-research"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/continue-job",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/create-job",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/delete-job",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/get-job-results",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/get-job-results-as-csv",
+      "destination": "/agent/results-and-exports"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/get-job-status",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/initialize-job",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/list-source-groups",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/list-user-jobs",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/jobs/validate-query",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/meta/get-plan-limits",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/meta/health",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/meta/version",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/add-resource",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/create-project",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/delete-project",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/get-project",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/get-project-overview",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/list-projects",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/list-resources",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/remove-resource",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/projects/update-project",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/assign-resource",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/create-webhook",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/delete-webhook",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/get-delivery-history",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/get-webhook",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/list-resource-webhooks",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/list-webhook-resources",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/list-webhooks",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/remove-resource",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/test-webhook",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/trigger-webhook",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/update-webhook",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/api-reference/webhooks/webhook-payload",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/concepts/company-monitors",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/concepts/dynamic-schemas",
+      "destination": "/agent/results-and-exports"
+    },
+    {
+      "source": "/web-search-api/concepts/event-monitors",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/concepts/index-and-search-depth",
+      "destination": "/agent/event-research"
+    },
+    {
+      "source": "/web-search-api/concepts/jobs",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/concepts/projects",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/concepts/source-groups",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/get-started/changelog",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/get-started/introduction",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/get-started/quickstart",
+      "destination": "/agent/quickstart"
+    },
+    {
+      "source": "/web-search-api/how-to/build-an-event-feed",
+      "destination": "/agent/event-research"
+    },
+    {
+      "source": "/web-search-api/how-to/configure-event-monitors",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/how-to/monitor-a-portfolio",
+      "destination": "/agent/company-research"
+    },
+    {
+      "source": "/web-search-api/how-to/send-events-to-slack",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/how-to/set-up-webhooks",
+      "destination": "/agent/runs"
+    },
+    {
+      "source": "/web-search-api/how-to/troubleshoot-event-monitors",
+      "destination": "/agent/monitors"
+    },
+    {
+      "source": "/web-search-api/how-to/write-effective-queries",
+      "destination": "/agent/best-practices"
+    },
+    {
+      "source": "/web-search-api/integrations/apify",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/integrations/claude",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/integrations/langchain",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/integrations/make",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/integrations/mcp",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/integrations/n8n",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/integrations/skill",
+      "destination": "/agent/overview"
+    },
+    {
+      "source": "/web-search-api/libraries/java",
+      "destination": "/agent/quickstart"
+    },
+    {
+      "source": "/web-search-api/libraries/python",
+      "destination": "/agent/quickstart"
+    },
+    {
+      "source": "/web-search-api/libraries/typescript",
+      "destination": "/agent/quickstart"
+    },
+    {
+      "source": "/web-search-api/:slug*",
+      "destination": "/agent/overview"
     }
   ],
   "logo": {

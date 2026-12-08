@@ -5,193 +5,193 @@
   "description": "URL redirect mappings for documentation portal restructure",
   "metadata": {
     "project": "NewsCatcher API Documentation",
-    "change": "Rename Monitors -> Event Monitors and Company Watchlist -> Company Monitors, updating page slugs across concepts, how-to, and API reference.",
-    "total_redirects": 120
+    "change": "Remove the Web Search API docs; redirect its pages to the matching /agent pages.",
+    "total_redirects": 210
   },
   "redirects": [
     {
       "source": "/docs/v3/catch-all/overview/introduction",
-      "destination": "/docs/web-search-api/get-started/introduction",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/overview/quickstart",
-      "destination": "/docs/web-search-api/get-started/quickstart",
+      "destination": "/docs/agent/quickstart",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/overview/monitors",
-      "destination": "/docs/web-search-api/concepts/event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/overview/dynamic-schemas",
-      "destination": "/docs/web-search-api/concepts/dynamic-schemas",
+      "destination": "/docs/agent/results-and-exports",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/overview/understanding-dynamic-schemas",
-      "destination": "/docs/web-search-api/concepts/dynamic-schemas",
+      "destination": "/docs/agent/results-and-exports",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/overview/changelog",
-      "destination": "/docs/web-search-api/get-started/changelog",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/how-to/write-effective-queries",
-      "destination": "/docs/web-search-api/how-to/write-effective-queries",
+      "destination": "/docs/agent/best-practices",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/how-to/configure-monitors",
-      "destination": "/docs/web-search-api/how-to/configure-event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/how-to/troubleshoot-monitors",
-      "destination": "/docs/web-search-api/how-to/troubleshoot-event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/initialize-job",
-      "destination": "/docs/web-search-api/api-reference/jobs/initialize-job",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/create-job",
-      "destination": "/docs/web-search-api/api-reference/jobs/create-job",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/continue-job",
-      "destination": "/docs/web-search-api/api-reference/jobs/continue-job",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/list-user-jobs",
-      "destination": "/docs/web-search-api/api-reference/jobs/list-user-jobs",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/get-job-status",
-      "destination": "/docs/web-search-api/api-reference/jobs/get-job-status",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/get-job-results",
-      "destination": "/docs/web-search-api/api-reference/jobs/get-job-results",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/create-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/create-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/update-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/update-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/list-monitors",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/list-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/list-monitor-jobs",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/list-monitor-jobs",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/get-monitor-results",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/get-monitor-results",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/enable-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/enable-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/disable-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/disable-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/webhook-payload",
-      "destination": "/docs/web-search-api/api-reference/monitors/webhook-payload",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/health",
-      "destination": "/docs/web-search-api/api-reference/meta/health",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/endpoints/version",
-      "destination": "/docs/web-search-api/api-reference/meta/version",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/libraries/python",
-      "destination": "/docs/web-search-api/libraries/python",
+      "destination": "/docs/agent/quickstart",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/libraries/typescript",
-      "destination": "/docs/web-search-api/libraries/typescript",
+      "destination": "/docs/agent/quickstart",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/libraries/java",
-      "destination": "/docs/web-search-api/libraries/java",
+      "destination": "/docs/agent/quickstart",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/integrations/n8n",
-      "destination": "/docs/web-search-api/integrations/n8n",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/integrations/make",
-      "destination": "/docs/web-search-api/integrations/make",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/v3/catch-all/integrations/langchain",
-      "destination": "/docs/web-search-api/integrations/langchain",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
@@ -605,121 +605,121 @@
     },
     {
       "source": "/docs/web-search-api/guides-and-concepts/jobs",
-      "destination": "/docs/web-search-api/concepts/jobs",
+      "destination": "/docs/agent/runs",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/guides-and-concepts/monitors",
-      "destination": "/docs/web-search-api/concepts/event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/guides-and-concepts/company-search",
-      "destination": "/docs/web-search-api/concepts/company-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/guides-and-concepts/projects",
-      "destination": "/docs/web-search-api/concepts/projects",
+      "destination": "/docs/agent/overview",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/guides-and-concepts/index-and-search-depth",
-      "destination": "/docs/web-search-api/concepts/index-and-search-depth",
+      "destination": "/docs/agent/event-research",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/guides-and-concepts/dynamic-schemas",
-      "destination": "/docs/web-search-api/concepts/dynamic-schemas",
+      "destination": "/docs/agent/results-and-exports",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/concepts/monitors",
-      "destination": "/docs/web-search-api/concepts/event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/concepts/company-search",
-      "destination": "/docs/web-search-api/concepts/company-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/how-to/configure-monitors",
-      "destination": "/docs/web-search-api/how-to/configure-event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/how-to/troubleshoot-monitors",
-      "destination": "/docs/web-search-api/how-to/troubleshoot-event-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/create-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/create-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/delete-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/delete-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/disable-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/disable-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/enable-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/enable-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/get-latest-monitor-results-as-csv",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/get-latest-monitor-results-as-csv",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/get-monitor-results",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/get-monitor-results",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/get-monitor-status-history",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/get-monitor-status-history",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/list-monitor-jobs",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/list-monitor-jobs",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/list-monitors",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/list-monitors",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
     {
       "source": "/docs/web-search-api/api-reference/monitors/update-monitor",
-      "destination": "/docs/web-search-api/api-reference/event-monitors/update-monitor",
+      "destination": "/docs/agent/monitors",
       "type": "permanent",
       "status_code": 301
     },
@@ -728,13 +728,559 @@
       "destination": "/docs/agent-onboarding",
       "type": "permanent",
       "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/add-entities-to-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/create-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/create-dataset-from-csv",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/delete-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/get-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/get-dataset-status-history",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/list-datasets",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/list-entities-in-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/remove-entities-from-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/update-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/datasets/upload-csv-to-dataset",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/entities/create-entities-batch",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/entities/create-entity",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/entities/delete-entity",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/entities/get-entity",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/entities/list-entities",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/entities/update-entity",
+      "destination": "/docs/agent/company-lists",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/create-monitor",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/delete-monitor",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/disable-monitor",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/enable-monitor",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/get-latest-monitor-results-as-csv",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/get-monitor-results",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/get-monitor-status-history",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/list-monitor-jobs",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/list-monitors",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/event-monitors/update-monitor",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/company-enrichment-dto",
+      "destination": "/docs/agent/company-research",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/continue-job",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/create-job",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/delete-job",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/get-job-results",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/get-job-results-as-csv",
+      "destination": "/docs/agent/results-and-exports",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/get-job-status",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/initialize-job",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/list-source-groups",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/list-user-jobs",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/jobs/validate-query",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/meta/get-plan-limits",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/meta/health",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/meta/version",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/add-resource",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/create-project",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/delete-project",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/get-project",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/get-project-overview",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/list-projects",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/list-resources",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/remove-resource",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/projects/update-project",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/assign-resource",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/create-webhook",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/delete-webhook",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/get-delivery-history",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/get-webhook",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/list-resource-webhooks",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/list-webhook-resources",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/list-webhooks",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/remove-resource",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/test-webhook",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/trigger-webhook",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/update-webhook",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/api-reference/webhooks/webhook-payload",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/company-monitors",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/dynamic-schemas",
+      "destination": "/docs/agent/results-and-exports",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/event-monitors",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/index-and-search-depth",
+      "destination": "/docs/agent/event-research",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/jobs",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/projects",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/concepts/source-groups",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/get-started/changelog",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/get-started/introduction",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/get-started/quickstart",
+      "destination": "/docs/agent/quickstart",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/build-an-event-feed",
+      "destination": "/docs/agent/event-research",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/configure-event-monitors",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/monitor-a-portfolio",
+      "destination": "/docs/agent/company-research",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/send-events-to-slack",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/set-up-webhooks",
+      "destination": "/docs/agent/runs",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/troubleshoot-event-monitors",
+      "destination": "/docs/agent/monitors",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/how-to/write-effective-queries",
+      "destination": "/docs/agent/best-practices",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/apify",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/claude",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/langchain",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/make",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/mcp",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/n8n",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/integrations/skill",
+      "destination": "/docs/agent/overview",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/libraries/java",
+      "destination": "/docs/agent/quickstart",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/libraries/python",
+      "destination": "/docs/agent/quickstart",
+      "type": "permanent",
+      "status_code": 301
+    },
+    {
+      "source": "/docs/web-search-api/libraries/typescript",
+      "destination": "/docs/agent/quickstart",
+      "type": "permanent",
+      "status_code": 301
     }
   ],
   "wildcard_rules": [
     {
       "pattern": "/docs/v3/catch-all/*",
-      "destination_pattern": "/docs/web-search-api/*",
-      "description": "Catch-all rule for any missed Web Search API paths",
+      "destination_pattern": "/docs/agent/overview",
+      "description": "Old CatchAll (Web Search API) paths: the docs were removed, send to Agent",
+      "priority": 100
+    },
+    {
+      "pattern": "/docs/web-search-api/*",
+      "destination_pattern": "/docs/agent/overview",
+      "description": "Web Search API docs were removed: send any missed path to Agent",
       "priority": 100
     },
     {
