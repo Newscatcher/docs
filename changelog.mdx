@@ -3,6 +3,28 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 7, 2026" description="News API 1.4.0">
+  ## Date filters in queries, stricter high effort and better ranking
+
+  - **Date filters in `q`**: when you send no `search_window`, `/search` reads
+    a clear date in `q`, such as "this week", "yesterday" or "since March",
+    and searches that window in the timezone of your location. `search_window`
+    still takes precedence. `window.hours` can be `0`. See
+    [Date filters in `q`](/news/filters#date-filters-in-q).
+  - **High effort returns only matches**: `effort=high` grades the top stories
+    and returns only those that match the request, so a search can return
+    fewer results than `limit`, or none. See
+    [Effort levels](/news/effort-levels).
+  - **`NOT` at medium effort**: at `effort=medium`, articles that mention a
+    `NOT` term are ranked lower instead of dropped, and articles mainly about
+    the excluded subject rank low even without the word. `low` and `high`
+    still drop them. See
+    [Excluding terms with NOT](/news/writing-queries#excluding-terms-with-not).
+  - **Better ranking**: `medium` and `high` searches rerank more of the
+    matching stories, so relevant stories from smaller publishers reach the
+    top more often.
+</Update>
+
 <Update label="December 4, 2026" description="Agent 1.25.0">
   ## Agent access by product
 

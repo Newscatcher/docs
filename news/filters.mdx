@@ -17,7 +17,7 @@ list filters are arrays or comma-separated strings; in the query string of
 
 ## Time window
 
-<ParamField body="search_window" type="string" default="7d">
+<ParamField body="search_window" type="string">
   How far back to search, counted from now: a number and a unit, for example
   `15m`, `2h`, `1d`, `1w`, `15 minutes`, `2 hours` or `1 day`. Units are
   minutes (`m`, `min`, `minute`, `minutes`), hours (`h`, `hr`, `hour`,
@@ -27,7 +27,35 @@ list filters are arrays or comma-separated strings; in the query string of
   `sort_by=crawled_at`. A window longer than your history is cut to it, and
   the response says `"clamped": true` in `window`. A `search_window` longer
   than 30 days is refused with `422`.
+
+  When you send no `search_window`, a date filter in `q` sets the window (see
+  [Date filters in `q`](#date-filters-in-q)). Otherwise the window is the last
+  7 days, cut to your plan's history.
 </ParamField>
+
+### Date filters in `q`
+
+When you send no `search_window`, a clear date filter written in `q`, such as
+"this week", "yesterday", "last Friday" or "since March", sets the window. The
+date words are not searched as part of the subject. The response shows the
+window that was searched in `window.from` and `window.to`.
+
+- `search_window` takes precedence: when you send it, a date filter in `q` is
+  not applied.
+- Calendar words are read in the timezone of your location when it is known,
+  and in UTC otherwise. Weeks start on Monday.
+- A window with a named end, such as "yesterday" or "last week", ends just
+  before that instant: `window.to` is not included.
+- A date in the future ("next week") is read as part of the subject, and the
+  window is the default one.
+- A period entirely before your plan's history is not applied, and the window
+  is the default one. A period that starts before your history is cut to it,
+  and the response says `"clamped": true` in `window`.
+- A date that is part of what the news is about, such as "Q3 2026 earnings" or
+  "Brexit 2016", is not a filter.
+
+Only `/search` reads date filters in `q`. For [`/articles`](/news/articles),
+set `from_date` and `to_date`.
 
 ## Languages, countries and publishers
 

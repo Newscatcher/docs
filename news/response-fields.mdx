@@ -21,15 +21,16 @@ description: Every field of a search response, an articles response and an artic
 <ResponseField name="window" type="object">
   The time window that was searched.
   <Expandable title="properties">
-    <ResponseField name="search_window" type="string">Length of the window as a `search_window` value (`7d`, `2h`, `15m`): the one you sent, your plan's limit when it was cut, or `7d` by default.</ResponseField>
-    <ResponseField name="hours" type="number">The same length in hours, a fraction for windows in minutes.</ResponseField>
-    <ResponseField name="from" type="string">Start of the window: `to` minus its length (UTC, ISO 8601).</ResponseField>
-    <ResponseField name="to" type="string">End of the window: when the search ran (UTC, ISO 8601).</ResponseField>
-    <ResponseField name="clamped" type="boolean">True when the window you asked for was longer than your plan allows and was cut. Absent otherwise.</ResponseField>
+    <ResponseField name="search_window" type="string">Length of the window that was searched, rounded to minutes and written as a `search_window` value (`7d`, `2h`, `15m`).</ResponseField>
+    <ResponseField name="hours" type="number">The same length in hours, a fraction for windows in minutes. `0` means the window is empty.</ResponseField>
+    <ResponseField name="from" type="string">Start of the window (UTC, ISO 8601).</ResponseField>
+    <ResponseField name="to" type="string">End of the window (UTC, ISO 8601): when the search ran, or the end of a [date filter in `q`](/news/filters#date-filters-in-q). The end of a date filter is not included.</ResponseField>
+    <ResponseField name="clamped" type="boolean">True when the window you asked for, with `search_window` or a date filter in `q`, was longer than your plan allows and was cut. Absent otherwise, also when the default window was cut.</ResponseField>
   </Expandable>
 </ResponseField>
 <ResponseField name="count" type="integer">
-  Number of results returned, at most `limit`.
+  Number of results returned, at most `limit`. At `effort=high` it can be
+  lower, even `0`: only the results that match the request are returned.
 </ResponseField>
 <ResponseField name="results" type="object[]">
   The articles, in the order of `sort_by`. See below.

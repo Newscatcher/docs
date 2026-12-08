@@ -11,7 +11,7 @@ of its publisher, how many newsrooms cover its story and how fresh it is.
 |---|---|---|
 | `low` | Nothing: the first ranking is the answer. Fastest. | 1 NCC |
 | `medium` (default) | A cross-encoder rerank of the top stories. | 5 NCC |
-| `high` | An LLM judgement of the top stories, and merges stories that report the same event. Slowest, best quality. | 10 NCC |
+| `high` | An LLM grading of the top stories that returns only the ones that match, and merges stories that report the same event. Slowest, best quality. | 10 NCC |
 
 ```bash
 curl -X POST "https://api.newscatcherapi.com/news-api/search" \
@@ -22,6 +22,12 @@ curl -X POST "https://api.newscatcherapi.com/news-api/search" \
 
 The response repeats the effort that ran in `effort`, and how long the search
 took in `took_ms`.
+
+<Note>
+  At `high`, a story that the grading finds does not match the request is not
+  returned. A search can return fewer results than `limit`, or none. The
+  search is still charged 10 NCC.
+</Note>
 
 ## Which effort to use
 
@@ -36,7 +42,8 @@ took in `took_ms`.
   <Accordion title="high: when the top results must be right" icon="bullseye">
     Research, briefings and reports, where a wrong top result costs more than
     the extra seconds. Stories about the same event are merged, so the top
-    results cover more distinct events.
+    results cover more distinct events. Results that do not match the request
+    are left out, so you may get fewer than `limit`.
   </Accordion>
 </AccordionGroup>
 
