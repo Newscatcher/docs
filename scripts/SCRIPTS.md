@@ -69,6 +69,47 @@ fails if the committed `llms.txt` does not match the freshly generated output.
 
 ---
 
+### `generate_llms_full_txt.py`
+
+Generates `llms-full.txt` at the repository root: the full text of every docs
+page, as Markdown, for agents that read the docs in one request. It replaces
+the file Mintlify generates, which links to the `mintlify.dev` domain and
+covers the Latest docs only. `llms.txt` stays the short index of the Latest
+docs and links to this file.
+
+**What it does:**
+
+- Reads `docs.json` and writes every page in navigation order: the Latest
+  version first, then Enterprise
+- Starts each page with `# <title>`, `Source:` (the page URL on
+  `www.newscatcherapi.com/docs`) and `Section:` (version, tab and groups)
+- Turns MDX components into Markdown: callouts become quotes, cards and
+  fields become lists, steps are numbered, tabs and accordions get a bold
+  title; imported snippets are inlined; `<Visibility for="humans">` is dropped
+- Makes every docs link absolute on `www.newscatcherapi.com/docs`
+- Writes endpoint pages from the OpenAPI spec (method and path, parameters,
+  request body, responses), for both `GET /search`-style navigation entries
+  and pages with `openapi:` frontmatter
+- Fails on an unknown MDX component or a broken `openapi:` reference, so a new
+  component is added to the converter instead of being copied raw
+
+**Usage:**
+
+```bash
+python scripts/generate_llms_full_txt.py
+python scripts/generate_llms_full_txt.py --check
+```
+
+`npm run llms:generate` runs this script after `generate_llms_txt.py`.
+
+**Requirements:** Python 3.10+, `pyyaml`. It imports the shared helpers of
+`generate_llms_txt.py`.
+
+**CI:** `.github/workflows/llms-txt.yml` checks both files on every PR, and
+`update-latest-docs.yml` regenerates both in the release PRs.
+
+---
+
 ### `generate_sitemap.py`
 
 Generates a `sitemap.xml` file at the repository root for the documentation

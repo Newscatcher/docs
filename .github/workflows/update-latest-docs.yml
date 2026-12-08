@@ -507,10 +507,11 @@ jobs:
             --dangerously-skip-permissions \
             --allowedTools "Bash,Read,Write,Edit,Glob,Grep"
 
-      - name: Regenerate llms.txt and sitemap.xml
+      - name: Regenerate llms.txt, llms-full.txt and sitemap.xml
         if: steps.resolve.outputs.skip != 'true'
         run: |
           python scripts/generate_llms_txt.py
+          python scripts/generate_llms_full_txt.py
           python scripts/generate_sitemap.py
 
       - name: Commit and open the docs PR

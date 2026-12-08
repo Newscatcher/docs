@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "scripts": {
-    "llms:generate": "python scripts/generate_llms_txt.py",
+    "llms:generate": "python scripts/generate_llms_txt.py && python scripts/generate_llms_full_txt.py",
     "sitemap:generate": "python scripts/generate_sitemap.py"
   }
 }

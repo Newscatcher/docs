@@ -1,4 +1,4 @@
-name: Validate llms.txt
+name: Validate llms.txt and llms-full.txt
 
 on:
   pull_request:
@@ -6,7 +6,7 @@ on:
 
 jobs:
   validate:
-    name: Check llms.txt is up to date
+    name: Check llms.txt and llms-full.txt are up to date
     runs-on: ubuntu-latest
 
     steps:
@@ -19,14 +19,16 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
-      - name: Regenerate llms.txt
-        run: python scripts/generate_llms_txt.py
-
-      - name: Fail if llms.txt is out of date
+      - name: Regenerate llms.txt and llms-full.txt
         run: |
-          if ! git diff --exit-code llms.txt; then
+          python scripts/generate_llms_txt.py
+          python scripts/generate_llms_full_txt.py
+
+      - name: Fail if llms.txt or llms-full.txt is out of date
+        run: |
+          if ! git diff --exit-code --stat llms.txt llms-full.txt; then
             echo ""
-            echo "llms.txt is out of date."
+            echo "llms.txt or llms-full.txt is out of date."
             echo "Run 'npm run llms:generate' locally and commit the updated file."
             exit 1
           fi
