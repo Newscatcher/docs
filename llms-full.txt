@@ -234,8 +234,8 @@ complete it: you cannot finish it alone.
   then ask the person to run `/mcp`, pick `newscatcher` and choose
   **Authenticate**.
 - **Claude.ai and Claude Desktop:** the person adds a custom connector under
-  **Settings > Connectors** with the URL above, leaves the OAuth fields empty,
-  and clicks **Connect**.
+  **Customize > Connectors** (**Plugins** in some Claude Desktop versions)
+  with the URL above, and clicks **Connect**.
 
 **API key (fallback).** For clients without sign-in, scripts and CI. The
 person creates a key in the [platform](https://platform.newscatcherapi.com).
@@ -2746,21 +2746,20 @@ claude mcp add --transport http newscatcher \
 
 **Step 1: Open connectors**
 
-Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors),
-or **Settings > Connectors** in Claude Desktop. Click **+** and select
-**Add custom connector**.
+Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+In Claude Desktop, select **Customize** in the sidebar, then
+**Connectors**. If the sidebar shows **Plugins** instead, select
+**Plugins**. Click **Add** and select **Add custom connector**.
 
 **Step 2: Add the server**
 
-- **Name**: `NewsCatcher`
-- **Remote MCP server URL**:
+Paste this **Remote MCP server URL** and click **Continue**:
 
 ```text
 https://mcp.newscatcherapi.com/mcp
 ```
 
-Leave the OAuth fields under **Advanced settings** empty, and click
-**Add**.
+If the dialog asks for a name, use `NewsCatcher`. Click **Add**.
 
 **Step 3: Sign in**
 
@@ -2772,8 +2771,9 @@ NewsCatcher platform and approve access.
 Open a new chat and ask: "Check my NewsCatcher account."
 
     On a Team or Enterprise plan, an owner adds the connector once for the
-    organization. Each member then clicks **Connect** and signs in with their
-    own NewsCatcher account.
+    organization, in **Organization settings > Connectors**: **Add**, then
+    **Custom** > **Web**. Each member then clicks **Connect** and signs in
+    with their own NewsCatcher account.
 
 ## Connect to other clients
 
