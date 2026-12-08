@@ -113,6 +113,7 @@ Machine-readable specs of the APIs as they run in production. Use them as the so
 Every page is available as Markdown: the links below end in `.md`. Drop `.md` for the web page. Cite the page URLs, not this file.
 
 - Docs MCP server: `https://www.newscatcherapi.com/docs/mcp` searches and reads these docs from any MCP client.
+- Full text of every page in one file, Enterprise docs included: `https://www.newscatcherapi.com/docs/llms-full.txt`
 
 ### Get started
 
