@@ -141,20 +141,19 @@ connect: the connection works, and the first tool call returns an error. Call
   <Tab title="Claude.ai and Claude Desktop">
     <Steps>
       <Step title="Open connectors">
-        Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors),
-        or **Settings > Connectors** in Claude Desktop. Click **+** and select
-        **Add custom connector**.
+        Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+        In Claude Desktop, select **Customize** in the sidebar, then
+        **Connectors**. If the sidebar shows **Plugins** instead, select
+        **Plugins**. Click **Add** and select **Add custom connector**.
       </Step>
       <Step title="Add the server">
-        - **Name**: `NewsCatcher`
-        - **Remote MCP server URL**:
+        Paste this **Remote MCP server URL** and click **Continue**:
 
         ```text
         https://mcp.newscatcherapi.com/mcp
         ```
 
-        Leave the OAuth fields under **Advanced settings** empty, and click
-        **Add**.
+        If the dialog asks for a name, use `NewsCatcher`. Click **Add**.
       </Step>
       <Step title="Sign in">
         Click **Connect** on the NewsCatcher connector. Sign in to the
@@ -166,8 +165,9 @@ connect: the connection works, and the first tool call returns an error. Call
     </Steps>
 
     On a Team or Enterprise plan, an owner adds the connector once for the
-    organization. Each member then clicks **Connect** and signs in with their
-    own NewsCatcher account.
+    organization, in **Organization settings > Connectors**: **Add**, then
+    **Custom** > **Web**. Each member then clicks **Connect** and signs in
+    with their own NewsCatcher account.
   </Tab>
 </Tabs>
 
