@@ -3,6 +3,16 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 8, 2026" description="MCP server 0.5.1">
+  ## Clearer costs for empty and cancelled runs
+
+  - **Fixed**: the assistant no longer says that runs which find nothing are
+    free. An agent run or monitor run that finds nothing is charged; only
+    failed runs are free. See [Credits](/integrations/mcp#credits).
+  - **Fixed**: `cancel_research` no longer promises that every cancelled run
+    is free. A run cancelled before it delivers anything is not charged.
+</Update>
+
 <Update label="December 7, 2026" description="News API 1.4.0">
   ## Date filters in queries, stricter high effort and better ranking
 
