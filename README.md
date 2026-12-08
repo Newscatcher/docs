@@ -17,10 +17,8 @@ Documentation repository for the NewsCatcher API, built with
 ## About
 
 NewsCatcher API provides access to news articles from over 140,000 sources
-worldwide with three main public APIs:
+worldwide with two main public APIs:
 
-- **Web Search API**: AI web search that finds real-world events and extracts
-  structured data.
 - **News API**: Search and retrieve news articles with metadata enrichment
   and NLP.
 - **Local News API**: Hyper local news with geographic detection and NLP.
@@ -35,13 +33,6 @@ recognition, clustering, and deduplication.
 ```txt
 ├── docs.json                   # Mintlify configuration
 ├── home/                       # Documentation landing page
-├── web-search-api/             # Web Search API (formerly CatchAll)
-│   ├── get-started/
-│   ├── guides-and-concepts/
-│   ├── how-to/
-│   ├── api-reference/
-│   ├── libraries/
-│   └── integrations/
 ├── news-api/                   # News API
 │   ├── get-started/
 │   ├── guides-and-concepts/
