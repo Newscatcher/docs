@@ -1,0 +1,102 @@
+---
+title: Hermes Agent
+description: Give Hermes Agent by Nous Research news search and research tools.
+---
+
+[Hermes Agent](https://hermes-agent.nousresearch.com) connects to the
+NewsCatcher [MCP server](/integrations/mcp) like any other remote MCP server.
+Once it is added, Hermes can search the news, count articles over time, follow
+one story across newsrooms and run the [agent](/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- Hermes Agent installed. MCP support ships with the standard install.
+
+## Connect
+
+<Tabs>
+  <Tab title="Sign in (recommended)">
+    <Steps>
+      <Step title="Add the server">
+        ```bash
+        hermes mcp add newscatcher \
+          --url "https://mcp.newscatcherapi.com/mcp?client=hermes" \
+          --auth oauth
+        ```
+      </Step>
+      <Step title="Sign in">
+        Hermes shows an authorization link. Open it, sign in to the
+        NewsCatcher platform and approve access. Hermes keeps the token and
+        refreshes it for you.
+      </Step>
+      <Step title="Choose the tools">
+        Hermes lists the server's tools and asks whether to enable all of
+        them. Answer `Y`, or `select` to pick some.
+      </Step>
+      <Step title="Test it">
+        Start a new session, or run `/reload mcp`, and ask: "Check my
+        NewsCatcher account." This calls `get_account`, which is free.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="API key">
+    Add the server to `~/.hermes/config.yaml`, with your key in the
+    `NEWSCATCHER_API_KEY` environment variable or in `~/.hermes/.env`:
+
+    ```yaml
+    mcp_servers:
+      newscatcher:
+        url: "https://mcp.newscatcherapi.com/mcp?client=hermes"
+        headers:
+          x-api-key: "${NEWSCATCHER_API_KEY}"
+    ```
+
+    Hermes fills in `${NEWSCATCHER_API_KEY}` when it connects, so the key
+    stays out of `config.yaml`. Start a new session, or run `/reload mcp`.
+  </Tab>
+</Tabs>
+
+## Use fewer tools
+
+Every tool description takes space in the model's context. Load only the
+toolsets you need with `?tools=` on the URL:
+
+```yaml
+mcp_servers:
+  newscatcher:
+    url: "https://mcp.newscatcherapi.com/mcp?client=hermes&tools=news"
+    auth: oauth
+```
+
+To change which tools Hermes uses later, run
+`hermes mcp configure newscatcher`. See
+[Load only some tools](/integrations/mcp#load-only-some-tools) for the
+toolsets.
+
+## Example prompts
+
+> What were the biggest stories about Nvidia this week? Cite sources.
+
+> Compare daily coverage of OpenAI and Anthropic over the last 30 days.
+
+> Build a table of layoffs announced by US tech companies in the last 30
+> days, with company, number of jobs and source.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Sign-in expired">
+    Run `hermes mcp login newscatcher` to sign in again, then start a new
+    session or run `/reload mcp`.
+  </Accordion>
+  <Accordion title="Tools do not appear">
+    Run `hermes mcp test newscatcher` to check the connection. A server added
+    while Hermes runs loads in a new session or after `/reload mcp`.
+  </Accordion>
+</AccordionGroup>
+
+For the tools, credits and limits, see the [MCP server](/integrations/mcp)
+page.

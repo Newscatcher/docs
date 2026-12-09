@@ -2606,6 +2606,70 @@ Write better requests, pick the right mode and keep monitors cheap.
   `POST /companies/lists`, so retries do not create duplicates.
 
 
+# Integrations
+Source: https://www.newscatcherapi.com/docs/integrations/overview
+Section: Latest > Documentation > Integrations
+
+Use NewsCatcher from AI assistants, coding tools, agent frameworks and MCP directories.
+
+NewsCatcher works wherever your AI assistant or agent does. Every
+integration on this page connects to the same hosted
+[MCP server](https://www.newscatcherapi.com/docs/integrations/mcp), `https://mcp.newscatcherapi.com/mcp`, so you
+get the same tools everywhere: news search, exact article counts, story
+coverage and the [agent](https://www.newscatcherapi.com/docs/agent/overview).
+
+Sign in with your NewsCatcher account, or use an API key from the
+[platform](https://platform.newscatcherapi.com). Tool calls use the same
+credit balance as the API.
+
+## AI assistants and coding tools
+
+- [Claude](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-claude): Claude.ai, Claude Desktop and Claude Code. Add a connector and sign in.
+
+- [Claude Code plugin](https://www.newscatcherapi.com/docs/integrations/mcp#plugins-and-skills): The server plus 53 skills and a news research subagent.
+
+- [Cursor](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients): Install the plugin, or add the server to `mcp.json`.
+
+- [VS Code](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients): Add the server to `.vscode/mcp.json`.
+
+- [Codex](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients): Add the server to `~/.codex/config.toml`.
+
+- [Windsurf and Gemini CLI](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients): Add the server to the client's MCP configuration file.
+
+## Agent frameworks
+
+- [Hermes Agent](https://www.newscatcherapi.com/docs/integrations/hermes): Give Hermes Agent by Nous Research news search and research tools.
+
+- [OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw): Connect OpenClaw to NewsCatcher with one command.
+
+Any other agent or client that supports remote MCP servers over Streamable
+HTTP can connect too. See
+[Other clients](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients).
+
+## MCP directories
+
+You can also find and install the NewsCatcher MCP server from these
+directories:
+
+| Directory | What it is |
+|---|---|
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=newscatcher) | The registry run by the MCP project, listed as `com.newscatcherapi/newscatcher-mcp`. Many clients and directories read from it. |
+| [Glama](https://glama.ai/mcp/servers/Newscatcher/newscatcher-mcp) | MCP server directory with quality, license and maintenance scores |
+| [MCPServers.org](https://mcpservers.org/servers/newscatcherapi-com) | Community directory of MCP servers |
+| [cursor.directory](https://cursor.directory/plugins/newscatcher) | Community directory of Cursor plugins |
+| [MCP Bundles](https://www.mcpbundles.com/skills/newscatcherapi-mcp-a26704ec62) | MCP hub that connects many servers through one endpoint |
+| [Rakazo](https://rakazo.com/integrations/newscatcher-mcp/) | Plugin and integration marketplace for agents |
+| [TensorBlock awesome-mcp-servers](https://tensorblock.co/mcp/servers/github-newscatcher-newscatcher-mcp-a486cfda) | Curated list of MCP servers, under Search |
+
+## Build your own integration
+
+- [News API quickstart](https://www.newscatcherapi.com/docs/news/quickstart): Search the news from your own code
+
+- [Agent quickstart](https://www.newscatcherapi.com/docs/agent/quickstart): Start a research run through the API
+
+- [Onboarding for AI agents](https://www.newscatcherapi.com/docs/agent-onboarding): Let your coding agent read these docs
+
+
 # MCP server
 Source: https://www.newscatcherapi.com/docs/integrations/mcp
 Section: Latest > Documentation > Integrations
@@ -2907,6 +2971,10 @@ colon.
 
 Restart the client after you change its configuration file.
 
+Using an agent framework? See [Hermes Agent](https://www.newscatcherapi.com/docs/integrations/hermes) and
+[OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw), or browse all
+[integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
 ## Plugins and skills
 
 The [repository](https://github.com/Newscatcher/newscatcher-mcp) includes a
@@ -3139,6 +3207,181 @@ platform.
 - [Agent overview](https://www.newscatcherapi.com/docs/agent/overview): What the agent researches and how
 
 - [Onboarding for AI agents](https://www.newscatcherapi.com/docs/agent-onboarding): Let your coding agent read these docs
+
+
+# Hermes Agent
+Source: https://www.newscatcherapi.com/docs/integrations/hermes
+Section: Latest > Documentation > Integrations
+
+Give Hermes Agent by Nous Research news search and research tools.
+
+[Hermes Agent](https://hermes-agent.nousresearch.com) connects to the
+NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) like any other remote MCP server.
+Once it is added, Hermes can search the news, count articles over time, follow
+one story across newsrooms and run the [agent](https://www.newscatcherapi.com/docs/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- Hermes Agent installed. MCP support ships with the standard install.
+
+## Connect
+
+**Sign in (recommended)**
+
+**Step 1: Add the server**
+
+```bash
+hermes mcp add newscatcher \
+  --url "https://mcp.newscatcherapi.com/mcp?client=hermes" \
+  --auth oauth
+```
+
+**Step 2: Sign in**
+
+Hermes shows an authorization link. Open it, sign in to the
+NewsCatcher platform and approve access. Hermes keeps the token and
+refreshes it for you.
+
+**Step 3: Choose the tools**
+
+Hermes lists the server's tools and asks whether to enable all of
+them. Answer `Y`, or `select` to pick some.
+
+**Step 4: Test it**
+
+Start a new session, or run `/reload mcp`, and ask: "Check my
+NewsCatcher account." This calls `get_account`, which is free.
+
+**API key**
+
+Add the server to `~/.hermes/config.yaml`, with your key in the
+`NEWSCATCHER_API_KEY` environment variable or in `~/.hermes/.env`:
+
+```yaml
+mcp_servers:
+  newscatcher:
+    url: "https://mcp.newscatcherapi.com/mcp?client=hermes"
+    headers:
+      x-api-key: "${NEWSCATCHER_API_KEY}"
+```
+
+Hermes fills in `${NEWSCATCHER_API_KEY}` when it connects, so the key
+stays out of `config.yaml`. Start a new session, or run `/reload mcp`.
+
+## Use fewer tools
+
+Every tool description takes space in the model's context. Load only the
+toolsets you need with `?tools=` on the URL:
+
+```yaml
+mcp_servers:
+  newscatcher:
+    url: "https://mcp.newscatcherapi.com/mcp?client=hermes&tools=news"
+    auth: oauth
+```
+
+To change which tools Hermes uses later, run
+`hermes mcp configure newscatcher`. See
+[Load only some tools](https://www.newscatcherapi.com/docs/integrations/mcp#load-only-some-tools) for the
+toolsets.
+
+## Example prompts
+
+> What were the biggest stories about Nvidia this week? Cite sources.
+
+> Compare daily coverage of OpenAI and Anthropic over the last 30 days.
+
+> Build a table of layoffs announced by US tech companies in the last 30
+> days, with company, number of jobs and source.
+
+## Troubleshooting
+
+**Sign-in expired**
+
+Run `hermes mcp login newscatcher` to sign in again, then start a new
+session or run `/reload mcp`.
+
+**Tools do not appear**
+
+Run `hermes mcp test newscatcher` to check the connection. A server added
+while Hermes runs loads in a new session or after `/reload mcp`.
+
+For the tools, credits and limits, see the [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp)
+page.
+
+
+# OpenClaw
+Source: https://www.newscatcherapi.com/docs/integrations/openclaw
+Section: Latest > Documentation > Integrations
+
+Connect OpenClaw to NewsCatcher news search and research tools.
+
+[OpenClaw](https://openclaw.ai) connects to the NewsCatcher
+[MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) as a remote MCP server. Once it is added,
+OpenClaw can search the news, count articles over time, follow one story
+across newsrooms and run the [agent](https://www.newscatcherapi.com/docs/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- OpenClaw installed, with its `openclaw` command line.
+
+## Connect
+
+**Step 1: Add the server**
+
+```bash
+openclaw mcp add newscatcher \
+  --url "https://mcp.newscatcherapi.com/mcp?client=openclaw" \
+  --transport streamable-http \
+  --auth oauth
+```
+
+Keep `--transport streamable-http`. Without it, OpenClaw connects to
+remote servers over SSE, which the NewsCatcher server does not support.
+
+**Step 2: Sign in**
+
+```bash
+openclaw mcp login newscatcher
+```
+
+Sign in to the NewsCatcher platform in your browser and approve access.
+
+**Step 3: Check the connection**
+
+```bash
+openclaw mcp doctor newscatcher --probe
+```
+
+**Step 4: Test it**
+
+Ask OpenClaw: "Check my NewsCatcher account." This calls `get_account`,
+which is free, and shows your plan and balance.
+
+## Use fewer tools
+
+Every tool description takes space in the model's context. Load only the
+toolsets you need with `?tools=` on the URL, for example
+`https://mcp.newscatcherapi.com/mcp?client=openclaw&tools=news`. See
+[Load only some tools](https://www.newscatcherapi.com/docs/integrations/mcp#load-only-some-tools) for the
+toolsets.
+
+## Example prompts
+
+> What were the biggest stories about Nvidia this week? Cite sources.
+
+> How many articles mentioned "Ozempic" AND "shortage" between March and June?
+> Which outlets wrote the most?
+
+> Get the last 90 days of funding and acquisition news for stripe.com,
+> adyen.com and checkout.com, then keep me updated weekly.
+
+For the tools, credits, limits and troubleshooting, see the
+[MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) page.
 
 
 # Migrate from the v3 News API

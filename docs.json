@@ -79,7 +79,10 @@
               {
                 "group": "Integrations",
                 "pages": [
-                  "integrations/mcp"
+                  "integrations/overview",
+                  "integrations/mcp",
+                  "integrations/hermes",
+                  "integrations/openclaw"
                 ]
               },
               {

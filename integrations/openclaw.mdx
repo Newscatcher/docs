@@ -1,0 +1,68 @@
+---
+title: OpenClaw
+description: Connect OpenClaw to NewsCatcher news search and research tools.
+---
+
+[OpenClaw](https://openclaw.ai) connects to the NewsCatcher
+[MCP server](/integrations/mcp) as a remote MCP server. Once it is added,
+OpenClaw can search the news, count articles over time, follow one story
+across newsrooms and run the [agent](/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- OpenClaw installed, with its `openclaw` command line.
+
+## Connect
+
+<Steps>
+  <Step title="Add the server">
+    ```bash
+    openclaw mcp add newscatcher \
+      --url "https://mcp.newscatcherapi.com/mcp?client=openclaw" \
+      --transport streamable-http \
+      --auth oauth
+    ```
+
+    Keep `--transport streamable-http`. Without it, OpenClaw connects to
+    remote servers over SSE, which the NewsCatcher server does not support.
+  </Step>
+  <Step title="Sign in">
+    ```bash
+    openclaw mcp login newscatcher
+    ```
+
+    Sign in to the NewsCatcher platform in your browser and approve access.
+  </Step>
+  <Step title="Check the connection">
+    ```bash
+    openclaw mcp doctor newscatcher --probe
+    ```
+  </Step>
+  <Step title="Test it">
+    Ask OpenClaw: "Check my NewsCatcher account." This calls `get_account`,
+    which is free, and shows your plan and balance.
+  </Step>
+</Steps>
+
+## Use fewer tools
+
+Every tool description takes space in the model's context. Load only the
+toolsets you need with `?tools=` on the URL, for example
+`https://mcp.newscatcherapi.com/mcp?client=openclaw&tools=news`. See
+[Load only some tools](/integrations/mcp#load-only-some-tools) for the
+toolsets.
+
+## Example prompts
+
+> What were the biggest stories about Nvidia this week? Cite sources.
+
+> How many articles mentioned "Ozempic" AND "shortage" between March and June?
+> Which outlets wrote the most?
+
+> Get the last 90 days of funding and acquisition news for stripe.com,
+> adyen.com and checkout.com, then keep me updated weekly.
+
+For the tools, credits, limits and troubleshooting, see the
+[MCP server](/integrations/mcp) page.
