@@ -1,0 +1,91 @@
+---
+title: Cursor
+description: Add NewsCatcher to Cursor as an MCP server, or as a plugin with skills.
+icon: "/logos/integrations/cursor.svg"
+---
+
+Connect Cursor to the NewsCatcher [MCP server](/integrations/mcp) to search
+the news, count articles over time, follow one story across newsrooms and run
+the [agent](/agent/overview) from the editor.
+
+There are two ways to connect:
+
+- **The server.** Sign in with your NewsCatcher account, or use an API key.
+- **The plugin** from [cursor.directory](/integrations/marketplaces/cursor-directory).
+  The server plus ready-made [skills](/integrations/mcp#plugins-and-skills).
+  The plugin connects with an API key.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- For the plugin, or to connect without signing in, an API key from the
+  platform.
+
+## Connect
+
+<Tabs>
+  <Tab title="Server (sign in)">
+    <Steps>
+      <Step title="Add the server">
+        Add to `~/.cursor/mcp.json` (Windows:
+        `%USERPROFILE%\.cursor\mcp.json`). Create the file if it does not
+        exist:
+
+        ```json
+        {
+          "mcpServers": {
+            "newscatcher": {
+              "url": "https://mcp.newscatcherapi.com/mcp"
+            }
+          }
+        }
+        ```
+      </Step>
+      <Step title="Sign in">
+        Open Cursor's MCP settings. `newscatcher` asks you to sign in: click
+        it, sign in to the NewsCatcher platform in your browser and approve
+        access.
+      </Step>
+    </Steps>
+
+    To use an API key instead of signing in, add a header that reads the key
+    from the `NEWSCATCHER_API_KEY` environment variable:
+
+    ```json
+    {
+      "mcpServers": {
+        "newscatcher": {
+          "url": "https://mcp.newscatcherapi.com/mcp",
+          "headers": { "x-api-key": "${env:NEWSCATCHER_API_KEY}" }
+        }
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Plugin (API key)">
+    <Steps>
+      <Step title="Open the plugin">
+        Go to [cursor.directory/plugins/newscatcher](https://cursor.directory/plugins/newscatcher)
+        and install the plugin.
+      </Step>
+      <Step title="Add your key">
+        When Cursor asks, set `NEWSCATCHER_API_KEY` to your API key.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Check the connection
+
+In Cursor's MCP settings, `newscatcher` is switched on and lists its tools.
+Open a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+If it fails, open **Output** (Cmd+Shift+U, or Ctrl+Shift+U on Windows) and
+choose **MCP Logs**.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

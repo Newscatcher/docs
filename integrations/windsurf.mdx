@@ -1,0 +1,66 @@
+---
+title: Windsurf (Devin Desktop)
+sidebarTitle: Windsurf
+description: Add the NewsCatcher MCP server to Windsurf, now called Devin Desktop.
+icon: "/logos/integrations/windsurf.svg"
+---
+
+Connect Windsurf to the NewsCatcher [MCP server](/integrations/mcp) to search
+the news, count articles over time, follow one story across newsrooms and run
+the [agent](/agent/overview) from the editor. Windsurf is now called Devin
+Desktop; these steps work in both.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+<Steps>
+  <Step title="Open the MCP config file">
+    Open **Customize** in the agent sidebar, select **MCPs** and open the
+    config file. In older versions, use **Open MCP config file** in the
+    Cascade MCP menu.
+
+    The file is usually `~/.config/devin/mcp_config.json` (Windows:
+    `%AppData%\devin\mcp_config.json`). Windsurf versions from before June
+    2026 use `~/.codeium/windsurf/mcp_config.json`.
+  </Step>
+  <Step title="Add the server">
+    ```json
+    {
+      "mcpServers": {
+        "newscatcher": {
+          "serverUrl": "https://mcp.newscatcherapi.com/mcp"
+        }
+      }
+    }
+    ```
+
+    Save the file and press refresh in the MCP list.
+  </Step>
+  <Step title="Sign in">
+    When `newscatcher` shows **Needs authentication**, click
+    **Authenticate**. Sign in to the NewsCatcher platform in your browser and
+    approve access.
+  </Step>
+</Steps>
+
+To use an API key instead of signing in, add a header that reads the key
+from the `NEWSCATCHER_API_KEY` environment variable:
+
+```json
+"headers": { "x-api-key": "${env:NEWSCATCHER_API_KEY}" }
+```
+
+## Check the connection
+
+`newscatcher` appears in the MCP list with its tools. Ask: "Check my
+NewsCatcher account." This calls `get_account`, which is free, and shows your
+plan and balance.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

@@ -1,0 +1,98 @@
+---
+title: Claude Code
+description: Add NewsCatcher to Claude Code as an MCP server, or as a plugin with skills.
+icon: "/logos/integrations/claude-code.svg"
+---
+
+Connect Claude Code to the NewsCatcher [MCP server](/integrations/mcp) to
+search the news, count articles over time, follow one story across newsrooms
+and run the [agent](/agent/overview) from your terminal.
+
+There are two ways to connect:
+
+- **The server.** Sign in with your NewsCatcher account, or use an API key.
+- **The plugin.** The server plus ready-made
+  [skills](/integrations/mcp#plugins-and-skills) and a `news-researcher`
+  subagent. The plugin connects with an API key.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- For the plugin, or to connect without signing in, an API key from the
+  platform.
+
+## Connect
+
+<Tabs>
+  <Tab title="Server (sign in)">
+    <Steps>
+      <Step title="Add the server">
+        ```bash
+        claude mcp add --transport http --scope user newscatcher \
+          https://mcp.newscatcherapi.com/mcp
+        ```
+
+        `--scope user` makes NewsCatcher available in every project. Leave it
+        out to add it to the current project only.
+      </Step>
+      <Step title="Sign in">
+        In a Claude Code session, run `/mcp`, select `newscatcher` and choose
+        **Authenticate**. Your browser opens the NewsCatcher sign-in. Sign in
+        and approve access.
+      </Step>
+    </Steps>
+
+    To use an API key instead of signing in, add the header:
+
+    ```bash
+    claude mcp add --transport http --scope user newscatcher \
+      https://mcp.newscatcherapi.com/mcp \
+      --header "x-api-key: YOUR_API_KEY"
+    ```
+  </Tab>
+
+  <Tab title="Plugin (API key)">
+    <Steps>
+      <Step title="Add the marketplace">
+        In Claude Code, run:
+
+        ```text
+        /plugin marketplace add Newscatcher/newscatcher-mcp
+        ```
+      </Step>
+      <Step title="Install the plugin">
+        ```text
+        /plugin install newscatcher@newscatcher
+        ```
+
+        Claude Code asks for your NewsCatcher API key and stores it in your
+        system's secure storage (the Keychain on a Mac), not in your settings
+        file.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Check the connection
+
+Run `claude mcp list`: `newscatcher` shows as connected. Then start a new
+session and ask: "Check my NewsCatcher account." This calls `get_account`,
+which is free, and shows your plan and balance.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Tool calls fail with an authentication error">
+    Run `/mcp`, select `newscatcher` and choose **Authenticate** again.
+  </Accordion>
+  <Accordion title="Tools do not appear">
+    Start a new session after you add the server or install the plugin. If you
+    added the server without `--scope user`, it only works in the project
+    where you added it.
+  </Accordion>
+</AccordionGroup>
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

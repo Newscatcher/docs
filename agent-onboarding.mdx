@@ -11,7 +11,7 @@ description: One page an AI agent reads to connect to NewsCatcher, pick the righ
   Read and follow https://www.newscatcherapi.com/docs/agent-onboarding.md
   ```
 
-  To set things up by hand, see the [MCP server](/integrations/mcp) page.
+  To set things up by hand, see [Integrations](/integrations/overview).
 </Visibility>
 
 <Visibility for="agents">
@@ -92,8 +92,9 @@ claude mcp add --transport http newscatcher \
 
 Other clients (Cursor, VS Code, Windsurf, Codex, Gemini CLI): add a remote
 HTTP server with the URL above and the `x-api-key` header. The exact config
-file for each is on the [MCP server](/integrations/mcp#connect-to-other-clients)
-page.
+for each is on its page: [Cursor](/integrations/cursor),
+[VS Code](/integrations/vscode), [Windsurf](/integrations/windsurf),
+[Codex](/integrations/codex) and [Gemini CLI](/integrations/gemini-cli).
 
 **No MCP support?** Call the REST APIs directly with the same key in the
 `x-api-key` header:

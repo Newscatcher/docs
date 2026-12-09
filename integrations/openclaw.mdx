@@ -1,68 +1,70 @@
 ---
 title: OpenClaw
-description: Connect OpenClaw to NewsCatcher news search and research tools.
+description: Add the NewsCatcher MCP server to OpenClaw.
+icon: "shrimp"
 ---
 
-[OpenClaw](https://openclaw.ai) connects to the NewsCatcher
-[MCP server](/integrations/mcp) as a remote MCP server. Once it is added,
-OpenClaw can search the news, count articles over time, follow one story
-across newsrooms and run the [agent](/agent/overview).
+Connect [OpenClaw](https://openclaw.ai) to the NewsCatcher
+[MCP server](/integrations/mcp) to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](/agent/overview).
 
 ## Before you start
 
 - A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
   calls draw on the same credit balance as the API.
 - OpenClaw installed, with its `openclaw` command line.
+- To connect without signing in, an API key from the platform.
 
 ## Connect
 
-<Steps>
-  <Step title="Add the server">
+<Tabs>
+  <Tab title="Sign in">
+    <Steps>
+      <Step title="Add the server">
+        ```bash
+        openclaw mcp add newscatcher \
+          --url https://mcp.newscatcherapi.com/mcp \
+          --transport streamable-http \
+          --auth oauth
+        ```
+
+        Keep `--transport streamable-http`. Without it, OpenClaw connects over
+        SSE, which the server does not support. If the OpenClaw Gateway is
+        running and `add` refuses, run it again with `--no-probe`.
+      </Step>
+      <Step title="Sign in">
+        ```bash
+        openclaw mcp login newscatcher
+        ```
+
+        OpenClaw opens your browser, or prints a sign-in link. Sign in to the
+        NewsCatcher platform and approve **OpenClaw MCP**. When the page says
+        you are connected, send OpenClaw a new message; no restart is needed.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="API key">
+    Add the server with a header that reads the key from the
+    `NEWSCATCHER_API_KEY` environment variable:
+
     ```bash
-    openclaw mcp add newscatcher \
-      --url "https://mcp.newscatcherapi.com/mcp?client=openclaw" \
-      --transport streamable-http \
-      --auth oauth
+    openclaw mcp set newscatcher '{"url":"https://mcp.newscatcherapi.com/mcp","transport":"streamable-http","headers":{"x-api-key":"${NEWSCATCHER_API_KEY}"}}'
     ```
+  </Tab>
+</Tabs>
 
-    Keep `--transport streamable-http`. Without it, OpenClaw connects to
-    remote servers over SSE, which the NewsCatcher server does not support.
-  </Step>
-  <Step title="Sign in">
-    ```bash
-    openclaw mcp login newscatcher
-    ```
+## Check the connection
 
-    Sign in to the NewsCatcher platform in your browser and approve access.
-  </Step>
-  <Step title="Check the connection">
-    ```bash
-    openclaw mcp doctor newscatcher --probe
-    ```
-  </Step>
-  <Step title="Test it">
-    Ask OpenClaw: "Check my NewsCatcher account." This calls `get_account`,
-    which is free, and shows your plan and balance.
-  </Step>
-</Steps>
+```bash
+openclaw mcp status --verbose
+```
 
-## Use fewer tools
+`newscatcher` is listed with its tools. For a live check, stop the Gateway and
+run `openclaw mcp doctor newscatcher --probe`. Then ask OpenClaw: "Check my
+NewsCatcher account." This calls `get_account`, which is free, and shows your
+plan and balance.
 
-Every tool description takes space in the model's context. Load only the
-toolsets you need with `?tools=` on the URL, for example
-`https://mcp.newscatcherapi.com/mcp?client=openclaw&tools=news`. See
-[Load only some tools](/integrations/mcp#load-only-some-tools) for the
-toolsets.
-
-## Example prompts
-
-> What were the biggest stories about Nvidia this week? Cite sources.
-
-> How many articles mentioned "Ozempic" AND "shortage" between March and June?
-> Which outlets wrote the most?
-
-> Get the last 90 days of funding and acquisition news for stripe.com,
-> adyen.com and checkout.com, then keep me updated weekly.
-
-For the tools, credits, limits and troubleshooting, see the
-[MCP server](/integrations/mcp) page.
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

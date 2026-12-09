@@ -2,10 +2,10 @@
 title: Integrations
 sidebarTitle: Overview
 description: Use NewsCatcher from AI assistants, coding tools, agent frameworks and MCP directories.
+icon: "grid-2"
 ---
 
-NewsCatcher works wherever your AI assistant or agent does. Every
-integration on this page connects to the same hosted
+Every integration connects to the same hosted
 [MCP server](/integrations/mcp), `https://mcp.newscatcherapi.com/mcp`, so you
 get the same tools everywhere: news search, exact article counts, story
 coverage and the [agent](/agent/overview).
@@ -14,69 +14,65 @@ Sign in with your NewsCatcher account, or use an API key from the
 [platform](https://platform.newscatcherapi.com). Tool calls use the same
 credit balance as the API.
 
-## AI assistants and coding tools
+## Clients
 
 <CardGroup cols={3}>
-  <Card title="Claude" icon="message" href="/integrations/mcp#connect-to-claude">
-    Claude.ai, Claude Desktop and Claude Code. Add a connector and sign in.
+  <Card title="Claude" icon="/logos/integrations/claude.svg" href="/integrations/claude">
+    Claude.ai and Claude Desktop
   </Card>
-  <Card title="Claude Code plugin" icon="puzzle-piece" href="/integrations/mcp#plugins-and-skills">
-    The server plus 53 skills and a news research subagent.
+  <Card title="Claude Code" icon="/logos/integrations/claude-code.svg" href="/integrations/claude-code">
+    Server or plugin with skills
   </Card>
-  <Card title="Cursor" icon="arrow-pointer" href="/integrations/mcp#connect-to-other-clients">
-    Install the plugin, or add the server to `mcp.json`.
+  <Card title="Cursor" icon="/logos/integrations/cursor.svg" href="/integrations/cursor">
+    Server or plugin with skills
   </Card>
-  <Card title="VS Code" icon="code" href="/integrations/mcp#connect-to-other-clients">
-    Add the server to `.vscode/mcp.json`.
+  <Card title="VS Code" icon="/logos/integrations/vscode.svg" href="/integrations/vscode">
+    GitHub Copilot
   </Card>
-  <Card title="Codex" icon="terminal" href="/integrations/mcp#connect-to-other-clients">
-    Add the server to `~/.codex/config.toml`.
+  <Card title="Codex" icon="/logos/integrations/openai.svg" href="/integrations/codex">
+    CLI, IDE and desktop app
   </Card>
-  <Card title="Windsurf and Gemini CLI" icon="wind" href="/integrations/mcp#connect-to-other-clients">
-    Add the server to the client's MCP configuration file.
+  <Card title="Windsurf" icon="/logos/integrations/windsurf.svg" href="/integrations/windsurf">
+    Now Devin Desktop
   </Card>
-</CardGroup>
-
-## Agent frameworks
-
-<CardGroup cols={2}>
-  <Card title="Hermes Agent" icon="robot" href="/integrations/hermes">
-    Give Hermes Agent by Nous Research news search and research tools.
+  <Card title="Gemini CLI" icon="/logos/integrations/gemini.svg" href="/integrations/gemini-cli">
+    Google's terminal agent
   </Card>
-  <Card title="OpenClaw" icon="robot" href="/integrations/openclaw">
-    Connect OpenClaw to NewsCatcher with one command.
+  <Card title="OpenClaw" icon="shrimp" href="/integrations/openclaw">
+    Open-source AI assistant
+  </Card>
+  <Card title="Hermes Agent" icon="feather" href="/integrations/hermes">
+    By Nous Research
   </Card>
 </CardGroup>
 
-Any other agent or client that supports remote MCP servers over Streamable
-HTTP can connect too. See
-[Other clients](/integrations/mcp#connect-to-other-clients).
+Using another client? See
+[Connect to other clients](/integrations/mcp#connect-to-other-clients).
 
-## MCP directories
+## Marketplaces
 
-You can also find and install the NewsCatcher MCP server from these
-directories:
+Find NewsCatcher in these MCP directories:
 
 | Directory | What it is |
 |---|---|
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=newscatcher) | The registry run by the MCP project, listed as `com.newscatcherapi/newscatcher-mcp`. Many clients and directories read from it. |
-| [Glama](https://glama.ai/mcp/servers/Newscatcher/newscatcher-mcp) | MCP server directory with quality, license and maintenance scores |
-| [MCPServers.org](https://mcpservers.org/servers/newscatcherapi-com) | Community directory of MCP servers |
-| [cursor.directory](https://cursor.directory/plugins/newscatcher) | Community directory of Cursor plugins |
-| [MCP Bundles](https://www.mcpbundles.com/skills/newscatcherapi-mcp-a26704ec62) | MCP hub that connects many servers through one endpoint |
-| [Rakazo](https://rakazo.com/integrations/newscatcher-mcp/) | Plugin and integration marketplace for agents |
-| [TensorBlock awesome-mcp-servers](https://tensorblock.co/mcp/servers/github-newscatcher-newscatcher-mcp-a486cfda) | Curated list of MCP servers, under Search |
+| [Official MCP Registry](/integrations/marketplaces/mcp-registry) | The registry run by the MCP project |
+| [Glama](/integrations/marketplaces/glama) | MCP directory with quality, license and maintenance grades |
+| [MCPServers.org](/integrations/marketplaces/mcpservers-org) | Community directory of MCP servers |
+| [cursor.directory](/integrations/marketplaces/cursor-directory) | Community directory of Cursor plugins |
+| [MCP Bundles](/integrations/marketplaces/mcp-bundles) | Hosted MCP service for many tools |
+| [Rakazo](/integrations/marketplaces/rakazo) | AI agent app with a directory of integrations |
+| [TensorBlock](/integrations/marketplaces/tensorblock) | Curated awesome-mcp-servers list |
 
 ## Build your own integration
 
 <CardGroup cols={3}>
   <Card title="News API quickstart" icon="rocket" href="/news/quickstart">
-    Search the news from your own code
+    Search the news from your own code.
   </Card>
   <Card title="Agent quickstart" icon="table" href="/agent/quickstart">
-    Start a research run through the API
+    Start a research run through the API.
   </Card>
   <Card title="Onboarding for AI agents" icon="book" href="/agent-onboarding">
-    Let your coding agent read these docs
+    Let your coding agent read these docs.
   </Card>
 </CardGroup>
