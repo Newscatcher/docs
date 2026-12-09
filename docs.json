@@ -108,7 +108,8 @@
                       "integrations/marketplaces/cursor-directory",
                       "integrations/marketplaces/mcp-bundles",
                       "integrations/marketplaces/rakazo",
-                      "integrations/marketplaces/tensorblock"
+                      "integrations/marketplaces/tensorblock",
+                      "integrations/marketplaces/o11"
                     ]
                   }
                 ]

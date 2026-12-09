@@ -2649,7 +2649,7 @@ Using another client? See
 
 ## Marketplaces
 
-Find NewsCatcher in these MCP directories:
+Find NewsCatcher in these directories and marketplaces:
 
 | Directory | What it is |
 |---|---|
@@ -2660,6 +2660,7 @@ Find NewsCatcher in these MCP directories:
 | [MCP Bundles](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-bundles) | Hosted MCP service for many tools |
 | [Rakazo](https://www.newscatcherapi.com/docs/integrations/marketplaces/rakazo) | AI agent app with a directory of integrations |
 | [TensorBlock](https://www.newscatcherapi.com/docs/integrations/marketplaces/tensorblock) | Curated awesome-mcp-servers list |
+| [o11](https://www.newscatcherapi.com/docs/integrations/marketplaces/o11) | Tool marketplace where agents pay per call, no NewsCatcher account needed |
 
 ## Build your own integration
 
@@ -3917,6 +3918,39 @@ The entry mentions API-key auth only. You can also sign in with your
 NewsCatcher account. For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
 
 - [View on TensorBlock](https://tensorblock.co/mcp/servers/github-newscatcher-newscatcher-mcp-a486cfda): Newscatcher/newscatcher-mcp
+
+
+# o11
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/o11
+Section: Latest > Documentation > Integrations > Marketplaces
+
+Call NewsCatcher search from o11, a marketplace where agents pay per call.
+
+[o11](https://o11.ai) is a marketplace of tools for AI agents. Agents pay per
+call from an o11 wallet, so they can search the news without a NewsCatcher
+account or API key.
+
+NewsCatcher offers [news search](https://www.newscatcherapi.com/docs/news/quickstart) on o11, as one entry per
+[effort level](https://www.newscatcherapi.com/docs/news/effort-levels):
+
+| Tool | Effort | Price per call |
+|---|---|---|
+| `newscatcher#search-low` | `low` | $0.001 |
+| `newscatcher#search-medium` | `medium` | $0.005 |
+| `newscatcher#search-high` | `high` | $0.01 |
+
+Each tool searches the last 30 days of news in every language and returns
+articles ranked and grouped into stories. A call is charged when it succeeds,
+even if it finds no articles.
+
+Only search is on o11. For article counts, story coverage and the agent, use
+the [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) or the API with a NewsCatcher account.
+
+## Connect
+
+Connect your agent to o11, then call one of the tools above.
+
+- [View on o11](https://go.o11.ai/wallet/marketplace/tools?provider=newscatcher): NewsCatcher on o11
 
 
 # Migrate from the v3 News API

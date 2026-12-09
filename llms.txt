@@ -171,6 +171,7 @@ Every page is available as Markdown: the links below end in `.md`. Drop `.md` fo
 - [MCP Bundles](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-bundles.md): NewsCatcher on MCP Bundles, a hosted MCP service for many tools.
 - [Rakazo](https://www.newscatcherapi.com/docs/integrations/marketplaces/rakazo.md): NewsCatcher on Rakazo, an AI agent app with a directory of integrations.
 - [TensorBlock](https://www.newscatcherapi.com/docs/integrations/marketplaces/tensorblock.md): NewsCatcher in TensorBlock's awesome-mcp-servers list.
+- [o11](https://www.newscatcherapi.com/docs/integrations/marketplaces/o11.md): Call NewsCatcher search from o11, a marketplace where agents pay per call.
 
 ### Resources
 
