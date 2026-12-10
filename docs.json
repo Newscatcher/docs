@@ -79,7 +79,39 @@
               {
                 "group": "Integrations",
                 "pages": [
-                  "integrations/mcp"
+                  "integrations/overview",
+                  "integrations/mcp",
+                  "integrations/claude",
+                  "integrations/claude-code",
+                  "integrations/codex",
+                  "integrations/cursor",
+                  {
+                    "group": "More clients",
+                    "icon": "ellipsis",
+                    "expanded": false,
+                    "pages": [
+                      "integrations/vscode",
+                      "integrations/windsurf",
+                      "integrations/gemini-cli",
+                      "integrations/openclaw",
+                      "integrations/hermes"
+                    ]
+                  },
+                  {
+                    "group": "Marketplaces",
+                    "icon": "store",
+                    "expanded": false,
+                    "pages": [
+                      "integrations/marketplaces/mcp-registry",
+                      "integrations/marketplaces/glama",
+                      "integrations/marketplaces/mcpservers-org",
+                      "integrations/marketplaces/cursor-directory",
+                      "integrations/marketplaces/mcp-bundles",
+                      "integrations/marketplaces/rakazo",
+                      "integrations/marketplaces/tensorblock",
+                      "integrations/marketplaces/o11"
+                    ]
+                  }
                 ]
               },
               {

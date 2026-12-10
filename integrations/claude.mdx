@@ -1,0 +1,77 @@
+---
+title: Claude.ai and Claude Desktop
+sidebarTitle: Claude
+description: Add NewsCatcher to Claude.ai and Claude Desktop as a custom connector.
+icon: "/logos/integrations/claude.svg"
+---
+
+Add the NewsCatcher [MCP server](/integrations/mcp) as a custom connector to
+search the news, count articles over time, follow one story across newsrooms
+and run the [agent](/agent/overview) from Claude. You sign in with your
+NewsCatcher account; there is no key to copy.
+
+Using Claude Code? See [Claude Code](/integrations/claude-code).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- Any Claude plan. Free plans can add one custom connector.
+
+## Connect
+
+<Steps>
+  <Step title="Open connectors">
+    In Claude or Claude Desktop, select **Plugins** in the sidebar
+    ([claude.ai/plugins](https://claude.ai/plugins)). If your sidebar shows
+    **Customize** instead, select **Customize > Connectors**. Click **Add**
+    and choose **Add custom connector**.
+  </Step>
+  <Step title="Add the server">
+    Paste this **Remote MCP server URL** and click **Continue**:
+
+    ```text
+    https://mcp.newscatcherapi.com/mcp
+    ```
+
+    Claude fills in a name; change it to `NewsCatcher` if you like. Keep
+    **OAuth** as the sign-in method. If Claude asks how to register, choose
+    **Automatic registration (DCR)**. Click **Add**.
+  </Step>
+  <Step title="Sign in">
+    Click **Connect** on the NewsCatcher connector. Sign in to the
+    NewsCatcher platform and approve access.
+  </Step>
+</Steps>
+
+## Check the connection
+
+Open a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+If Claude does not use NewsCatcher, click **+** in the chat box, open
+**Connectors** and turn NewsCatcher on.
+
+## Teams and Enterprise
+
+An owner adds the connector once for the organization, in **Organization
+settings > Connectors** (on the new layout, **Organization settings >
+Plugins > Connectors**): **Add**, then **Custom > Web**. Paste the URL and
+keep **OAuth**. Each member then finds NewsCatcher in **Plugins**, clicks
+**Connect** and signs in with their own NewsCatcher account.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The connection stops working">
+    Click **Disconnect**, then **Connect** on the connector, and sign in again.
+  </Accordion>
+  <Accordion title="Signed in, but tools say there is no API key">
+    Your default workspace has no API key. Create one in the
+    [platform](https://platform.newscatcherapi.com) and try again.
+  </Accordion>
+</AccordionGroup>
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

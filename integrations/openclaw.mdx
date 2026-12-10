@@ -1,0 +1,70 @@
+---
+title: OpenClaw
+description: Add the NewsCatcher MCP server to OpenClaw.
+icon: "/logos/integrations/openclaw.svg"
+---
+
+Connect [OpenClaw](https://openclaw.ai) to the NewsCatcher
+[MCP server](/integrations/mcp) to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- OpenClaw installed, with its `openclaw` command line.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+<Tabs>
+  <Tab title="Sign in">
+    <Steps>
+      <Step title="Add the server">
+        ```bash
+        openclaw mcp add newscatcher \
+          --url https://mcp.newscatcherapi.com/mcp \
+          --transport streamable-http \
+          --auth oauth
+        ```
+
+        Keep `--transport streamable-http`. Without it, OpenClaw connects over
+        SSE, which the server does not support. If the OpenClaw Gateway is
+        running and `add` refuses, run it again with `--no-probe`.
+      </Step>
+      <Step title="Sign in">
+        ```bash
+        openclaw mcp login newscatcher
+        ```
+
+        OpenClaw opens your browser, or prints a sign-in link. Sign in to the
+        NewsCatcher platform and approve **OpenClaw MCP**. When the page says
+        you are connected, send OpenClaw a new message; no restart is needed.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="API key">
+    Add the server with a header that reads the key from the
+    `NEWSCATCHER_API_KEY` environment variable:
+
+    ```bash
+    openclaw mcp set newscatcher '{"url":"https://mcp.newscatcherapi.com/mcp","transport":"streamable-http","headers":{"x-api-key":"${NEWSCATCHER_API_KEY}"}}'
+    ```
+  </Tab>
+</Tabs>
+
+## Check the connection
+
+```bash
+openclaw mcp status --verbose
+```
+
+`newscatcher` is listed with its tools. For a live check, stop the Gateway and
+run `openclaw mcp doctor newscatcher --probe`. Then ask OpenClaw: "Check my
+NewsCatcher account." This calls `get_account`, which is free, and shows your
+plan and balance.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

@@ -13,7 +13,7 @@
 ## Which route to use
 
 - **An agent setting NewsCatcher up for a person:** read and follow [Onboarding for AI agents](https://www.newscatcherapi.com/docs/agent-onboarding.md). It connects, verifies the key and lists the queries that fail silently.
-- **From Claude.ai or Claude Desktop:** add a custom connector with the URL `https://mcp.newscatcherapi.com/mcp` and sign in. Setup: [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp.md)
+- **From Claude.ai or Claude Desktop:** add a custom connector with the URL `https://mcp.newscatcherapi.com/mcp` and sign in. Setup: [Claude](https://www.newscatcherapi.com/docs/integrations/claude.md)
 - **In Claude Code:** `/plugin marketplace add Newscatcher/newscatcher-mcp`, then `/plugin install newscatcher@newscatcher`, or add the server with `claude mcp add --transport http newscatcher https://mcp.newscatcherapi.com/mcp`.
 - **In Cursor:** install NewsCatcher from the Cursor Marketplace, or add the MCP server to `~/.cursor/mcp.json`.
 - **In any other MCP client:** add `https://mcp.newscatcherapi.com/mcp` with the `x-api-key` header (see MCP server below).
@@ -153,7 +153,25 @@ Every page is available as Markdown: the links below end in `.md`. Drop `.md` fo
 
 ### Integrations
 
+- [Integrations](https://www.newscatcherapi.com/docs/integrations/overview.md): Use NewsCatcher from AI assistants, coding tools, agent frameworks and MCP directories.
 - [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp.md): Use the News API and the agent from Claude, Cursor and other MCP clients.
+- [Claude.ai and Claude Desktop](https://www.newscatcherapi.com/docs/integrations/claude.md): Add NewsCatcher to Claude.ai and Claude Desktop as a custom connector.
+- [Claude Code](https://www.newscatcherapi.com/docs/integrations/claude-code.md): Add NewsCatcher to Claude Code as an MCP server, or as a plugin with skills.
+- [Codex](https://www.newscatcherapi.com/docs/integrations/codex.md): Add the NewsCatcher MCP server to Codex.
+- [Cursor](https://www.newscatcherapi.com/docs/integrations/cursor.md): Add NewsCatcher to Cursor as an MCP server, or as a plugin with skills.
+- [VS Code](https://www.newscatcherapi.com/docs/integrations/vscode.md): Add the NewsCatcher MCP server to GitHub Copilot in VS Code.
+- [Windsurf (Devin Desktop)](https://www.newscatcherapi.com/docs/integrations/windsurf.md): Add the NewsCatcher MCP server to Windsurf, now called Devin Desktop.
+- [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli.md): Add the NewsCatcher MCP server to Gemini CLI.
+- [OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw.md): Add the NewsCatcher MCP server to OpenClaw.
+- [Hermes Agent](https://www.newscatcherapi.com/docs/integrations/hermes.md): Add the NewsCatcher MCP server to Hermes Agent by Nous Research.
+- [Official MCP Registry](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-registry.md): NewsCatcher in the official MCP Registry, run by the Model Context Protocol project.
+- [Glama](https://www.newscatcherapi.com/docs/integrations/marketplaces/glama.md): NewsCatcher on Glama, the MCP server directory with quality scores.
+- [MCPServers.org](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcpservers-org.md): NewsCatcher on MCPServers.org, a community directory of MCP servers.
+- [cursor.directory](https://www.newscatcherapi.com/docs/integrations/marketplaces/cursor-directory.md): The NewsCatcher plugin for Cursor on cursor.directory.
+- [MCP Bundles](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-bundles.md): NewsCatcher on MCP Bundles, a hosted MCP service for many tools.
+- [Rakazo](https://www.newscatcherapi.com/docs/integrations/marketplaces/rakazo.md): NewsCatcher on Rakazo, an AI agent app with a directory of integrations.
+- [TensorBlock](https://www.newscatcherapi.com/docs/integrations/marketplaces/tensorblock.md): NewsCatcher in TensorBlock's awesome-mcp-servers list.
+- [o11](https://www.newscatcherapi.com/docs/integrations/marketplaces/o11.md): Call NewsCatcher search from o11, a marketplace where agents pay per call.
 
 ### Resources
 

@@ -1,0 +1,76 @@
+---
+title: VS Code
+description: Add the NewsCatcher MCP server to GitHub Copilot in VS Code.
+icon: "/logos/integrations/vscode.svg"
+---
+
+Connect GitHub Copilot in VS Code to the NewsCatcher
+[MCP server](/integrations/mcp) to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](/agent/overview) from
+the editor.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- VS Code with GitHub Copilot.
+
+## Connect
+
+<Steps>
+  <Step title="Add the server">
+    Add to `~/.copilot/mcp-config.json` (Windows:
+    `%USERPROFILE%\.copilot\mcp-config.json`). Create the file if it does not
+    exist:
+
+    ```json
+    {
+      "mcpServers": {
+        "newscatcher": {
+          "type": "http",
+          "url": "https://mcp.newscatcherapi.com/mcp",
+          "tools": ["*"]
+        }
+      }
+    }
+    ```
+  </Step>
+  <Step title="Sign in">
+    When VS Code asks, sign in to the NewsCatcher platform in your browser and
+    approve access. If it does not ask, open the server's actions and choose
+    **Authenticate**.
+  </Step>
+</Steps>
+
+To use an API key instead of signing in, set `NEWSCATCHER_API_KEY` in your
+environment and add a header to the server:
+
+```json
+"headers": { "x-api-key": "${NEWSCATCHER_API_KEY}" }
+```
+
+<Accordion title="Using .vscode/mcp.json (deprecated)">
+  Older setups use `.vscode/mcp.json`, which VS Code is phasing out. It still
+  works for now:
+
+  ```json
+  {
+    "servers": {
+      "newscatcher": {
+        "type": "http",
+        "url": "https://mcp.newscatcherapi.com/mcp"
+      }
+    }
+  }
+  ```
+</Accordion>
+
+## Check the connection
+
+Open Copilot Chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance. Expand the tool
+call in the reply to confirm it called `get_account`.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

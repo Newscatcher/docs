@@ -1,0 +1,61 @@
+---
+title: Codex
+description: Add the NewsCatcher MCP server to Codex.
+icon: "/logos/integrations/openai.svg"
+---
+
+Connect Codex to the NewsCatcher [MCP server](/integrations/mcp) to search the
+news, count articles over time, follow one story across newsrooms and run the
+[agent](/agent/overview) while you work.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+<Tabs>
+  <Tab title="Sign in">
+    ```bash
+    codex mcp add newscatcher --url https://mcp.newscatcherapi.com/mcp
+    codex mcp login newscatcher
+    ```
+
+    Your browser opens the NewsCatcher sign-in. Sign in and approve access.
+    On a machine without a browser, run
+    `codex mcp login newscatcher --no-browser` and paste the redirect URL
+    back.
+  </Tab>
+
+  <Tab title="API key">
+    Add to `~/.codex/config.toml`:
+
+    ```toml
+    [mcp_servers.newscatcher]
+    url = "https://mcp.newscatcherapi.com/mcp"
+    bearer_token_env_var = "NEWSCATCHER_API_KEY"
+    ```
+
+    Codex reads the key from the `NEWSCATCHER_API_KEY` environment variable,
+    so the key stays out of the file. Set it in the shell you start Codex
+    from, for example in `~/.zshrc` or `~/.bashrc`:
+
+    ```bash
+    export NEWSCATCHER_API_KEY="YOUR_API_KEY"
+    ```
+
+    Open a new terminal, then run `codex`.
+  </Tab>
+</Tabs>
+
+## Check the connection
+
+In Codex, run `/mcp` and check that `newscatcher` is listed. Then ask: "Check
+my NewsCatcher account." This calls `get_account`, which is free, and shows
+your plan and balance.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

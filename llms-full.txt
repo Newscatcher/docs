@@ -41,6 +41,8 @@ See [Choose an API](https://www.newscatcherapi.com/docs/get-started/choose-an-ap
 
 - [API reference](https://www.newscatcherapi.com/docs/api-reference/search/search-news): Every endpoint, parameter and response field.
 
+- [Use NewsCatcher in your AI tools](https://www.newscatcherapi.com/docs/integrations/overview): Claude, Cursor, VS Code and other MCP clients. Sign in, no code.
+
 > **Note:** Looking for the Enterprise News API or the Local News API? Pick
 > **Enterprise** in the version menu at the top of the sidebar.
 
@@ -258,8 +260,9 @@ claude mcp add --transport http newscatcher \
 
 Other clients (Cursor, VS Code, Windsurf, Codex, Gemini CLI): add a remote
 HTTP server with the URL above and the `x-api-key` header. The exact config
-file for each is on the [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients)
-page.
+for each is on its page: [Cursor](https://www.newscatcherapi.com/docs/integrations/cursor),
+[VS Code](https://www.newscatcherapi.com/docs/integrations/vscode), [Windsurf](https://www.newscatcherapi.com/docs/integrations/windsurf),
+[Codex](https://www.newscatcherapi.com/docs/integrations/codex) and [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli).
 
 **No MCP support?** Call the REST APIs directly with the same key in the
 `x-api-key` header:
@@ -2608,6 +2611,68 @@ Write better requests, pick the right mode and keep monitors cheap.
   `POST /companies/lists`, so retries do not create duplicates.
 
 
+# Integrations
+Source: https://www.newscatcherapi.com/docs/integrations/overview
+Section: Latest > Documentation > Integrations
+
+Use NewsCatcher from AI assistants, coding tools, agent frameworks and MCP directories.
+
+Every integration connects to the same hosted
+[MCP server](https://www.newscatcherapi.com/docs/integrations/mcp), `https://mcp.newscatcherapi.com/mcp`, so you
+get the same tools everywhere: news search, exact article counts, story
+coverage and the [agent](https://www.newscatcherapi.com/docs/agent/overview).
+
+Sign in with your NewsCatcher account, or use an API key from the
+[platform](https://platform.newscatcherapi.com). Tool calls use the same
+credit balance as the API.
+
+## Clients
+
+- [Claude](https://www.newscatcherapi.com/docs/integrations/claude): Claude.ai and Claude Desktop
+
+- [Claude Code](https://www.newscatcherapi.com/docs/integrations/claude-code): Server or plugin with skills
+
+- [Cursor](https://www.newscatcherapi.com/docs/integrations/cursor): Server or plugin with skills
+
+- [VS Code](https://www.newscatcherapi.com/docs/integrations/vscode): GitHub Copilot
+
+- [Codex](https://www.newscatcherapi.com/docs/integrations/codex): CLI, IDE and desktop app
+
+- [Windsurf](https://www.newscatcherapi.com/docs/integrations/windsurf): Now Devin Desktop
+
+- [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli): Google's terminal agent
+
+- [OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw): Open-source AI assistant
+
+- [Hermes Agent](https://www.newscatcherapi.com/docs/integrations/hermes): By Nous Research
+
+Using another client? See
+[Connect to other clients](https://www.newscatcherapi.com/docs/integrations/mcp#connect-to-other-clients).
+
+## Marketplaces
+
+Find NewsCatcher in these directories and marketplaces:
+
+| Directory | What it is |
+|---|---|
+| [Official MCP Registry](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-registry) | The registry run by the MCP project |
+| [Glama](https://www.newscatcherapi.com/docs/integrations/marketplaces/glama) | MCP directory with quality, license and maintenance grades |
+| [MCPServers.org](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcpservers-org) | Community directory of MCP servers |
+| [cursor.directory](https://www.newscatcherapi.com/docs/integrations/marketplaces/cursor-directory) | Community directory of Cursor plugins |
+| [MCP Bundles](https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-bundles) | Hosted MCP service for many tools |
+| [Rakazo](https://www.newscatcherapi.com/docs/integrations/marketplaces/rakazo) | AI agent app with a directory of integrations |
+| [TensorBlock](https://www.newscatcherapi.com/docs/integrations/marketplaces/tensorblock) | Curated awesome-mcp-servers list |
+| [o11](https://www.newscatcherapi.com/docs/integrations/marketplaces/o11) | Tool marketplace where agents pay per call, no NewsCatcher account needed |
+
+## Build your own integration
+
+- [News API quickstart](https://www.newscatcherapi.com/docs/news/quickstart): Search the news from your own code.
+
+- [Agent quickstart](https://www.newscatcherapi.com/docs/agent/quickstart): Start a research run through the API.
+
+- [Onboarding for AI agents](https://www.newscatcherapi.com/docs/agent-onboarding): Let your coding agent read these docs.
+
+
 # MCP server
 Source: https://www.newscatcherapi.com/docs/integrations/mcp
 Section: Latest > Documentation > Integrations
@@ -2631,8 +2696,9 @@ source under the MIT license:
 
 > **Note:** The tools are not a copy of the API. Each one is built for an assistant: it
 > may call several endpoints and returns compact text instead of the full
-> JSON (most tools return JSON with `format=json`). To build an application, call the [News API](https://www.newscatcherapi.com/docs/news/quickstart) or the
-> [agent](https://www.newscatcherapi.com/docs/agent/quickstart) directly.
+> JSON (most tools return JSON with `format=json`). To build an application,
+> call the [News API](https://www.newscatcherapi.com/docs/news/quickstart) or the [agent](https://www.newscatcherapi.com/docs/agent/quickstart)
+> directly.
 
 ## Before you start
 
@@ -2646,9 +2712,10 @@ source under the MIT license:
 Connect in one of two ways:
 
 - **Sign in with your NewsCatcher account.** Add the server URL with no key,
-  click **Connect**, sign in to the platform and approve access. There is no
-  key to copy. Use this in Claude.ai, Claude Desktop, Claude Code and other
-  clients that support OAuth for remote MCP servers.
+  start the sign-in in your client, sign in to the platform and approve
+  access. There is no key to copy. Claude, Claude Code, Cursor, VS Code,
+  Codex, Windsurf, Gemini CLI, OpenClaw and Hermes Agent all support it. The
+  Claude Code and Cursor plugins use an API key.
 - **Use an API key.** For clients without sign-in, or when you want to choose
   the key yourself.
 
@@ -2694,185 +2761,44 @@ connect: the connection works, and the first tool call returns an error. Call
 > holds your key. Use a separate key for the MCP server, so you can revoke it
 > without touching your applications.
 
-## Connect to Claude
+## Connect
 
-**Claude Code plugin**
+Pick your client for step-by-step setup:
 
-The plugin connects Claude Code to the server and adds ready-made
-    [skills](#plugins-and-skills) for common news tasks.
+- [Claude](https://www.newscatcherapi.com/docs/integrations/claude)
 
-**Step 1: Add the marketplace**
+- [Claude Code](https://www.newscatcherapi.com/docs/integrations/claude-code)
 
-In Claude Code, run:
+- [Cursor](https://www.newscatcherapi.com/docs/integrations/cursor)
 
-```text
-/plugin marketplace add Newscatcher/newscatcher-mcp
-```
+- [VS Code](https://www.newscatcherapi.com/docs/integrations/vscode)
 
-**Step 2: Install the plugin**
+- [Codex](https://www.newscatcherapi.com/docs/integrations/codex)
 
-```text
-/plugin install newscatcher@newscatcher
-```
+- [Windsurf](https://www.newscatcherapi.com/docs/integrations/windsurf)
 
-Claude Code asks for your API key once and keeps it in your system
-keychain.
+- [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli)
 
-**Step 3: Test it**
+- [OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw)
 
-Start a new session and ask: "Check my NewsCatcher account." This calls
-`get_account`, which is free, and shows your plan and balance.
-
-**Claude Code**
-
-To add only the server, without the skills, run:
-
-```bash
-claude mcp add --transport http newscatcher \
-  https://mcp.newscatcherapi.com/mcp
-```
-
-In a session, run `/mcp`, select `newscatcher` and choose
-**Authenticate**. Your browser opens the platform sign-in. Then ask:
-"Check my NewsCatcher account."
-
-To use an API key instead of signing in, add the header:
-
-```bash
-claude mcp add --transport http newscatcher \
-  https://mcp.newscatcherapi.com/mcp \
-  --header "x-api-key: YOUR_API_KEY"
-```
-
-**Claude.ai and Claude Desktop**
-
-**Step 1: Open connectors**
-
-Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
-In Claude Desktop, select **Customize** in the sidebar, then
-**Connectors**. If the sidebar shows **Plugins** instead, select
-**Plugins**. Click **Add** and select **Add custom connector**.
-
-**Step 2: Add the server**
-
-Paste this **Remote MCP server URL** and click **Continue**:
-
-```text
-https://mcp.newscatcherapi.com/mcp
-```
-
-If the dialog asks for a name, use `NewsCatcher`. Click **Add**.
-
-**Step 3: Sign in**
-
-Click **Connect** on the NewsCatcher connector. Sign in to the
-NewsCatcher platform and approve access.
-
-**Step 4: Test it**
-
-Open a new chat and ask: "Check my NewsCatcher account."
-
-    On a Team or Enterprise plan, an owner adds the connector once for the
-    organization, in **Organization settings > Connectors**: **Add**, then
-    **Custom** > **Web**. Each member then clicks **Connect** and signs in
-    with their own NewsCatcher account.
+- [Hermes Agent](https://www.newscatcherapi.com/docs/integrations/hermes)
 
 ## Connect to other clients
 
-**Cursor**
-
-To get the server and the [skills](#plugins-and-skills), install the
-plugin:
-
-1. Install **NewsCatcher** from the Cursor Marketplace
-   (**Customize > Plugins**).
-2. Under **Plugins > NewsCatcher > Configure**, set `NEWSCATCHER_API_KEY`
-   to your API key.
-3. Open a new chat and ask: "Check my NewsCatcher account."
-
-To add only the server, add to `~/.cursor/mcp.json`:
+For a client that supports remote MCP servers, add the URL. If the client
+supports sign-in, that is all it needs:
 
 ```json
 {
   "mcpServers": {
     "newscatcher": {
-      "type": "http",
-      "url": "https://mcp.newscatcherapi.com/mcp?client=cursor",
-      "headers": { "x-api-key": "YOUR_API_KEY" }
+      "url": "https://mcp.newscatcherapi.com/mcp"
     }
   }
 }
 ```
 
-**VS Code**
-
-Add to `.vscode/mcp.json`. VS Code asks for the key the first time and
-stores it, so it never lands in a file you might commit:
-
-```json
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "newscatcher-api-key",
-      "description": "NewsCatcher API key",
-      "password": true
-    }
-  ],
-  "servers": {
-    "newscatcher": {
-      "type": "http",
-      "url": "https://mcp.newscatcherapi.com/mcp",
-      "headers": { "x-api-key": "${input:newscatcher-api-key}" }
-    }
-  }
-}
-```
-
-**Codex**
-
-Add to `~/.codex/config.toml`, with your key in the `NEWSCATCHER_API_KEY`
-environment variable:
-
-```toml
-[mcp_servers.newscatcher]
-url = "https://mcp.newscatcherapi.com/mcp"
-bearer_token_env_var = "NEWSCATCHER_API_KEY"
-```
-
-**Windsurf**
-
-Add to `~/.codeium/windsurf/mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "newscatcher": {
-      "serverUrl": "https://mcp.newscatcherapi.com/mcp",
-      "headers": { "x-api-key": "YOUR_API_KEY" }
-    }
-  }
-}
-```
-
-**Gemini CLI**
-
-Add to `~/.gemini/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "newscatcher": {
-      "httpUrl": "https://mcp.newscatcherapi.com/mcp",
-      "headers": { "x-api-key": "YOUR_API_KEY" }
-    }
-  }
-}
-```
-
-**Other clients**
-
-For a client that supports remote MCP servers with headers:
+Otherwise, add your key as a header:
 
 ```json
 {
@@ -2885,40 +2811,41 @@ For a client that supports remote MCP servers with headers:
 }
 ```
 
-For a client that only runs local servers, use the `mcp-remote` proxy
-(needs Node.js):
+Some clients name the URL field differently, for example `httpUrl` in
+[Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli) and `serverUrl` in
+[Windsurf](https://www.newscatcherapi.com/docs/integrations/windsurf).
+
+For a client that only runs local servers, use the
+[`mcp-remote`](https://github.com/geelen/mcp-remote) proxy (needs Node.js). It
+opens the NewsCatcher sign-in in your browser:
 
 ```json
 {
   "mcpServers": {
     "newscatcher": {
       "command": "npx",
-      "args": [
-        "mcp-remote",
-        "https://mcp.newscatcherapi.com/mcp",
-        "--header",
-        "x-api-key:YOUR_API_KEY"
-      ]
+      "args": ["-y", "mcp-remote", "https://mcp.newscatcherapi.com/mcp"]
     }
   }
 }
 ```
 
-Write the header as `x-api-key:YOUR_API_KEY`, with no space after the
-colon.
+To use a key with `mcp-remote` instead, add
+`"--header", "x-api-key:YOUR_API_KEY"` to `args`. Write the header with no
+space after the colon: some clients split arguments on spaces.
 
 Restart the client after you change its configuration file.
 
 ## Plugins and skills
 
 The [repository](https://github.com/Newscatcher/newscatcher-mcp) includes a
-plugin for Claude Code, Cursor and Codex. Install it from the Claude Code
-marketplace ([steps](#connect-to-claude)), the Cursor Marketplace
-([steps](#connect-to-other-clients)), or the repository (Codex). It has:
+plugin for Claude Code and Cursor. Install it from the Claude Code
+marketplace ([steps](https://www.newscatcherapi.com/docs/integrations/claude-code)) or from
+[cursor.directory](https://www.newscatcherapi.com/docs/integrations/marketplaces/cursor-directory)
+([steps](https://www.newscatcherapi.com/docs/integrations/cursor)). It has:
 
-- **The server connection**, with your key kept in the keychain (Claude Code),
-  set in the plugin settings (Cursor) or read from `NEWSCATCHER_API_KEY`
-  (Codex).
+- **The server connection**, with an API key: kept in your system's secure
+  storage (Claude Code) or set in the plugin settings (Cursor).
 - **53 skills**. Each one tells the assistant which tools to call for a task
   and how to present the result.
 - **A `news-researcher` subagent** for research that takes several searches.
@@ -3143,6 +3070,891 @@ platform.
 - [Agent overview](https://www.newscatcherapi.com/docs/agent/overview): What the agent researches and how
 
 - [Onboarding for AI agents](https://www.newscatcherapi.com/docs/agent-onboarding): Let your coding agent read these docs
+
+
+# Claude.ai and Claude Desktop
+Source: https://www.newscatcherapi.com/docs/integrations/claude
+Section: Latest > Documentation > Integrations
+
+Add NewsCatcher to Claude.ai and Claude Desktop as a custom connector.
+
+Add the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) as a custom connector to
+search the news, count articles over time, follow one story across newsrooms
+and run the [agent](https://www.newscatcherapi.com/docs/agent/overview) from Claude. You sign in with your
+NewsCatcher account; there is no key to copy.
+
+Using Claude Code? See [Claude Code](https://www.newscatcherapi.com/docs/integrations/claude-code).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- Any Claude plan. Free plans can add one custom connector.
+
+## Connect
+
+**Step 1: Open connectors**
+
+In Claude or Claude Desktop, select **Plugins** in the sidebar
+([claude.ai/plugins](https://claude.ai/plugins)). If your sidebar shows
+**Customize** instead, select **Customize > Connectors**. Click **Add**
+and choose **Add custom connector**.
+
+**Step 2: Add the server**
+
+Paste this **Remote MCP server URL** and click **Continue**:
+
+```text
+https://mcp.newscatcherapi.com/mcp
+```
+
+Claude fills in a name; change it to `NewsCatcher` if you like. Keep
+**OAuth** as the sign-in method. If Claude asks how to register, choose
+**Automatic registration (DCR)**. Click **Add**.
+
+**Step 3: Sign in**
+
+Click **Connect** on the NewsCatcher connector. Sign in to the
+NewsCatcher platform and approve access.
+
+## Check the connection
+
+Open a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+If Claude does not use NewsCatcher, click **+** in the chat box, open
+**Connectors** and turn NewsCatcher on.
+
+## Teams and Enterprise
+
+An owner adds the connector once for the organization, in **Organization
+settings > Connectors** (on the new layout, **Organization settings >
+Plugins > Connectors**): **Add**, then **Custom > Web**. Paste the URL and
+keep **OAuth**. Each member then finds NewsCatcher in **Plugins**, clicks
+**Connect** and signs in with their own NewsCatcher account.
+
+## Troubleshooting
+
+**The connection stops working**
+
+Click **Disconnect**, then **Connect** on the connector, and sign in again.
+
+**Signed in, but tools say there is no API key**
+
+Your default workspace has no API key. Create one in the
+[platform](https://platform.newscatcherapi.com) and try again.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Claude Code
+Source: https://www.newscatcherapi.com/docs/integrations/claude-code
+Section: Latest > Documentation > Integrations
+
+Add NewsCatcher to Claude Code as an MCP server, or as a plugin with skills.
+
+Connect Claude Code to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to
+search the news, count articles over time, follow one story across newsrooms
+and run the [agent](https://www.newscatcherapi.com/docs/agent/overview) from your terminal.
+
+There are two ways to connect:
+
+- **The server.** Sign in with your NewsCatcher account, or use an API key.
+- **The plugin.** The server plus ready-made
+  [skills](https://www.newscatcherapi.com/docs/integrations/mcp#plugins-and-skills) and a `news-researcher`
+  subagent. The plugin connects with an API key.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- For the plugin, or to connect without signing in, an API key from the
+  platform.
+
+## Connect
+
+**Server (sign in)**
+
+**Step 1: Add the server**
+
+```bash
+claude mcp add --transport http --scope user newscatcher \
+  https://mcp.newscatcherapi.com/mcp
+```
+
+`--scope user` makes NewsCatcher available in every project. Leave it
+out to add it to the current project only.
+
+**Step 2: Sign in**
+
+In a Claude Code session, run `/mcp`, select `newscatcher` and choose
+**Authenticate**. Your browser opens the NewsCatcher sign-in. Sign in
+and approve access.
+
+    To use an API key instead of signing in, add the header:
+
+    ```bash
+    claude mcp add --transport http --scope user newscatcher \
+      https://mcp.newscatcherapi.com/mcp \
+      --header "x-api-key: YOUR_API_KEY"
+    ```
+
+**Plugin (API key)**
+
+**Step 1: Add the marketplace**
+
+In Claude Code, run:
+
+```text
+/plugin marketplace add Newscatcher/newscatcher-mcp
+```
+
+**Step 2: Install the plugin**
+
+```text
+/plugin install newscatcher@newscatcher
+```
+
+Claude Code asks for your NewsCatcher API key and stores it in your
+system's secure storage (the Keychain on a Mac), not in your settings
+file.
+
+## Check the connection
+
+Run `claude mcp list`: `newscatcher` shows as connected. Then start a new
+session and ask: "Check my NewsCatcher account." This calls `get_account`,
+which is free, and shows your plan and balance.
+
+## Troubleshooting
+
+**Tool calls fail with an authentication error**
+
+Run `/mcp`, select `newscatcher` and choose **Authenticate** again.
+
+**Tools do not appear**
+
+Start a new session after you add the server or install the plugin. If you
+added the server without `--scope user`, it only works in the project
+where you added it.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Codex
+Source: https://www.newscatcherapi.com/docs/integrations/codex
+Section: Latest > Documentation > Integrations
+
+Add the NewsCatcher MCP server to Codex.
+
+Connect Codex to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the
+news, count articles over time, follow one story across newsrooms and run the
+[agent](https://www.newscatcherapi.com/docs/agent/overview) while you work.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+**Sign in**
+
+```bash
+codex mcp add newscatcher --url https://mcp.newscatcherapi.com/mcp
+codex mcp login newscatcher
+```
+
+Your browser opens the NewsCatcher sign-in. Sign in and approve access.
+On a machine without a browser, run
+`codex mcp login newscatcher --no-browser` and paste the redirect URL
+back.
+
+**API key**
+
+Add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.newscatcher]
+url = "https://mcp.newscatcherapi.com/mcp"
+bearer_token_env_var = "NEWSCATCHER_API_KEY"
+```
+
+Codex reads the key from the `NEWSCATCHER_API_KEY` environment variable,
+so the key stays out of the file. Set it in the shell you start Codex
+from, for example in `~/.zshrc` or `~/.bashrc`:
+
+```bash
+export NEWSCATCHER_API_KEY="YOUR_API_KEY"
+```
+
+Open a new terminal, then run `codex`.
+
+## Check the connection
+
+In Codex, run `/mcp` and check that `newscatcher` is listed. Then ask: "Check
+my NewsCatcher account." This calls `get_account`, which is free, and shows
+your plan and balance.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Cursor
+Source: https://www.newscatcherapi.com/docs/integrations/cursor
+Section: Latest > Documentation > Integrations
+
+Add NewsCatcher to Cursor as an MCP server, or as a plugin with skills.
+
+Connect Cursor to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search
+the news, count articles over time, follow one story across newsrooms and run
+the [agent](https://www.newscatcherapi.com/docs/agent/overview) from the editor.
+
+There are two ways to connect:
+
+- **The server.** Sign in with your NewsCatcher account, or use an API key.
+- **The plugin** from [cursor.directory](https://www.newscatcherapi.com/docs/integrations/marketplaces/cursor-directory).
+  The server plus ready-made [skills](https://www.newscatcherapi.com/docs/integrations/mcp#plugins-and-skills).
+  The plugin connects with an API key.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- For the plugin, or to connect without signing in, an API key from the
+  platform.
+
+## Connect
+
+**Server (sign in)**
+
+**Step 1: Add the server**
+
+Add to `~/.cursor/mcp.json` (Windows:
+`%USERPROFILE%\.cursor\mcp.json`). Create the file if it does not
+exist:
+
+```json
+{
+  "mcpServers": {
+    "newscatcher": {
+      "url": "https://mcp.newscatcherapi.com/mcp"
+    }
+  }
+}
+```
+
+**Step 2: Sign in**
+
+Open Cursor's MCP settings. `newscatcher` asks you to sign in: click
+it, sign in to the NewsCatcher platform in your browser and approve
+access.
+
+    To use an API key instead of signing in, add a header that reads the key
+    from the `NEWSCATCHER_API_KEY` environment variable:
+
+    ```json
+    {
+      "mcpServers": {
+        "newscatcher": {
+          "url": "https://mcp.newscatcherapi.com/mcp",
+          "headers": { "x-api-key": "${env:NEWSCATCHER_API_KEY}" }
+        }
+      }
+    }
+    ```
+
+**Plugin (API key)**
+
+**Step 1: Open the plugin**
+
+Go to [cursor.directory/plugins/newscatcher](https://cursor.directory/plugins/newscatcher)
+and install the plugin.
+
+**Step 2: Add your key**
+
+When Cursor asks, set `NEWSCATCHER_API_KEY` to your API key.
+
+## Check the connection
+
+In Cursor's MCP settings, `newscatcher` is switched on and lists its tools.
+Open a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+If it fails, open **Output** (Cmd+Shift+U, or Ctrl+Shift+U on Windows) and
+choose **MCP Logs**.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# VS Code
+Source: https://www.newscatcherapi.com/docs/integrations/vscode
+Section: Latest > Documentation > Integrations > More clients
+
+Add the NewsCatcher MCP server to GitHub Copilot in VS Code.
+
+Connect GitHub Copilot in VS Code to the NewsCatcher
+[MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](https://www.newscatcherapi.com/docs/agent/overview) from
+the editor.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- VS Code with GitHub Copilot.
+
+## Connect
+
+**Step 1: Add the server**
+
+Add to `~/.copilot/mcp-config.json` (Windows:
+`%USERPROFILE%\.copilot\mcp-config.json`). Create the file if it does not
+exist:
+
+```json
+{
+  "mcpServers": {
+    "newscatcher": {
+      "type": "http",
+      "url": "https://mcp.newscatcherapi.com/mcp",
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+**Step 2: Sign in**
+
+When VS Code asks, sign in to the NewsCatcher platform in your browser and
+approve access. If it does not ask, open the server's actions and choose
+**Authenticate**.
+
+To use an API key instead of signing in, set `NEWSCATCHER_API_KEY` in your
+environment and add a header to the server:
+
+```json
+"headers": { "x-api-key": "${NEWSCATCHER_API_KEY}" }
+```
+
+**Using .vscode/mcp.json (deprecated)**
+
+Older setups use `.vscode/mcp.json`, which VS Code is phasing out. It still
+works for now:
+
+```json
+{
+  "servers": {
+    "newscatcher": {
+      "type": "http",
+      "url": "https://mcp.newscatcherapi.com/mcp"
+    }
+  }
+}
+```
+
+## Check the connection
+
+Open Copilot Chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance. Expand the tool
+call in the reply to confirm it called `get_account`.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Windsurf (Devin Desktop)
+Source: https://www.newscatcherapi.com/docs/integrations/windsurf
+Section: Latest > Documentation > Integrations > More clients
+
+Add the NewsCatcher MCP server to Windsurf, now called Devin Desktop.
+
+Connect Windsurf to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search
+the news, count articles over time, follow one story across newsrooms and run
+the [agent](https://www.newscatcherapi.com/docs/agent/overview) from the editor. Windsurf is now called Devin
+Desktop; these steps work in both.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+**Step 1: Open the MCP config file**
+
+Open **Customize** in the agent sidebar, select **MCPs** and open the
+config file. In older versions, use **Open MCP config file** in the
+Cascade MCP menu.
+
+The file is usually `~/.config/devin/mcp_config.json` (Windows:
+`%AppData%\devin\mcp_config.json`). Windsurf versions from before June
+2026 use `~/.codeium/windsurf/mcp_config.json`.
+
+**Step 2: Add the server**
+
+```json
+{
+  "mcpServers": {
+    "newscatcher": {
+      "serverUrl": "https://mcp.newscatcherapi.com/mcp"
+    }
+  }
+}
+```
+
+Save the file and press refresh in the MCP list.
+
+**Step 3: Sign in**
+
+When `newscatcher` shows **Needs authentication**, click
+**Authenticate**. Sign in to the NewsCatcher platform in your browser and
+approve access.
+
+To use an API key instead of signing in, add a header that reads the key
+from the `NEWSCATCHER_API_KEY` environment variable:
+
+```json
+"headers": { "x-api-key": "${env:NEWSCATCHER_API_KEY}" }
+```
+
+## Check the connection
+
+`newscatcher` appears in the MCP list with its tools. Ask: "Check my
+NewsCatcher account." This calls `get_account`, which is free, and shows your
+plan and balance.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Gemini CLI
+Source: https://www.newscatcherapi.com/docs/integrations/gemini-cli
+Section: Latest > Documentation > Integrations > More clients
+
+Add the NewsCatcher MCP server to Gemini CLI.
+
+Connect Gemini CLI to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to
+search the news, count articles over time, follow one story across newsrooms
+and run the [agent](https://www.newscatcherapi.com/docs/agent/overview) from your terminal.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, or on a remote machine with no browser, an
+  API key from the platform.
+
+## Connect
+
+**Sign in**
+
+**Step 1: Add the server**
+
+```bash
+gemini mcp add --transport http newscatcher \
+  https://mcp.newscatcherapi.com/mcp
+```
+
+Or add it to `~/.gemini/settings.json` (Windows:
+`%USERPROFILE%\.gemini\settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "newscatcher": {
+      "httpUrl": "https://mcp.newscatcherapi.com/mcp"
+    }
+  }
+}
+```
+
+Use `httpUrl`, not `url`: `url` connects over SSE, which the server
+does not support.
+
+**Step 2: Sign in**
+
+Start Gemini CLI and run `/mcp auth newscatcher`. Sign in to the
+NewsCatcher platform in your browser and approve access.
+
+**API key**
+
+```bash
+gemini mcp add --transport http \
+  --header "x-api-key: YOUR_API_KEY" \
+  newscatcher https://mcp.newscatcherapi.com/mcp
+```
+
+Or add `"headers": { "x-api-key": "YOUR_API_KEY" }` to the server in
+`~/.gemini/settings.json`. Never commit that file with your key in it.
+
+## Check the connection
+
+Run `/mcp`: `newscatcher` shows `CONNECTED` with its tools. Then ask: "Check
+my NewsCatcher account." This calls `get_account`, which is free, and shows
+your plan and balance.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# OpenClaw
+Source: https://www.newscatcherapi.com/docs/integrations/openclaw
+Section: Latest > Documentation > Integrations > More clients
+
+Add the NewsCatcher MCP server to OpenClaw.
+
+Connect [OpenClaw](https://openclaw.ai) to the NewsCatcher
+[MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](https://www.newscatcherapi.com/docs/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- OpenClaw installed, with its `openclaw` command line.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+**Sign in**
+
+**Step 1: Add the server**
+
+```bash
+openclaw mcp add newscatcher \
+  --url https://mcp.newscatcherapi.com/mcp \
+  --transport streamable-http \
+  --auth oauth
+```
+
+Keep `--transport streamable-http`. Without it, OpenClaw connects over
+SSE, which the server does not support. If the OpenClaw Gateway is
+running and `add` refuses, run it again with `--no-probe`.
+
+**Step 2: Sign in**
+
+```bash
+openclaw mcp login newscatcher
+```
+
+OpenClaw opens your browser, or prints a sign-in link. Sign in to the
+NewsCatcher platform and approve **OpenClaw MCP**. When the page says
+you are connected, send OpenClaw a new message; no restart is needed.
+
+**API key**
+
+Add the server with a header that reads the key from the
+`NEWSCATCHER_API_KEY` environment variable:
+
+```bash
+openclaw mcp set newscatcher '{"url":"https://mcp.newscatcherapi.com/mcp","transport":"streamable-http","headers":{"x-api-key":"${NEWSCATCHER_API_KEY}"}}'
+```
+
+## Check the connection
+
+```bash
+openclaw mcp status --verbose
+```
+
+`newscatcher` is listed with its tools. For a live check, stop the Gateway and
+run `openclaw mcp doctor newscatcher --probe`. Then ask OpenClaw: "Check my
+NewsCatcher account." This calls `get_account`, which is free, and shows your
+plan and balance.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Hermes Agent
+Source: https://www.newscatcherapi.com/docs/integrations/hermes
+Section: Latest > Documentation > Integrations > More clients
+
+Add the NewsCatcher MCP server to Hermes Agent by Nous Research.
+
+Connect [Hermes Agent](https://hermesagent.com) by Nous Research to the
+NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the news, count articles
+over time, follow one story across newsrooms and run the
+[agent](https://www.newscatcherapi.com/docs/agent/overview).
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- Hermes Agent installed. MCP support ships with the standard install.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+**Sign in**
+
+**Step 1: Add the server**
+
+```bash
+hermes mcp add newscatcher \
+  --url https://mcp.newscatcherapi.com/mcp \
+  --auth oauth
+```
+
+**Step 2: Sign in**
+
+Hermes opens your browser, or prints a sign-in link. Sign in to the
+NewsCatcher platform and approve access. Hermes saves the token and
+refreshes it for you.
+
+**Step 3: Choose the tools**
+
+Hermes lists the server's tools and asks whether to enable all of
+them. Answer `Y`, or `select` to pick some.
+
+**API key**
+
+Add the server to `~/.hermes/config.yaml`, with your key in the
+`NEWSCATCHER_API_KEY` environment variable or in `~/.hermes/.env`:
+
+```yaml
+mcp_servers:
+  newscatcher:
+    url: "https://mcp.newscatcherapi.com/mcp"
+    headers:
+      x-api-key: "${NEWSCATCHER_API_KEY}"
+```
+
+Hermes fills in `${NEWSCATCHER_API_KEY}` when it connects, so the key
+stays out of `config.yaml`.
+
+## Check the connection
+
+Start a new session, or run `/reload mcp`, and ask: "Check my NewsCatcher
+account." This calls `get_account`, which is free, and shows your plan and
+balance.
+
+To choose which tools Hermes uses later, run `hermes mcp configure newscatcher`.
+
+## Troubleshooting
+
+**Sign-in expired**
+
+Run `hermes mcp login newscatcher` from a terminal, then start a new
+session or run `/reload mcp`.
+
+**Hermes runs on a server**
+
+The sign-in sends your browser back to `localhost` on the machine that
+runs Hermes. Forward the port over SSH and run
+`hermes mcp login newscatcher`, or use an API key.
+
+**Tools do not appear**
+
+Run `hermes mcp test newscatcher` to check the connection. A server added
+while Hermes runs loads in a new session or after `/reload mcp`.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
+# Official MCP Registry
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-registry
+Section: Latest > Documentation > Integrations > Marketplaces
+
+NewsCatcher in the official MCP Registry, run by the Model Context Protocol project.
+
+The [Official MCP Registry](https://registry.modelcontextprotocol.io) is the
+public catalog of MCP servers run by the Model Context Protocol project.
+Directories and install tools can read server entries from its public API.
+
+NewsCatcher is listed as `com.newscatcherapi/newscatcher-mcp`. Names in the
+registry are verified against a domain, so only NewsCatcher can publish under
+`com.newscatcherapi`.
+
+| Field | Value |
+|---|---|
+| Name | `com.newscatcherapi/newscatcher-mcp` |
+| Transport | Streamable HTTP |
+| URL | `https://mcp.newscatcherapi.com/mcp` |
+| Authentication | Sign in with your NewsCatcher account, or send an API key in the `x-api-key` header |
+| Source | [Newscatcher/newscatcher-mcp](https://github.com/Newscatcher/newscatcher-mcp) |
+
+To read the entry from the registry API:
+
+```bash wrap
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=newscatcher"
+```
+
+## Connect
+
+Add the URL above to your MCP client and sign in. For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
+
+# Glama
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/glama
+Section: Latest > Documentation > Integrations > Marketplaces
+
+NewsCatcher on Glama, the MCP server directory with quality scores.
+
+[Glama](https://glama.ai/mcp/servers/Newscatcher/newscatcher-mcp) lists MCP
+servers with their tools and grades each one for quality, license and
+maintenance. The NewsCatcher listing is marked **Official** and shows the
+server URL, the tools and the setup steps from the
+[repository](https://github.com/Newscatcher/newscatcher-mcp).
+
+## Connect
+
+Copy the server URL from the listing, `https://mcp.newscatcherapi.com/mcp`,
+into your MCP client and sign in. For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
+- [View on Glama](https://glama.ai/mcp/servers/Newscatcher/newscatcher-mcp): NewsCatcher MCP
+
+
+# MCPServers.org
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/mcpservers-org
+Section: Latest > Documentation > Integrations > Marketplaces
+
+NewsCatcher on MCPServers.org, a community directory of MCP servers.
+
+[MCPServers.org](https://mcpservers.org/servers/newscatcherapi-com) is a
+community directory of MCP servers. NewsCatcher is listed under **Search**.
+
+## Connect
+
+The listing gives a one-line install.
+[add-mcp](https://www.npmjs.com/package/add-mcp) writes the server into the
+config of Claude Code, Codex, Cursor, VS Code and the other agents it finds on
+your machine:
+
+```bash
+npx add-mcp https://mcp.newscatcherapi.com/mcp --name newscatcher -g
+```
+
+`-g` installs for your user instead of the current project. Then sign in
+when your client asks. For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
+- [View on MCPServers.org](https://mcpservers.org/servers/newscatcherapi-com): NewsCatcher MCP
+
+
+# cursor.directory
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/cursor-directory
+Section: Latest > Documentation > Integrations > Marketplaces
+
+The NewsCatcher plugin for Cursor on cursor.directory.
+
+[cursor.directory](https://cursor.directory/plugins/newscatcher) is a
+community directory of plugins and MCP servers for Cursor. The NewsCatcher
+plugin comes from the [repository](https://github.com/Newscatcher/newscatcher-mcp)
+and adds the NewsCatcher MCP server and
+[skills](https://www.newscatcherapi.com/docs/integrations/mcp#plugins-and-skills) for common news tasks.
+
+## Connect
+
+Open the plugin page, install it, and enter your NewsCatcher API key when
+Cursor asks. The plugin connects with an API key. To sign in with your
+NewsCatcher account instead, add the server by hand: see
+[Cursor](https://www.newscatcherapi.com/docs/integrations/cursor).
+
+- [View on cursor.directory](https://cursor.directory/plugins/newscatcher): NewsCatcher plugin
+
+
+# MCP Bundles
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/mcp-bundles
+Section: Latest > Documentation > Integrations > Marketplaces
+
+NewsCatcher on MCP Bundles, a hosted MCP service for many tools.
+
+[MCP Bundles](https://www.mcpbundles.com/skills/newscatcherapi-mcp-a26704ec62)
+hosts MCP servers for many tools in one place. NewsCatcher publishes this
+listing as its verified maintainer. It connects to
+`https://mcp.newscatcherapi.com/mcp`, and you sign in with your NewsCatcher
+account.
+
+## Connect
+
+Sign in to MCP Bundles, add NewsCatcher, sign in with your NewsCatcher account
+and approve access. The tools appear once you are signed in. For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
+- [View on MCP Bundles](https://www.mcpbundles.com/skills/newscatcherapi-mcp-a26704ec62): NewsCatcher MCP
+
+
+# Rakazo
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/rakazo
+Section: Latest > Documentation > Integrations > Marketplaces
+
+NewsCatcher on Rakazo, an AI agent app with a directory of integrations.
+
+[Rakazo](https://rakazo.com/integrations/newscatcher-mcp/) is an AI agent app
+with a directory of integrations. The NewsCatcher page lists all 16 tools.
+
+## Connect
+
+On the NewsCatcher page, choose to connect it to Rakazo and paste your API key
+from the [platform](https://platform.newscatcherapi.com). For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
+- [View on Rakazo](https://rakazo.com/integrations/newscatcher-mcp/): NewsCatcher MCP
+
+
+# TensorBlock
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/tensorblock
+Section: Latest > Documentation > Integrations > Marketplaces
+
+NewsCatcher in TensorBlock's awesome-mcp-servers list.
+
+[TensorBlock awesome-mcp-servers](https://github.com/TensorBlock/awesome-mcp-servers)
+is a curated list of MCP servers, sorted by category. NewsCatcher is listed
+under [Search](https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/search.md),
+with a profile on
+[tensorblock.co](https://tensorblock.co/mcp/servers/github-newscatcher-newscatcher-mcp-a486cfda).
+
+## Connect
+
+The entry mentions API-key auth only. You can also sign in with your
+NewsCatcher account. For setup in your client, see [Integrations](https://www.newscatcherapi.com/docs/integrations/overview).
+
+- [View on TensorBlock](https://tensorblock.co/mcp/servers/github-newscatcher-newscatcher-mcp-a486cfda): Newscatcher/newscatcher-mcp
+
+
+# o11
+Source: https://www.newscatcherapi.com/docs/integrations/marketplaces/o11
+Section: Latest > Documentation > Integrations > Marketplaces
+
+Call NewsCatcher search from o11, a marketplace where agents pay per call.
+
+[o11](https://o11.ai) is a marketplace of tools for AI agents. Agents pay per
+call from an o11 wallet, so they can search the news without a NewsCatcher
+account or API key.
+
+NewsCatcher offers [news search](https://www.newscatcherapi.com/docs/news/quickstart) on o11, as one entry per
+[effort level](https://www.newscatcherapi.com/docs/news/effort-levels):
+
+| Tool | Effort | Price per call |
+|---|---|---|
+| `newscatcher#search-low` | `low` | $0.001 |
+| `newscatcher#search-medium` | `medium` | $0.005 |
+| `newscatcher#search-high` | `high` | $0.01 |
+
+Each tool searches the last 30 days of news in every language and returns
+articles ranked and grouped into stories. A call is charged when it succeeds,
+even if it finds no articles.
+
+Only search is on o11. For article counts, story coverage and the agent, use
+the [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) or the API with a NewsCatcher account.
+
+## Connect
+
+Connect your agent to o11, then call one of the tools above.
+
+- [View on o11](https://go.o11.ai/wallet/marketplace/tools?provider=newscatcher): NewsCatcher on o11
 
 
 # Migrate from the v3 News API

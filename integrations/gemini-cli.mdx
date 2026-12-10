@@ -1,0 +1,72 @@
+---
+title: Gemini CLI
+description: Add the NewsCatcher MCP server to Gemini CLI.
+icon: "/logos/integrations/gemini.svg"
+---
+
+Connect Gemini CLI to the NewsCatcher [MCP server](/integrations/mcp) to
+search the news, count articles over time, follow one story across newsrooms
+and run the [agent](/agent/overview) from your terminal.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, or on a remote machine with no browser, an
+  API key from the platform.
+
+## Connect
+
+<Tabs>
+  <Tab title="Sign in">
+    <Steps>
+      <Step title="Add the server">
+        ```bash
+        gemini mcp add --transport http newscatcher \
+          https://mcp.newscatcherapi.com/mcp
+        ```
+
+        Or add it to `~/.gemini/settings.json` (Windows:
+        `%USERPROFILE%\.gemini\settings.json`):
+
+        ```json
+        {
+          "mcpServers": {
+            "newscatcher": {
+              "httpUrl": "https://mcp.newscatcherapi.com/mcp"
+            }
+          }
+        }
+        ```
+
+        Use `httpUrl`, not `url`: `url` connects over SSE, which the server
+        does not support.
+      </Step>
+      <Step title="Sign in">
+        Start Gemini CLI and run `/mcp auth newscatcher`. Sign in to the
+        NewsCatcher platform in your browser and approve access.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="API key">
+    ```bash
+    gemini mcp add --transport http \
+      --header "x-api-key: YOUR_API_KEY" \
+      newscatcher https://mcp.newscatcherapi.com/mcp
+    ```
+
+    Or add `"headers": { "x-api-key": "YOUR_API_KEY" }` to the server in
+    `~/.gemini/settings.json`. Never commit that file with your key in it.
+  </Tab>
+</Tabs>
+
+## Check the connection
+
+Run `/mcp`: `newscatcher` shows `CONNECTED` with its tools. Then ask: "Check
+my NewsCatcher account." This calls `get_account`, which is free, and shows
+your plan and balance.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

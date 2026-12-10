@@ -1,0 +1,30 @@
+---
+title: Official MCP Registry
+description: NewsCatcher in the official MCP Registry, run by the Model Context Protocol project.
+---
+
+The [Official MCP Registry](https://registry.modelcontextprotocol.io) is the
+public catalog of MCP servers run by the Model Context Protocol project.
+Directories and install tools can read server entries from its public API.
+
+NewsCatcher is listed as `com.newscatcherapi/newscatcher-mcp`. Names in the
+registry are verified against a domain, so only NewsCatcher can publish under
+`com.newscatcherapi`.
+
+| Field | Value |
+|---|---|
+| Name | `com.newscatcherapi/newscatcher-mcp` |
+| Transport | Streamable HTTP |
+| URL | `https://mcp.newscatcherapi.com/mcp` |
+| Authentication | Sign in with your NewsCatcher account, or send an API key in the `x-api-key` header |
+| Source | [Newscatcher/newscatcher-mcp](https://github.com/Newscatcher/newscatcher-mcp) |
+
+To read the entry from the registry API:
+
+```bash wrap
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=newscatcher"
+```
+
+## Connect
+
+Add the URL above to your MCP client and sign in. For setup in your client, see [Integrations](/integrations/overview).

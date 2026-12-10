@@ -1,0 +1,32 @@
+---
+title: o11
+description: Call NewsCatcher search from o11, a marketplace where agents pay per call.
+---
+
+[o11](https://o11.ai) is a marketplace of tools for AI agents. Agents pay per
+call from an o11 wallet, so they can search the news without a NewsCatcher
+account or API key.
+
+NewsCatcher offers [news search](/news/quickstart) on o11, as one entry per
+[effort level](/news/effort-levels):
+
+| Tool | Effort | Price per call |
+|---|---|---|
+| `newscatcher#search-low` | `low` | $0.001 |
+| `newscatcher#search-medium` | `medium` | $0.005 |
+| `newscatcher#search-high` | `high` | $0.01 |
+
+Each tool searches the last 30 days of news in every language and returns
+articles ranked and grouped into stories. A call is charged when it succeeds,
+even if it finds no articles.
+
+Only search is on o11. For article counts, story coverage and the agent, use
+the [MCP server](/integrations/mcp) or the API with a NewsCatcher account.
+
+## Connect
+
+Connect your agent to o11, then call one of the tools above.
+
+<Card title="View on o11" href="https://go.o11.ai/wallet/marketplace/tools?provider=newscatcher">
+  NewsCatcher on o11
+</Card>

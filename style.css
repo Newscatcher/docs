@@ -1,0 +1,6 @@
+/* Brand logos for integrations are single-color black SVGs.
+   Mintlify renders file icons as <img>, which ignores the text color,
+   so turn them light in dark mode. */
+.dark img[src*="/logos/integrations/"] {
+  filter: invert(1);
+}
