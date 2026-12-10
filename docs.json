@@ -83,8 +83,8 @@
                   "integrations/mcp",
                   "integrations/claude",
                   "integrations/claude-code",
-                  "integrations/codex",
                   "integrations/chatgpt",
+                  "integrations/codex",
                   "integrations/cursor",
                   {
                     "group": "More clients",
