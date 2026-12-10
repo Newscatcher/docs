@@ -1,0 +1,72 @@
+---
+title: ChatGPT
+description: Add NewsCatcher to ChatGPT from the plugin directory.
+icon: "/logos/integrations/openai.svg"
+---
+
+Install the NewsCatcher plugin to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](/agent/overview) from
+ChatGPT. The plugin connects to the NewsCatcher [MCP server](/integrations/mcp)
+and adds skills for common news tasks. You sign in with your NewsCatcher
+account; there is no key to copy.
+
+ChatGPT and [Codex](/integrations/codex) share one plugin directory, so a
+plugin you install in ChatGPT works in Codex too.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- An API key in your NewsCatcher workspace. The plugin uses your workspace's
+  default key.
+
+## Connect
+
+<Steps>
+  <Step title="Open the plugin">
+    Open the
+    [NewsCatcher plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a),
+    or open **Plugins** in ChatGPT and search for NewsCatcher.
+  </Step>
+  <Step title="Install">
+    Select **Install plugin** and log in to ChatGPT if it asks you to.
+  </Step>
+  <Step title="Sign in">
+    When ChatGPT asks you to connect NewsCatcher, sign in to the NewsCatcher
+    platform and approve access.
+  </Step>
+</Steps>
+
+## Check the connection
+
+Open a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+To call the plugin directly, type `@` in the chat box and choose NewsCatcher.
+
+## What the plugin includes
+
+- **The server connection**, signed in with your NewsCatcher account.
+- **Skills** for news search, company news, news monitors, research with the
+  agent, and choosing between the News API and the agent for a question.
+
+You do not call skills by name: ask for the task, and ChatGPT loads the
+matching skill.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Signed in, but tools say there is no API key">
+    Your default workspace has no API key. Create one in the
+    [platform](https://platform.newscatcherapi.com) and try again.
+  </Accordion>
+  <Accordion title="Tools do not appear">
+    Check in **Plugins** that NewsCatcher is installed and turned on, then
+    start a new chat. In a work or school workspace, an admin may need to
+    allow the plugin.
+  </Accordion>
+</AccordionGroup>
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

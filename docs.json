@@ -83,6 +83,7 @@
                   "integrations/mcp",
                   "integrations/claude",
                   "integrations/claude-code",
+                  "integrations/chatgpt",
                   "integrations/codex",
                   "integrations/cursor",
                   {

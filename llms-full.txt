@@ -2636,7 +2636,9 @@ credit balance as the API.
 
 - [VS Code](https://www.newscatcherapi.com/docs/integrations/vscode): GitHub Copilot
 
-- [Codex](https://www.newscatcherapi.com/docs/integrations/codex): CLI, IDE and desktop app
+- [Codex](https://www.newscatcherapi.com/docs/integrations/codex): Plugin or server
+
+- [ChatGPT](https://www.newscatcherapi.com/docs/integrations/chatgpt): Plugin with skills
 
 - [Windsurf](https://www.newscatcherapi.com/docs/integrations/windsurf): Now Devin Desktop
 
@@ -2775,6 +2777,8 @@ Pick your client for step-by-step setup:
 
 - [Codex](https://www.newscatcherapi.com/docs/integrations/codex)
 
+- [ChatGPT](https://www.newscatcherapi.com/docs/integrations/chatgpt)
+
 - [Windsurf](https://www.newscatcherapi.com/docs/integrations/windsurf)
 
 - [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli)
@@ -2851,6 +2855,12 @@ marketplace ([steps](https://www.newscatcherapi.com/docs/integrations/claude-cod
 - **A `news-researcher` subagent** for research that takes several searches.
   It returns a short, cited brief and keeps the searches out of your main
   conversation.
+
+For ChatGPT and Codex, install the NewsCatcher plugin from the
+[plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a)
+([ChatGPT steps](https://www.newscatcherapi.com/docs/integrations/chatgpt), [Codex steps](https://www.newscatcherapi.com/docs/integrations/codex)).
+You sign in with your NewsCatcher account, and it has its own, smaller set of
+skills for news search, company news, monitors and the agent.
 
 You do not call skills by name: ask for the task, and the assistant loads the
 matching skill.
@@ -3244,15 +3254,97 @@ See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [cr
 [troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
 
 
+# ChatGPT
+Source: https://www.newscatcherapi.com/docs/integrations/chatgpt
+Section: Latest > Documentation > Integrations
+
+Add NewsCatcher to ChatGPT from the plugin directory.
+
+Install the NewsCatcher plugin to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](https://www.newscatcherapi.com/docs/agent/overview) from
+ChatGPT. The plugin connects to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp)
+and adds skills for common news tasks. You sign in with your NewsCatcher
+account; there is no key to copy.
+
+ChatGPT and [Codex](https://www.newscatcherapi.com/docs/integrations/codex) share one plugin directory, so a
+plugin you install in ChatGPT works in Codex too.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- An API key in your NewsCatcher workspace. The plugin uses your workspace's
+  default key.
+
+## Connect
+
+**Step 1: Open the plugin**
+
+Open the
+[NewsCatcher plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a),
+or open **Plugins** in ChatGPT and search for NewsCatcher.
+
+**Step 2: Install**
+
+Select **Install plugin** and log in to ChatGPT if it asks you to.
+
+**Step 3: Sign in**
+
+When ChatGPT asks you to connect NewsCatcher, sign in to the NewsCatcher
+platform and approve access.
+
+## Check the connection
+
+Open a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+To call the plugin directly, type `@` in the chat box and choose NewsCatcher.
+
+## What the plugin includes
+
+- **The server connection**, signed in with your NewsCatcher account.
+- **Skills** for news search, company news, news monitors, research with the
+  agent, and choosing between the News API and the agent for a question.
+
+You do not call skills by name: ask for the task, and ChatGPT loads the
+matching skill.
+
+## Troubleshooting
+
+**Signed in, but tools say there is no API key**
+
+Your default workspace has no API key. Create one in the
+[platform](https://platform.newscatcherapi.com) and try again.
+
+**Tools do not appear**
+
+Check in **Plugins** that NewsCatcher is installed and turned on, then
+start a new chat. In a work or school workspace, an admin may need to
+allow the plugin.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
 # Codex
 Source: https://www.newscatcherapi.com/docs/integrations/codex
 Section: Latest > Documentation > Integrations
 
-Add the NewsCatcher MCP server to Codex.
+Add NewsCatcher to Codex as a plugin with skills, or as an MCP server.
 
 Connect Codex to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the
 news, count articles over time, follow one story across newsrooms and run the
 [agent](https://www.newscatcherapi.com/docs/agent/overview) while you work.
+
+There are two ways to connect:
+
+- **The plugin.** Install NewsCatcher from the
+  [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a)
+  that Codex shares with [ChatGPT](https://www.newscatcherapi.com/docs/integrations/chatgpt). It adds the server
+  and skills for common news tasks, and you sign in with your NewsCatcher
+  account.
+- **The server.** Add the server yourself, then sign in or use an API key.
 
 ## Before you start
 
@@ -3262,7 +3354,29 @@ news, count articles over time, follow one story across newsrooms and run the
 
 ## Connect
 
-**Sign in**
+**Plugin**
+
+**Step 1: Install the plugin**
+
+In the Codex app, open **Plugins**, search for NewsCatcher and select
+**+** to install it. In the Codex CLI, run `codex`, then `/plugins`,
+and install NewsCatcher from the list.
+
+You can also install it from the
+[NewsCatcher plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a).
+A plugin installed in ChatGPT is available in Codex too.
+
+**Step 2: Sign in**
+
+When Codex asks you to connect NewsCatcher, sign in with your
+NewsCatcher account and approve access. The plugin uses your
+workspace's default API key. If you have no key yet, create one in the
+[platform](https://platform.newscatcherapi.com).
+
+    Plugins are not available in the Codex IDE extension. Install the plugin
+    from the Codex app or CLI, or add the server by hand.
+
+**Server (sign in)**
 
 ```bash
 codex mcp add newscatcher --url https://mcp.newscatcherapi.com/mcp
@@ -3274,7 +3388,7 @@ On a machine without a browser, run
 `codex mcp login newscatcher --no-browser` and paste the redirect URL
 back.
 
-**API key**
+**Server (API key)**
 
 Add to `~/.codex/config.toml`:
 
@@ -3296,8 +3410,9 @@ Open a new terminal, then run `codex`.
 
 ## Check the connection
 
-In Codex, run `/mcp` and check that `newscatcher` is listed. Then ask: "Check
-my NewsCatcher account." This calls `get_account`, which is free, and shows
+In Codex, run `/mcp` and check that `newscatcher` is listed. If you installed
+the plugin, run `/plugins` and check that NewsCatcher is installed and turned
+on. Then start a new session and ask: "Check my NewsCatcher account." This calls `get_account`, which is free, and shows
 your plan and balance.
 
 See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
