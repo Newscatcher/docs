@@ -1,12 +1,21 @@
 ---
 title: Codex
-description: Add the NewsCatcher MCP server to Codex.
+description: Add NewsCatcher to Codex as a plugin with skills, or as an MCP server.
 icon: "/logos/integrations/openai.svg"
 ---
 
 Connect Codex to the NewsCatcher [MCP server](/integrations/mcp) to search the
 news, count articles over time, follow one story across newsrooms and run the
 [agent](/agent/overview) while you work.
+
+There are two ways to connect:
+
+- **The plugin.** Install NewsCatcher from the
+  [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a)
+  that Codex shares with [ChatGPT](/integrations/chatgpt). It adds the server
+  and skills for common news tasks, and you sign in with your NewsCatcher
+  account.
+- **The server.** Add the server yourself, then sign in or use an API key.
 
 ## Before you start
 
@@ -17,7 +26,30 @@ news, count articles over time, follow one story across newsrooms and run the
 ## Connect
 
 <Tabs>
-  <Tab title="Sign in">
+  <Tab title="Plugin">
+    <Steps>
+      <Step title="Install the plugin">
+        In the Codex app, open **Plugins**, search for NewsCatcher and select
+        **+** to install it. In the Codex CLI, run `codex`, then `/plugins`,
+        and install NewsCatcher from the list.
+
+        You can also install it from the
+        [NewsCatcher plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6b0d85181d48819192e787f6be04a38a).
+        A plugin installed in ChatGPT is available in Codex too.
+      </Step>
+      <Step title="Sign in">
+        When Codex asks you to connect NewsCatcher, sign in with your
+        NewsCatcher account and approve access. The plugin uses your
+        workspace's default API key. If you have no key yet, create one in the
+        [platform](https://platform.newscatcherapi.com).
+      </Step>
+    </Steps>
+
+    Plugins are not available in the Codex IDE extension. Install the plugin
+    from the Codex app or CLI, or add the server by hand.
+  </Tab>
+
+  <Tab title="Server (sign in)">
     ```bash
     codex mcp add newscatcher --url https://mcp.newscatcherapi.com/mcp
     codex mcp login newscatcher
@@ -29,7 +61,7 @@ news, count articles over time, follow one story across newsrooms and run the
     back.
   </Tab>
 
-  <Tab title="API key">
+  <Tab title="Server (API key)">
     Add to `~/.codex/config.toml`:
 
     ```toml
@@ -52,8 +84,9 @@ news, count articles over time, follow one story across newsrooms and run the
 
 ## Check the connection
 
-In Codex, run `/mcp` and check that `newscatcher` is listed. Then ask: "Check
-my NewsCatcher account." This calls `get_account`, which is free, and shows
+In Codex, run `/mcp` and check that `newscatcher` is listed. If you installed
+the plugin, run `/plugins` and check that NewsCatcher is installed and turned
+on. Then start a new session and ask: "Check my NewsCatcher account." This calls `get_account`, which is free, and shows
 your plan and balance.
 
 See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),

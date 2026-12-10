@@ -84,6 +84,7 @@
                   "integrations/claude",
                   "integrations/claude-code",
                   "integrations/codex",
+                  "integrations/chatgpt",
                   "integrations/cursor",
                   {
                     "group": "More clients",
