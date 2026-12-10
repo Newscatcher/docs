@@ -157,9 +157,9 @@ Every page is available as Markdown: the links below end in `.md`. Drop `.md` fo
 - [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp.md): Use the News API and the agent from Claude, Cursor and other MCP clients.
 - [Claude.ai and Claude Desktop](https://www.newscatcherapi.com/docs/integrations/claude.md): Add NewsCatcher to Claude.ai and Claude Desktop as a custom connector.
 - [Claude Code](https://www.newscatcherapi.com/docs/integrations/claude-code.md): Add NewsCatcher to Claude Code as an MCP server, or as a plugin with skills.
+- [Codex](https://www.newscatcherapi.com/docs/integrations/codex.md): Add the NewsCatcher MCP server to Codex.
 - [Cursor](https://www.newscatcherapi.com/docs/integrations/cursor.md): Add NewsCatcher to Cursor as an MCP server, or as a plugin with skills.
 - [VS Code](https://www.newscatcherapi.com/docs/integrations/vscode.md): Add the NewsCatcher MCP server to GitHub Copilot in VS Code.
-- [Codex](https://www.newscatcherapi.com/docs/integrations/codex.md): Add the NewsCatcher MCP server to Codex.
 - [Windsurf (Devin Desktop)](https://www.newscatcherapi.com/docs/integrations/windsurf.md): Add the NewsCatcher MCP server to Windsurf, now called Devin Desktop.
 - [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli.md): Add the NewsCatcher MCP server to Gemini CLI.
 - [OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw.md): Add the NewsCatcher MCP server to OpenClaw.

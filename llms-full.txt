@@ -3240,6 +3240,67 @@ See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [cr
 [troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
 
 
+# Codex
+Source: https://www.newscatcherapi.com/docs/integrations/codex
+Section: Latest > Documentation > Integrations
+
+Add the NewsCatcher MCP server to Codex.
+
+Connect Codex to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the
+news, count articles over time, follow one story across newsrooms and run the
+[agent](https://www.newscatcherapi.com/docs/agent/overview) while you work.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+**Sign in**
+
+```bash
+codex mcp add newscatcher --url https://mcp.newscatcherapi.com/mcp
+codex mcp login newscatcher
+```
+
+Your browser opens the NewsCatcher sign-in. Sign in and approve access.
+On a machine without a browser, run
+`codex mcp login newscatcher --no-browser` and paste the redirect URL
+back.
+
+**API key**
+
+Add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.newscatcher]
+url = "https://mcp.newscatcherapi.com/mcp"
+bearer_token_env_var = "NEWSCATCHER_API_KEY"
+```
+
+Codex reads the key from the `NEWSCATCHER_API_KEY` environment variable,
+so the key stays out of the file. Set it in the shell you start Codex
+from, for example in `~/.zshrc` or `~/.bashrc`:
+
+```bash
+export NEWSCATCHER_API_KEY="YOUR_API_KEY"
+```
+
+Open a new terminal, then run `codex`.
+
+## Check the connection
+
+In Codex, run `/mcp` and check that `newscatcher` is listed. Then ask: "Check
+my NewsCatcher account." This calls `get_account`, which is free, and shows
+your plan and balance.
+
+See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
+[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
+[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
+
+
 # Cursor
 Source: https://www.newscatcherapi.com/docs/integrations/cursor
 Section: Latest > Documentation > Integrations
@@ -3400,67 +3461,6 @@ works for now:
 Open Copilot Chat and ask: "Check my NewsCatcher account." This calls
 `get_account`, which is free, and shows your plan and balance. Expand the tool
 call in the reply to confirm it called `get_account`.
-
-See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
-[limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more
-[troubleshooting](https://www.newscatcherapi.com/docs/integrations/mcp#troubleshooting) on the MCP server page.
-
-
-# Codex
-Source: https://www.newscatcherapi.com/docs/integrations/codex
-Section: Latest > Documentation > Integrations > More clients
-
-Add the NewsCatcher MCP server to Codex.
-
-Connect Codex to the NewsCatcher [MCP server](https://www.newscatcherapi.com/docs/integrations/mcp) to search the
-news, count articles over time, follow one story across newsrooms and run the
-[agent](https://www.newscatcherapi.com/docs/agent/overview) while you work.
-
-## Before you start
-
-- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
-  calls draw on the same credit balance as the API.
-- To connect without signing in, an API key from the platform.
-
-## Connect
-
-**Sign in**
-
-```bash
-codex mcp add newscatcher --url https://mcp.newscatcherapi.com/mcp
-codex mcp login newscatcher
-```
-
-Your browser opens the NewsCatcher sign-in. Sign in and approve access.
-On a machine without a browser, run
-`codex mcp login newscatcher --no-browser` and paste the redirect URL
-back.
-
-**API key**
-
-Add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.newscatcher]
-url = "https://mcp.newscatcherapi.com/mcp"
-bearer_token_env_var = "NEWSCATCHER_API_KEY"
-```
-
-Codex reads the key from the `NEWSCATCHER_API_KEY` environment variable,
-so the key stays out of the file. Set it in the shell you start Codex
-from, for example in `~/.zshrc` or `~/.bashrc`:
-
-```bash
-export NEWSCATCHER_API_KEY="YOUR_API_KEY"
-```
-
-Open a new terminal, then run `codex`.
-
-## Check the connection
-
-In Codex, run `/mcp` and check that `newscatcher` is listed. Then ask: "Check
-my NewsCatcher account." This calls `get_account`, which is free, and shows
-your plan and balance.
 
 See the [tools](https://www.newscatcherapi.com/docs/integrations/mcp#tools), [credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits),
 [limits](https://www.newscatcherapi.com/docs/integrations/mcp#limits) and more

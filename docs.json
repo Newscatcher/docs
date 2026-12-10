@@ -83,6 +83,7 @@
                   "integrations/mcp",
                   "integrations/claude",
                   "integrations/claude-code",
+                  "integrations/codex",
                   "integrations/cursor",
                   {
                     "group": "More clients",
@@ -90,7 +91,6 @@
                     "expanded": false,
                     "pages": [
                       "integrations/vscode",
-                      "integrations/codex",
                       "integrations/windsurf",
                       "integrations/gemini-cli",
                       "integrations/openclaw",
