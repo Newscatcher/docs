@@ -381,7 +381,9 @@ The server also has two guides you can read as resources:
 ## Credits and limits
 
 One balance of NCC credits pays for everything. Only successful work is
-charged, and a search that finds nothing is still a success.
+charged, and a search that finds nothing is still a success. The same holds
+for agent runs and monitor runs: one that finds nothing is charged. Failed
+runs are free, and so is a run cancelled before it delivers anything.
 
 | Call | Credits |
 |---|---|
@@ -3017,6 +3019,8 @@ Tool calls cost the same as the API requests behind them. See
 - Agent runs and monitors are charged like runs started through the API. Ask
   for a dry run first ("how much would this cost?") to get the estimate for
   free.
+- A run or monitor run that finds nothing is still charged. Failed runs are
+  free, and so is a run you cancel before it delivers anything.
 - Adding rows to a run (`continue_run_id`) costs only the 50-row blocks the
   new rows start beyond the blocks the run already paid for, and nothing if it
   adds no rows.
@@ -8229,6 +8233,16 @@ Source: https://www.newscatcherapi.com/docs/changelog
 Section: Latest > Changelog
 
 New features and changes to the News API and the agent.
+
+**December 8, 2026: MCP server 0.5.1**
+
+## Clearer costs for empty and cancelled runs
+
+- **Fixed**: the assistant no longer says that runs which find nothing are
+  free. An agent run or monitor run that finds nothing is charged; only
+  failed runs are free. See [Credits](https://www.newscatcherapi.com/docs/integrations/mcp#credits).
+- **Fixed**: `cancel_research` no longer promises that every cancelled run
+  is free. A run cancelled before it delivers anything is not charged.
 
 **December 7, 2026: News API 1.4.0**
 

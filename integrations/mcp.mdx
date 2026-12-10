@@ -415,6 +415,8 @@ Tool calls cost the same as the API requests behind them. See
 - Agent runs and monitors are charged like runs started through the API. Ask
   for a dry run first ("how much would this cost?") to get the estimate for
   free.
+- A run or monitor run that finds nothing is still charged. Failed runs are
+  free, and so is a run you cancel before it delivers anything.
 - Adding rows to a run (`continue_run_id`) costs only the 50-row blocks the
   new rows start beyond the blocks the run already paid for, and nothing if it
   adds no rows.
