@@ -37,6 +37,8 @@ default auto-generated file produced by Mintlify.
   [llms.txt spec](https://llmstxt.org)
 - Excludes legacy specs (`events-api`, `news-api-v2`) from the API
   Specifications section
+- With `--full`, writes `llms-full.txt` instead: see
+  `generate_llms_full_txt.py` below
 
 **Usage:**
 
@@ -71,27 +73,23 @@ fails if the committed `llms.txt` does not match the freshly generated output.
 
 ### `generate_llms_full_txt.py`
 
-Generates `llms-full.txt` at the repository root: the full text of every docs
-page, as Markdown, for agents that read the docs in one request. It replaces
-the file Mintlify generates, which links to the `mintlify.dev` domain and
-covers the Latest docs only. `llms.txt` stays the short index of the Latest
-docs and links to this file.
+Generates `llms-full.txt` at the repository root: the same index as `llms.txt`
+plus the Enterprise APIs (Enterprise News API and Local News API). Like
+`llms.txt`, it holds key facts and a link to the Markdown version of every
+page, not the page text. `llms.txt` covers the Latest docs only and never
+names Enterprise; each file links to the other.
 
 **What it does:**
 
-- Reads `docs.json` and writes every page in navigation order: the Latest
-  version first, then Enterprise
-- Starts each page with `# <title>`, `Source:` (the page URL on
-  `www.newscatcherapi.com/docs`) and `Section:` (version, tab and groups)
-- Turns MDX components into Markdown: callouts become quotes, cards and
-  fields become lists, steps are numbered, tabs and accordions get a bold
-  title; imported snippets are inlined; `<Visibility for="humans">` is dropped
-- Makes every docs link absolute on `www.newscatcherapi.com/docs`
-- Writes endpoint pages from the OpenAPI spec (method and path, parameters,
-  request body, responses), for both `GET /search`-style navigation entries
-  and pages with `openapi:` frontmatter
-- Fails on an unknown MDX component or a broken `openapi:` reference, so a new
-  component is added to the converter instead of being copied raw
+- Runs `generate_llms_txt.py --full`: the shared template
+  (`scripts/llms-txt-template.txt`) fills `{ENTERPRISE_ROUTE}` and
+  `{ENTERPRISE}`, which stay empty in `llms.txt`
+- Builds the Enterprise section from
+  `scripts/llms-full-enterprise-template.txt` (hand-written key facts: base
+  URLs, `x-api-token` header, limits, access) and lists every page of the
+  Enterprise "News API" and "Local News API" tabs, by group
+- Resolves endpoint pages from their `openapi:` frontmatter and puts the GET
+  and POST page of one endpoint on one line
 
 **Usage:**
 
@@ -102,8 +100,7 @@ python scripts/generate_llms_full_txt.py --check
 
 `npm run llms:generate` runs this script after `generate_llms_txt.py`.
 
-**Requirements:** Python 3.10+, `pyyaml`. It imports the shared helpers of
-`generate_llms_txt.py`.
+**Requirements:** Python 3.10+, `pyyaml`.
 
 **CI:** `.github/workflows/llms-txt.yml` checks both files on every PR, and
 `update-latest-docs.yml` regenerates both in the release PRs.

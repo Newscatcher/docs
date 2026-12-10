@@ -1,0 +1,26 @@
+## Enterprise APIs
+
+Separate APIs for teams on an enterprise contract. They have their own API keys, base URLs and the `x-api-token` header: do not mix keys, headers or parameters with the News API and Agent above. Access starts with a [demo call](https://www.newscatcherapi.com/book-a-demo), followed by a trial key.
+
+- [Enterprise docs home]({BASE_URL}/home/index.md): what the Enterprise APIs are and how to get access
+- [API status](https://status.newscatcherapi.com)
+
+### Enterprise News API
+
+News search over 140,000+ sources, with NLP enrichment, clustering, deduplication, breaking news and a sources index.
+
+- Base URL: `https://v3-api.newscatcherapi.com/api`. Send the key in the `x-api-token` header.
+- Every endpoint takes `GET` (query string) or `POST` (JSON body). Use `POST` in production.
+- One query returns at most 10,000 articles, up to 1,000 per page. For more, see [Retrieve large datasets]({BASE_URL}/news-api/how-to/retrieve-more-than-10k-articles.md).
+- Client libraries: Python, TypeScript and Java.
+
+{ENTERPRISE_NEWS_API}
+
+### Local News API
+
+Local news from city, county and regional sources, with location detection and GeoNames filtering.
+
+- Base URL: `https://local-news.newscatcherapi.com/api`. Send the key in the `x-api-token` header.
+- Every endpoint takes `POST` with a JSON body. The `/advanced` endpoints filter by structured GeoNames locations.
+
+{ENTERPRISE_LOCAL_NEWS_API}
