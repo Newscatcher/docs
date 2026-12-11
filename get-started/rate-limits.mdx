@@ -13,7 +13,9 @@ Your plan sets:
 - how far back you can search;
 - whether you can open story pages, and how often;
 - the page size, depth, history and requests per second of `/articles`;
-- which Enterprise fields you can add with `include`.
+- which Enterprise fields you can add with `include`;
+- how many [News API monitors](/news/monitors) can be active, and how often
+  they can run.
 
 ## Check your plan
 
@@ -36,6 +38,7 @@ curl "https://api.newscatcherapi.com/news-api/subscription" \
 | `credits_per_search` | Credits one successful search costs, per effort level. |
 | `story` | Whether story pages are on, their requests per second and their price. |
 | `articles` | The limits and price of [`/articles`](/news/articles): `max_articles_per_page`, `max_articles_per_query`, `max_pages`, `historical_days`, `requests_per_second` and `credits_per_request`. |
+| `monitors` | The limits and prices of [News API monitors](#news-api-monitors). |
 | `extra_fields` | The Enterprise fields you can `include`. |
 | `credits_balance` | Credits left. Cached for up to 2 minutes; usage reaches it 1 to 3 minutes late. |
 
@@ -43,6 +46,10 @@ curl "https://api.newscatcherapi.com/news-api/subscription" \
 
 Over a rate limit you get `429` with a `Retry-After` header. Wait that many
 seconds, then retry the same request.
+
+Only `/search`, `/articles` and `/stories/{story_id}` count toward the
+requests per second and the daily request limit. `GET /subscription` and the
+`/monitors` calls do not.
 
 A `search_window` longer than your plan's history is not refused: it is cut to
 your history, and the response says `"clamped": true` in `window`. So is a
@@ -55,6 +62,23 @@ Two windows are refused instead:
 - a `search_window` over 30 days gets `422`: use [`/articles`](/news/articles)
   for older news;
 - an `/articles` window that ends before your plan's history gets `403`.
+
+## News API monitors
+
+The `monitors` field of `GET /subscription` holds your plan's limits for
+[News API monitors](/news/monitors). `GET /monitors` returns the same limits,
+with `active_count`, the number of monitors active now.
+
+| Field | What it tells you |
+|---|---|
+| `max_active` | The most monitors your organization can have active at once; `null` when there is no limit. Paused monitors do not count. Creating or resuming one more gets `403`. |
+| `min_interval_seconds` | The shortest time between two runs, for `interval_seconds` and for the closest two runs of a `cron`. A shorter schedule gets `422`. |
+| `max_results_per_run` | The largest `max_results_per_run` of an `articles` monitor. A larger one gets `403`. |
+| `credits_per_run` | Credits one run of a `search` monitor costs, per effort level. |
+| `credits_per_articles_page` | Credits an `articles` monitor run costs for each page of new articles. |
+
+A monitor that was over a limit before your plan changed keeps running. The
+longest interval is 15 days on every plan.
 
 ## Agent limits
 

@@ -1,0 +1,239 @@
+---
+title: "Monitors"
+sidebarTitle: "Monitors"
+description: "Run a search or an articles query on a schedule and get only the new results."
+---
+
+A News API monitor saves a `/search` or `/articles` query, runs it on a
+schedule and sends only the results it has not sent before to your webhooks.
+It also keeps the last 100 items it found, so you can read them with the API.
+
+| | `search` monitor | `articles` monitor |
+|---|---|---|
+| Runs | [`/search`](/news/quickstart) at an `effort` | [`/articles`](/news/articles) |
+| Each run sends | Up to `limit` new results | Every new article, up to `max_results_per_run` |
+| Looks back | `window_seconds` (default 2 days) | Since its last run |
+| Credits per run | 1, 5 or 10 NCC by `effort` | 5 NCC per page of new articles; free when nothing is new |
+
+To repeat agent research instead, see [Agent monitors](/agent/monitors).
+
+## Create a monitor
+
+Send the query in `params`, exactly as the body of `POST /search` or
+`POST /articles`, and a schedule:
+
+<Tabs>
+  <Tab title="Search monitor">
+    ```bash
+    curl -X POST "https://api.newscatcherapi.com/news-api/monitors" \
+      -H "x-api-key: $NEWSCATCHER_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "name": "Chip export rules",
+        "endpoint": "search",
+        "effort": "medium",
+        "params": { "q": "Nvidia export restrictions China", "limit": 20 },
+        "cron": "0 9 * * 1-5",
+        "timezone": "Europe/Berlin",
+        "webhook_ids": ["WEBHOOK_ID"]
+      }'
+    ```
+
+    `effort` is also the price of each run (default `medium`). A `high` run
+    takes 15 to 20 seconds and can send fewer than `limit` results.
+  </Tab>
+  <Tab title="Articles monitor">
+    ```bash
+    curl -X POST "https://api.newscatcherapi.com/news-api/monitors" \
+      -H "x-api-key: $NEWSCATCHER_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "name": "Rate decisions",
+        "endpoint": "articles",
+        "params": { "q": "\"interest rate\" AND (cut OR hike)", "languages": ["en"] },
+        "interval_seconds": 3600,
+        "max_results_per_run": 500
+      }'
+    ```
+
+    Without `webhook_ids`, the monitor runs and only keeps its results. Read
+    them with [`GET /monitors/{monitor_id}/results`](#read-what-a-monitor-found).
+  </Tab>
+</Tabs>
+
+The answer is `201` with the monitor. A new monitor runs at once.
+
+- **`params`**: the query syntax, filters and plan limits are the same as for
+  the endpoint. See [Writing queries](/news/writing-queries) and
+  [Filters](/news/filters).
+- **`webhook_ids`**: 0 to 5 webhooks you created in the Platform. An inactive
+  webhook, or another organization's, gets `403`; an unknown one gets `404`.
+- **`backfill`** (default `false`): the first check is one call for what
+  matches now. A `search` monitor sends up to `limit` results; an `articles`
+  monitor sends the newest page, at most 100 articles. With `true`, an
+  `articles` monitor sends what matched in the last 2 days, up to
+  `max_results_per_run`. The first check is charged like any run.
+
+<Warning>
+  A monitor sets its own window, order and page, so it accepts and ignores
+  `search_window` and `sort_by` (`search`), and `from_date`, `to_date`, `page`
+  and `page_size` (`articles`). A field your plan does not include, such as an
+  `include` value, is left out of the results without an error.
+</Warning>
+
+## Schedule
+
+Send **either** `interval_seconds` **or** `cron`, not both. Sending both, or
+neither, gets `422`.
+
+| Field | What it does |
+|---|---|
+| `interval_seconds` | Seconds between two runs. At least your plan's shortest interval, at most 1,296,000 (15 days). |
+| `cron` | Five fields: minute, hour, day of month, month, day of week. `0 9 * * 1-5` is 09:00 on weekdays, `*/30 * * * *` every 30 minutes. Names such as `MON` work; seconds and `@daily` do not. |
+| `timezone` | The IANA time zone `cron` is read in, for example `America/New_York`. Default `UTC`. Only with `cron`. Daylight saving is followed. |
+
+The first check runs at once; a cron applies from the run after it. A run
+starts up to 30 seconds after each time of its cron.
+
+The runs of a cron must be at least your plan's shortest interval apart, also
+where the gap is shortest (for example around the end of an hour). To check a
+cron before you save it, send it to `POST /monitors/schedule/preview`. It is
+free and returns the next runs in UTC and in local time, the cron in words, the
+shortest and longest gap, and `allowed`, with `message` explaining why when
+your plan does not allow it:
+
+```json POST /monitors/schedule/preview
+{ "cron": "*/7 * * * *", "timezone": "UTC", "count": 5 }
+```
+
+## What counts as new
+
+- **`search` monitors** send each article once. With `collapse: "story"` in
+  `params`, they send each story once: a later article of a story already sent
+  is not sent. At `effort: "high"` they also drop articles that report an
+  event already sent from another outlet.
+- **`articles` monitors** read the articles collected since their last run,
+  newest first. Articles that share a `dedup_id` count as one only when
+  `params` has `exclude_duplicates`.
+
+An `articles` run reads and sends at most `max_results_per_run` articles
+(default 100, at most 50,000, and no more than your plan allows). When more
+new articles match, the run sends the newest ones and skips the older ones of
+that period: the next run does not catch up on them. A run's `error` says how
+many it skipped. Raise `max_results_per_run` or narrow the query if you need
+them all.
+
+## Webhook deliveries
+
+A run with new results sends them to every webhook of the monitor. Webhooks
+are created in the Platform. Each webhook's type sets the format: `generic`
+(JSON), `slack`, `teams` or `custom` (your own template). A Slack or Teams
+message that would be too large is split into several. An `articles` run
+sends messages of up to 100 articles.
+
+A `generic` webhook receives:
+
+```json
+{
+  "event": "news_monitor.new_results",
+  "monitor": { "id": "MONITOR_ID", "name": "Chip export rules", "endpoint": "search" },
+  "run_id": "RUN_ID",
+  "batch_id": "BATCH_ID",
+  "created_at": "2026-12-11T09:00:12Z",
+  "count": 2,
+  "results": [ ... ]
+}
+```
+
+Each item of `results` has the shape `/search` or `/articles` returns. With a
+webhook that delivers one record at a time, each message has one `result`
+instead of `results`. Requests come with the user agent
+`NewsCatcher-Webhooks/1.0` unless the webhook sets its own.
+
+When a webhook does not accept a delivery, it is sent again a few times before
+the next run, and each webhook gets only what it did not accept. `400`, `404`
+and `410` answers are not retried. Results are kept in the monitor's results
+either way. After 10 failed runs in a row the monitor is paused with
+`paused_reason: "webhook_failing"`.
+
+## Read what a monitor found
+
+| To | Call |
+|---|---|
+| List your monitors | `GET /monitors` |
+| Get one monitor | `GET /monitors/{monitor_id}` |
+| Read the last 100 items it found, by run | `GET /monitors/{monitor_id}/results` |
+| Read its runs | `GET /monitors/{monitor_id}/runs` |
+
+`GET /monitors/{monitor_id}/results` returns `checks`, the latest first. Each
+check has the `run_id`, `delivered_at`, `count` and `items`. A monitor keeps
+100 items in all; the oldest go first. `limit` (1 to 100) and `offset` page
+through the checks.
+
+Each run in `GET /monitors/{monitor_id}/runs` has a `status`: `ok`, `empty`
+(nothing new), `search_failed` or `delivery_failed`. It also has `new`,
+`delivered`, `calls`, `credits` and `error`. `total` counts the runs kept.
+
+`GET /monitors` takes `limit` (1 to 200, default 50), `offset` and
+`ownership`. It also returns your plan's limits: `active_count`, `max_active`
+(`null` when unlimited), `min_interval_seconds` and `max_results_per_run`.
+
+## Run, change, pause and delete
+
+- **Run now**: `POST /monitors/{monitor_id}/run` answers `202` and a run
+  starts within seconds. It is charged like any run, and `next_run_at` does
+  not change. It gets `409` while the monitor is paused, running or already
+  asked to run, and `429` when a run started less than a minute ago.
+- **Change**: `PATCH /monitors/{monitor_id}` changes only the fields you send.
+  A new `params` starts the monitor over: the results it kept are deleted, and
+  its next run marks what exists as seen, sends nothing and is free. A
+  `search` monitor can change its `effort` without starting over. A shorter
+  `interval_seconds`, a new `cron` or a new `timezone` moves the next run.
+  `webhook_ids` replaces the current set; `[]` removes them all. `endpoint`
+  cannot change.
+- **Pause**: `POST /monitors/{monitor_id}/pause`. Nothing runs or is charged
+  while a monitor is paused.
+- **Resume**: `POST /monitors/{monitor_id}/resume` runs it at once. By
+  default (`backfill: true`) that run sends what was missed while it was
+  paused. With `{"backfill": false}` it only marks what exists as seen, sends
+  nothing and is free.
+- **Delete**: `DELETE /monitors/{monitor_id}` answers `204`. Its runs and
+  results are deleted too, and there is no undo.
+
+The service pauses a monitor by itself, shown in `paused_reason`:
+
+| `paused_reason` | Why | To fix |
+|---|---|---|
+| `out_of_credits` | Your balance is below 1 NCC. | Top up, then resume. |
+| `webhook_failing` | 10 runs in a row could not deliver, or none of its webhooks is active. | Fix or replace the webhook, then resume. |
+| `auth` | Its creator has no active API key. | Create a key, then resume. |
+
+A monitor you paused has `paused_reason: "user"`. Resuming is always manual.
+
+## Sharing
+
+A monitor belongs to the user who created it. Other members of your
+organization see it only when it is shared with them in the Platform. A
+shared monitor has `sharing_info` with its `permission`:
+
+- `view`: read the monitor, its runs and its results;
+- `edit`: also change, pause, resume and run it.
+
+Only the creator can delete a monitor or change its webhooks. Someone it is
+shared with sees `webhook_ids` as an empty list. Use `ownership=own` or
+`ownership=shared` on `GET /monitors` to list only yours or only the shared
+ones. A monitor you cannot access gets `404`.
+
+## Limits and credits
+
+Your plan sets how many monitors can be active at once, the shortest time
+between runs and the largest `max_results_per_run`. Paused monitors do not
+count. Creating or resuming a monitor over the limit gets `403`; a schedule
+under the shortest interval gets `422`. See
+[Rate limits](/get-started/rate-limits#news-api-monitors) for the
+`monitors` fields of `GET /subscription`, and
+[Credits and pricing](/get-started/credits-and-pricing#news-api-monitors) for
+the price of a run.
+
+Calls to `/monitors` are free. Runs are charged from your organization's
+balance.

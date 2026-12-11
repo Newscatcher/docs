@@ -26,7 +26,11 @@ description: Common questions about the News API and the agent.
     **Enterprise** in the version menu.
   </Accordion>
   <Accordion title="Do monitors push results to me?">
-    Not yet. Read new results with `GET /monitors/{monitor_id}/stories`,
-    `/rows` or `/runs`.
+    Yes, when you attach webhooks with `webhook_ids`. A
+    [News API monitor](/news/monitors#webhook-deliveries) sends each run's new
+    results to them; an [agent monitor](/agent/runs#webhooks) sends
+    `agent_monitor_results_ready`. You can also read the results with the API:
+    `GET /monitors/{monitor_id}/results` (News API), or
+    `GET /monitors/{monitor_id}/stories`, `/rows` or `/runs` (agent).
   </Accordion>
 </AccordionGroup>

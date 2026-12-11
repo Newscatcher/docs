@@ -10,10 +10,10 @@ Use the HTTP status to decide what to do:
 | `400` | The request was refused; its `code` says why (agent). | No, fix it first |
 | `401` | The API key is missing or invalid. | No |
 | `402` | Your credit balance does not cover the request (News API). | After topping up |
-| `403` | Your plan does not include what you asked for, or the key may not use this API. Agent: `no_agent_access` when your organization does not have the Agent product, a webhook that is not an active webhook of your workspace, or an action on a shared item that only its owner can take. | No |
+| `403` | Your plan does not include what you asked for, or the key may not use this API. News API monitors: your plan's limit of active monitors, or a webhook that is inactive or another organization's. Agent: `no_agent_access` when your organization does not have the Agent product, a webhook that is not an active webhook of your workspace, or an action on a shared item that only its owner can take. | No |
 | `404` | Unknown story, run, list or monitor. | No |
 | `408` | The search ran out of time (`/articles`). | After narrowing the window or the query, or using a smaller `page_size` |
-| `409` | The request conflicts with the current state of the run, list or monitor (agent). | After the state changes |
+| `409` | The request conflicts with the current state of the run, list or monitor. News API: a [monitor](/news/monitors) you asked to run now is paused, running or already asked to run. | After the state changes |
 | `413` | The request body or the uploaded file is too large (agent). | No |
 | `422` | A parameter is missing, invalid or unknown, or the body is not valid JSON. | No, fix it first |
 | `429` | A rate limit of your plan. | Yes, after `Retry-After` seconds |
