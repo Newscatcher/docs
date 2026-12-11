@@ -97,6 +97,11 @@ The body has `event`, `run_id` or `monitor_id`, `title`, `query`, `kind`,
 `records_count`, `updated_at` and `records`: the same rows as the run's table,
 or the monitor run's new stories or rows with their `change`.
 
+Webhook requests carry the header `User-Agent: NewsCatcher-Webhooks/1.0`, so
+you can allowlist them. A `User-Agent` set in the webhook's own headers
+replaces it. Each delivery is added to the webhook's history in the Platform,
+with the response your endpoint returned (up to 4 KB).
+
 With `keep_updated`, the monitor gets the run's `webhook_ids` too. Set
 `keep_updated.webhook_ids` to give it others, or `[]` for none.
 

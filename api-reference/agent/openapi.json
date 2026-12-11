@@ -3,7 +3,7 @@
   "info": {
     "title": "NewsCatcher Agent API",
     "description": "Agent runs (events from a query, or news about companies), company lists and monitors. Authenticate with your API key in the x-api-key header.",
-    "version": "1.25.0"
+    "version": "1.27.7"
   },
   "servers": [
     {
@@ -959,7 +959,7 @@
           "runs"
         ],
         "summary": "Continue Run",
-        "description": "Continue a succeeded events run with more rows (like CatchAll's continue_job): `max_rows` is the run's new\ntotal. The continuation works through what the run already found first (candidate events it did not pick,\narticles it fetched but did not read) and searches the News API only when that runs out. Rows it adds that the run\nalready has (same link, same key fields, same event) are left out. Follow it with\n`/runs/{continuation_id}/progress`; once it succeeds, `GET /runs/{run_id}` has every row, and the run's\nwebhooks get it again. Charged per started block of rows it adds beyond the run's paid blocks (no second job).",
+        "description": "Continue a succeeded events run with more rows: `max_rows` is the run's new\ntotal. The continuation works through what the run already found first (candidate events it did not pick,\narticles it fetched but did not read) and searches the News API only when that runs out. Rows it adds that the run\nalready has (same link, same key fields, same event) are left out. Follow it with\n`/runs/{continuation_id}/progress`; once it succeeds, `GET /runs/{run_id}` has every row, and the run's\nwebhooks get it again. Charged per started block of rows it adds beyond the run's paid blocks (no second job).",
         "operationId": "continue_run_runs__run_id__continue_post",
         "parameters": [
           {
@@ -6969,7 +6969,7 @@
             "maximum": 1000.0,
             "minimum": 1.0,
             "title": "Max Rows",
-            "description": "The run's new total of rows, more than it has now (like CatchAll's new_limit). One continuation adds up to your plan's rows per run; a run reaches 1,000 rows at most. Only a run that found every row it asked for (GET /runs/{id}: continuable) can be continued."
+            "description": "The run's new total of rows, more than it has now. One continuation adds up to your plan's rows per run; a run reaches 1,000 rows at most. Only a run that found every row it asked for (GET /runs/{id}: continuable) can be continued."
           }
         },
         "type": "object",
