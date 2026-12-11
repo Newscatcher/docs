@@ -49,6 +49,17 @@ Parameters and response schema of every endpoint, as Markdown.
 - [Get a story and its articles](https://www.newscatcherapi.com/docs/api-reference/search/get-a-story-and-its-articles.md): `GET /stories/{story_id}`
 - [List the articles that match a query](https://www.newscatcherapi.com/docs/api-reference/articles/list-the-articles-that-match-a-query.md): `GET /articles`
 - [List the articles that match a query (JSON body)](https://www.newscatcherapi.com/docs/api-reference/articles/list-the-articles-that-match-a-query-json-body.md): `POST /articles`
+- [Create a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/create-a-monitor.md): `POST /monitors`
+- [List your monitors](https://www.newscatcherapi.com/docs/api-reference/monitors/list-your-monitors.md): `GET /monitors`
+- [Get a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/get-a-monitor.md): `GET /monitors/{monitor_id}`
+- [Change a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/change-a-monitor.md): `PATCH /monitors/{monitor_id}`
+- [Delete a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/delete-a-monitor.md): `DELETE /monitors/{monitor_id}`
+- [Pause a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/pause-a-monitor.md): `POST /monitors/{monitor_id}/pause`
+- [Resume a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/resume-a-monitor.md): `POST /monitors/{monitor_id}/resume`
+- [Run a monitor now](https://www.newscatcherapi.com/docs/api-reference/monitors/run-a-monitor-now.md): `POST /monitors/{monitor_id}/run`
+- [List the runs of a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/list-the-runs-of-a-monitor.md): `GET /monitors/{monitor_id}/runs`
+- [Read what a monitor found](https://www.newscatcherapi.com/docs/api-reference/monitors/read-what-a-monitor-found.md): `GET /monitors/{monitor_id}/results`
+- [Preview a cron schedule](https://www.newscatcherapi.com/docs/api-reference/monitors/preview-a-cron-schedule.md): `POST /monitors/schedule/preview`
 - [Get subscription info](https://www.newscatcherapi.com/docs/api-reference/subscription/get-subscription-info.md): `GET /subscription`
 
 ### Agent
@@ -135,6 +146,7 @@ Every page is available as Markdown: the links below end in `.md`. Drop `.md` fo
 - [Writing queries](https://www.newscatcherapi.com/docs/news/writing-queries.md): Ask in plain words or keywords, in any language, and exclude terms with NOT.
 - [Stories](https://www.newscatcherapi.com/docs/news/stories.md): How articles are grouped into stories, and how to get every article of one story.
 - [Articles](https://www.newscatcherapi.com/docs/news/articles.md): List articles over the last 12 months, and page through the results.
+- [Monitors](https://www.newscatcherapi.com/docs/news/monitors.md): Run a search or an articles query on a schedule and get only the new results.
 - [Filters and sorting](https://www.newscatcherapi.com/docs/news/filters.md): Narrow a search by time window, language, country, publisher, coverage and content type, and choose the order of the results.
 - [Response fields](https://www.newscatcherapi.com/docs/news/response-fields.md): Every field of a search response, an articles response and an article.
 - [Best practices](https://www.newscatcherapi.com/docs/news/best-practices.md): Get better results and spend fewer credits with the News API.

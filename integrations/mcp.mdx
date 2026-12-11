@@ -257,7 +257,9 @@ The server also has two guides the assistant can read
 A news monitor saves a news query and checks it on a schedule. Each check
 keeps only the results that are new since the last one. Ask for "a monitor
 on this search" or "tell me daily about new articles on X", and the assistant
-calls `create_news_monitor`.
+calls `create_news_monitor`. The tools use the News API's
+[monitors](/news/monitors), which describes checks, webhook deliveries and
+sharing in full.
 
 - **Two kinds.** A search monitor (`endpoint=search`, the default) saves a
   `search_news` query and keeps ranked stories: 20 per check by default, up
@@ -286,7 +288,8 @@ calls `create_news_monitor`.
   catches up on what it missed. With `backfill=false`, that check only marks
   it as seen, for free.
 - A monitor someone shared with you shows as `shared with you`, with `view`
-  (read only) or `edit` access.
+  (read only) or `edit` access. Only its creator can delete it or change its
+  webhooks. See [Sharing](/news/monitors#sharing).
 
 News monitors are separate from the agent's [monitors](/agent/monitors):
 `get_monitor` and `update_monitor` do not see them, and the news monitor
@@ -332,7 +335,8 @@ Tool calls cost the same as the API requests behind them. See
   when nothing is new. An articles news monitor costs 5 credits per started
   block of up to 100 new articles (so at most 5 credits a check by default),
   and a check with nothing new is free. The first check, each **check now**
-  and the catch-up check when you resume are billed the same way.
+  and the catch-up check when you resume are billed the same way. See
+  [Credits and pricing](/get-started/credits-and-pricing#news-api-monitors).
 - `get_account`, `get_research`, `cancel_research`, `resend_results`,
   `get_monitor`, `get_monitor_updates`, `get_news_monitor`,
   `get_news_monitor_results`, `start_research` with `dry_run` and the company
@@ -391,7 +395,8 @@ Tool calls cost the same as the API requests behind them. See
   more at a time, and a run reaches 1,000 rows at most.
 - Your plan limits how many news monitors are active at once: 10 on the Free
   plan, 100 on others. Paused monitors do not count. `get_news_monitor`
-  shows how many you have, and `get_account` shows the limits.
+  shows how many you have, and `get_account` shows the limits. See
+  [Rate limits](/get-started/rate-limits#news-api-monitors).
 - A news monitor checks at most every 10 minutes (60 on the Free plan), and
   keeps its last 100 results. A **check now** within a minute of the
   monitor's last check is refused, and nothing is charged.
@@ -456,7 +461,8 @@ Tool calls cost the same as the API requests behind them. See
     check, and the webhook's history in the
     [platform](https://platform.newscatcherapi.com) shows what your endpoint
     answered. After 10 failed checks in a row, the monitor pauses: fix the
-    webhook, then ask the assistant to resume it.
+    webhook, then ask the assistant to resume it. See
+    [Webhook deliveries](/news/monitors#webhook-deliveries).
   </Accordion>
 
   <Accordion title="Research tools say the account does not have the Agent product">

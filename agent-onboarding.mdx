@@ -101,7 +101,8 @@ for each is on its page: [Cursor](/integrations/cursor),
 `x-api-key` header:
 
 - News API: `https://api.newscatcherapi.com/news-api` (`POST /search`,
-  `POST /articles`, `GET /stories/{story_id}`, `GET /subscription`)
+  `POST /articles`, `GET /stories/{story_id}`, `GET /subscription`, and
+  `/monitors` to run a search or an articles query on a schedule)
 - Agent API: `https://api.newscatcherapi.com/agent` (`POST /runs`,
   `GET /runs/{run_id}`, `/monitors`, `/companies/lists`)
 
@@ -184,6 +185,13 @@ wrong, empty or narrower than asked. Follow them on every call.
     agent runs, `get_research` returns the partial table; call it again until
     the run's status is `succeeded`, `failed` or `cancelled`. Do not start the
     run again.
+11. **A News API monitor (REST `/monitors`) sets its own window, order and
+    page.** It ignores `search_window` and `sort_by` (`search`) and
+    `from_date`, `to_date`, `page` and `page_size` (`articles`) in `params`,
+    and leaves out fields the plan does not include. An `articles` run sends
+    at most `max_results_per_run` articles (default 100): when more are new,
+    it sends the newest and skips the older ones for good. Check the run's
+    `error` in `GET /monitors/{monitor_id}/runs`.
 
 ## The tools
 
@@ -214,7 +222,10 @@ News monitors and agent monitors are separate. `get_monitor`,
 `get_monitor_updates` and `update_monitor` do not see news monitors; use
 `get_news_monitor`, `get_news_monitor_results` and `update_news_monitor`.
 A news monitor runs its first check as soon as it is created. Changing its
-query deletes the results it kept so far.
+query deletes the results it kept so far. A news monitor belongs to the person
+who created it: one shared with them shows as `shared with you`, and only its
+creator can delete it or change its webhooks. News monitors are the News API's
+[monitors](/news/monitors).
 
 `resend_results` is marked destructive, because a webhook delivery cannot be
 undone. Your client may ask the person to confirm before you call it.
@@ -237,8 +248,8 @@ runs are free, and so is a run cancelled before it delivers anything.
 | `get_story` | 1 |
 | Agent events run | 1,000 (`fast`), 3,000 (`standard`) or 6,000 (`max`), 50 rows included; each extra 50 rows adds 500, 1,500 or 3,000 |
 | Agent company run | 500 per company searched (`found` or `no_news`) |
-| News monitor, search (`endpoint=search`) | 1, 5 or 10 per check by `effort` (`low` default), even when nothing is new |
-| News monitor, articles (`endpoint=articles`) | 5 per started block of up to 100 new articles; a check with nothing new is free |
+| News monitor, search (`endpoint=search`, MCP or REST `/monitors`) | 1, 5 or 10 per check by `effort` (`low` default), even when nothing is new |
+| News monitor, articles (`endpoint=articles`, MCP or REST `/monitors`) | 5 per started block of up to 100 new articles; a check with nothing new is free |
 | `get_account`, `get_research`, `cancel_research`, `resend_results`, company lists, `get_monitor`, `get_monitor_updates`, `get_news_monitor`, `get_news_monitor_results`, `start_research(dry_run=true)` | Free |
 
 - **Check before big jobs.** `start_research(dry_run=true)` is free and shows
@@ -259,7 +270,8 @@ runs are free, and so is a run cancelled before it delivers anything.
   each check now (`update_news_monitor(action=run_now)`) is an extra billed
   check: do not repeat it. Your plan allows 10 active news monitors and a
   check every 60 minutes at most on Free, 100 and every 10 minutes on other
-  plans; paused monitors do not count.
+  plans; paused monitors do not count. See
+  [Rate limits](/get-started/rate-limits#news-api-monitors).
 - **Your plan limits how many agent runs go at once.** One more gets
   `429 too_many_runs`; wait for a run to finish.
 

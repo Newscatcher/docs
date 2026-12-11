@@ -11,7 +11,8 @@ description: New features and changes to the News API and the agent.
     save a news search or an article query and check it on a schedule:
     from every 10 minutes to every 15 days, or at set times with `cron` and a
     `timezone`. Each check keeps only what is new, and can send it to your
-    webhooks. See [News monitors](/integrations/mcp#news-monitors).
+    webhooks. They use the News API's [Monitors](/news/monitors); see
+    [News monitors](/integrations/mcp#news-monitors).
   - **Costs**: a search monitor costs 1, 5 or 10 credits a check by effort;
     an articles monitor costs 5 credits per started block of up to 100 new
     articles. `get_account` shows your plan's news monitor limits and prices.
@@ -21,6 +22,29 @@ description: New features and changes to the News API and the agent.
     shows the dates it searched.
   - **Fixed**: an account without the Agent product gets a clear message that
     research tools are not available and that the news tools still work.
+</Update>
+
+<Update label="December 11, 2026" description="News API 1.5.1">
+  ## News API monitors
+
+  - **Monitors**: `/monitors` saves a `/search` or `/articles` query, runs it
+    on an interval or a cron schedule and sends only the new results to your
+    webhooks (generic, Slack, Teams or custom). It keeps the last 100 items,
+    which you can read with `GET /monitors/{monitor_id}/results`. You can
+    run a monitor now, pause it, resume it, change it or share it. See
+    [Monitors](/news/monitors).
+  - **Credits**: a `search` monitor run costs 1, 5 or 10 NCC by `effort`; an
+    `articles` monitor run costs 5 NCC per page of new articles. Calls to
+    `/monitors` are free. See
+    [Credits and pricing](/get-started/credits-and-pricing#news-api-monitors).
+  - **Plan limits**: `GET /subscription` has a `monitors` field with the most
+    active monitors, the shortest interval, the largest
+    `max_results_per_run` and the price of a run. See
+    [Rate limits](/get-started/rate-limits#news-api-monitors).
+  - **Rate limits**: `GET /subscription` and `/monitors` calls no longer
+    count toward your requests per second or your daily request limit.
+  - **`409`**: running a monitor now while it is paused, running or already
+    asked to run gets `409 Conflict`. See [Errors](/get-started/errors).
 </Update>
 
 <Update label="December 11, 2026" description="Agent 1.27.7">
