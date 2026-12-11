@@ -26,6 +26,26 @@ description: New features and changes to the News API and the agent.
     asked to run gets `409 Conflict`. See [Errors](/get-started/errors).
 </Update>
 
+<Update label="December 11, 2026" description="Agent 1.27.7">
+  ## More of a company's own news, and webhook history
+
+  - **Company sources**: company runs with `read_web` also read the company's
+    LinkedIn page and its sites in other countries, and open more pages of
+    its own site. Posts there are kept only when they announce something,
+    such as a launch, a deal or results; event recaps, culture posts and job
+    ads are left out. Stories found there have `origin` `own`. See
+    [Company research](/agent/company-research).
+  - **Webhooks**: requests carry `User-Agent: NewsCatcher-Webhooks/1.0`, so
+    you can allowlist them, and the webhook's history in the Platform shows
+    your endpoint's response. See [Webhooks](/agent/runs#webhooks).
+  - **Fixed**: a story's `date` is the day its coverage starts, not the date
+    of one early article. See [Story columns](/agent/company-research#story-columns).
+  - **Fixed**: articles about one development of a large company are grouped
+    into one story again, instead of many one-article stories.
+  - **Fixed**: a run that stops unexpectedly now ends `failed` with
+    `internal_error` and is not charged, instead of staying `running`.
+</Update>
+
 <Update label="December 8, 2026" description="MCP server 0.5.1">
   ## Clearer costs for empty and cancelled runs
 
