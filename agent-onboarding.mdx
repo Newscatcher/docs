@@ -100,7 +100,8 @@ for each is on its page: [Cursor](/integrations/cursor),
 `x-api-key` header:
 
 - News API: `https://api.newscatcherapi.com/news-api` (`POST /search`,
-  `POST /articles`, `GET /stories/{story_id}`, `GET /subscription`)
+  `POST /articles`, `GET /stories/{story_id}`, `GET /subscription`, and
+  `/monitors` to run a search or an articles query on a schedule)
 - Agent API: `https://api.newscatcherapi.com/agent` (`POST /runs`,
   `GET /runs/{run_id}`, `/monitors`, `/companies/lists`)
 
@@ -181,6 +182,13 @@ wrong, empty or narrower than asked. Follow them on every call.
     agent runs, `get_research` returns the partial table; call it again until
     the run's status is `succeeded`, `failed` or `cancelled`. Do not start the
     run again.
+11. **A News API monitor (REST `/monitors`) sets its own window, order and
+    page.** It ignores `search_window` and `sort_by` (`search`) and
+    `from_date`, `to_date`, `page` and `page_size` (`articles`) in `params`,
+    and leaves out fields the plan does not include. An `articles` run sends
+    at most `max_results_per_run` articles (default 100): when more are new,
+    it sends the newest and skips the older ones for good. Check the run's
+    `error` in `GET /monitors/{monitor_id}/runs`.
 
 ## The tools
 
@@ -228,6 +236,7 @@ runs are free, and so is a run cancelled before it delivers anything.
 | `get_story` | 1 |
 | Agent events run | 1,000 (`fast`), 3,000 (`standard`) or 6,000 (`max`), 50 rows included; each extra 50 rows adds 500, 1,500 or 3,000 |
 | Agent company run | 500 per company searched (`found` or `no_news`) |
+| News API monitor run (REST) | `search`: 1, 5 or 10 by `effort`; `articles`: 5 per page of new articles, free when nothing is new |
 | `get_account`, `get_research`, `cancel_research`, `resend_results`, company lists, `get_monitor`, `get_monitor_updates`, `start_research(dry_run=true)` | Free |
 
 - **Check before big jobs.** `start_research(dry_run=true)` is free and shows

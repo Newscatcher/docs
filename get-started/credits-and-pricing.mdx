@@ -31,6 +31,25 @@ Your plan's prices are in the `credits_per_search`, `story` and `articles`
 fields of
 [`GET /subscription`](/get-started/rate-limits#check-your-plan).
 
+### News API monitors
+
+A [News API monitor](/news/monitors) is charged for each run, never for the
+calls that create, read or change it:
+
+| Run | Credits |
+|---|---|
+| `search` monitor, `effort=low` / `medium` / `high` | 1 / 5 / 10 NCC per run |
+| `articles` monitor | 5 NCC per page of new articles it reads; a run with nothing new is free |
+
+- The first check of a new monitor is charged like any run.
+- The check after a new `params`, or after a resume with `backfill: false`,
+  only marks what exists as seen. It is free.
+- **Run now** is charged like a scheduled run.
+- A webhook delivery that is sent again is not charged again.
+
+Your plan's prices are in the `monitors` field of
+[`GET /subscription`](/get-started/rate-limits#news-api-monitors).
+
 ## Agent
 
 An events run is charged per run, by its mode, and per extra 50 rows past the
@@ -85,7 +104,9 @@ results are not opened for 14 days; resume it to go on.
 
 ## When your balance runs out
 
-A News API request your balance does not cover gets `402`. A monitor whose
+A News API request your balance does not cover gets `402`. A News API monitor
+is paused with `paused_reason: "out_of_credits"` when your balance falls
+below 1 NCC. An agent monitor whose
 runs your balance no longer covers is paused with `paused_reason:
 "out_of_credits"`: top up, then resume it. Company monitors pause once the
 balance can't cover one daily update (100 NCC).

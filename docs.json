@@ -56,6 +56,7 @@
                   "news/writing-queries",
                   "news/stories",
                   "news/articles",
+                  "news/monitors",
                   "news/filters",
                   "news/response-fields",
                   "news/best-practices",
@@ -146,6 +147,23 @@
                     "pages": [
                       "GET /articles",
                       "POST /articles"
+                    ]
+                  },
+                  {
+                    "group": "Monitors",
+                    "openapi": "api-reference/news-api/openapi.json",
+                    "pages": [
+                      "POST /monitors",
+                      "GET /monitors",
+                      "GET /monitors/{monitor_id}",
+                      "PATCH /monitors/{monitor_id}",
+                      "DELETE /monitors/{monitor_id}",
+                      "POST /monitors/{monitor_id}/pause",
+                      "POST /monitors/{monitor_id}/resume",
+                      "POST /monitors/{monitor_id}/run",
+                      "GET /monitors/{monitor_id}/runs",
+                      "GET /monitors/{monitor_id}/results",
+                      "POST /monitors/schedule/preview"
                     ]
                   },
                   {
