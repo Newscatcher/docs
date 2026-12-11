@@ -9,8 +9,9 @@ The NewsCatcher MCP server lets an AI assistant search the news and run the
 tools, and answers with headlines, summaries, sources and links.
 
 - **News**: ranked search in every language, every article that matches a
-  query over 12 months, article counts over time, and the coverage of one
-  story.
+  query over 12 months, article counts over time, the coverage of one
+  story, and news monitors that check a query on a schedule and keep only
+  what is new.
 - **Agent**: verified tables of events (and more rows for a table that filled
   up), news about a list of companies, saved company lists, monitors that
   bring only what is new, and results sent to your webhooks.
@@ -198,7 +199,7 @@ matching skill.
 
 ## Tools
 
-The server has 16 tools in four toolsets.
+The server has 20 tools in four toolsets.
 
 | Toolset | Tool | What it does | Learn more |
 |---|---|---|---|
@@ -206,18 +207,22 @@ The server has 16 tools in four toolsets.
 | `news` | `list_articles` | Every article that matches a query over 12 months, with the exact total; can tally them by outlet, author, country or language | [Every matching article](/news/articles) |
 | `news` | `count_articles` | Article counts per day, week or month for up to five queries, for trends and share of voice | [Every matching article](/news/articles) |
 | `news` | `get_story` | All coverage of one story: newsrooms, languages and the earliest articles | [Stories](/news/stories) |
-| `news` | `get_account` | Plan, credit balance and limits | [Rate limits](/get-started/rate-limits) |
+| `news` | `get_account` | Plan, credit balance and limits, including your plan's news monitor limits and prices | [Rate limits](/get-started/rate-limits) |
 | `research` | `start_research` | Starts an agent run for events or companies, or adds rows to a finished events run (`continue_run_id`). `dry_run` estimates time and cost for free | [Event research](/agent/event-research), [get more rows](/agent/event-research#get-more-rows), [company research](/agent/company-research) |
 | `research` | `get_research` | Waits for a run and shows its table, or lists your runs. Says when a run can get more rows | [Results and exports](/agent/results-and-exports) |
 | `research` | `cancel_research` | Stops a run | [Runs](/agent/runs) |
 | `research` | `resend_results` | Sends a run's or a monitor run's results to its webhooks again | [Webhooks](/agent/runs#webhooks) |
 | `lists` | `save_company_list`, `get_company_list`, `edit_company_list` | Reusable lists of companies. `get_company_list` finds a list by name or by a company in it | [Company lists](/agent/company-lists) |
 | `monitors` | `create_monitor`, `get_monitor`, `get_monitor_updates`, `update_monitor` | Repeat research on a schedule and read only what is new. `get_monitor` finds a monitor by name or topic and marks your free monitor | [Monitors](/agent/monitors) |
+| `monitors` | `create_news_monitor`, `get_news_monitor`, `get_news_monitor_results`, `update_news_monitor` | Save a `search_news` or `list_articles` query, check it on a schedule and keep only the new results. `get_news_monitor` finds a monitor by name or words | [News monitors](#news-monitors) |
 
 Defaults to know:
 
-- `search_news` searches the last 7 days and returns 10 articles. Set
-  `window` (up to 30 days) and `limit` for more.
+- `search_news` searches the dates your request names in words ("this
+  week", "yesterday", "since March"), or else the last 7 days, and returns 10
+  articles. Set `window` (up to 30 days) and `limit` for more; a `window`
+  overrides the dates in the request. At `effort=high` it returns only the
+  stories that match, so it can return fewer than `limit`.
 - `list_articles` covers the last 7 days unless `from` is set, so a count with
   no `from` is a 7-day count.
 - An events run asks for 50 rows, or 100 with `max_rows`. When a run found
@@ -227,9 +232,11 @@ Defaults to know:
 - To send results to your [webhooks](/agent/runs#webhooks), give the assistant
   the webhook ids from the **Webhooks** page of the
   [platform](https://platform.newscatcherapi.com). It passes them as
-  `webhook_ids` to `start_research` or `create_monitor`.
+  `webhook_ids` to `start_research`, `create_monitor` or
+  `create_news_monitor`. You create webhooks only in the platform: no tool
+  creates or lists them.
 - `get_monitor` and `get_company_list` take `search`, `limit` and `cursor`
-  for long lists.
+  for long lists. `get_news_monitor` takes `search`, `limit` and `offset`.
 - `get_monitor_updates` with `feed=true` shows everything a monitor has
   found, one page at a time. It says which items of the feed's total it shows
   and where the next page starts; the assistant passes that as `offset`. A
@@ -244,6 +251,49 @@ The server also has two guides the assistant can read
 (`newscatcher://guides/query-syntax` and
 `newscatcher://guides/research-agent`) and three prompts: `news_briefing`,
 `company_watch` and `event_dataset`.
+
+### News monitors
+
+A news monitor saves a news query and checks it on a schedule. Each check
+keeps only the results that are new since the last one. Ask for "a monitor
+on this search" or "tell me daily about new articles on X", and the assistant
+calls `create_news_monitor`. The tools use the News API's
+[monitors](/news/monitors), which describes checks, webhook deliveries and
+sharing in full.
+
+- **Two kinds.** A search monitor (`endpoint=search`, the default) saves a
+  `search_news` query and keeps ranked stories: 20 per check by default, up
+  to 100 (`limit`), at `effort=low` unless you ask for `medium` or `high`. An
+  articles monitor (`endpoint=articles`) saves a `list_articles` boolean
+  query and keeps every new article, up to 100 per check by default.
+- **Schedule.** Daily by default. Set `every_minutes`, from 10 minutes (60 on
+  the Free plan) to 15 days, or `cron` with a `timezone` for set times, such
+  as weekdays at 9:00 in your zone. Give one or the other, not both.
+- **The first check runs right away** and is billed like any check. It keeps
+  what matches now, or with `backfill=true`, what matches from the last 2
+  days.
+- **Results.** `get_news_monitor_results` shows what the monitor kept, by
+  check, latest first: the last 100 results, with source, date and link. To
+  also get each check's results at your endpoint, give up to 5 webhook ids
+  (`webhook_ids`).
+- **Manage it.** `get_news_monitor` lists your news monitors, or shows one
+  with its schedule, state, recent checks and a link to its page in the
+  [platform](https://platform.newscatcherapi.com). `update_news_monitor`
+  pauses, resumes, checks now, renames, changes the words, schedule, effort
+  or webhooks, or deletes a monitor.
+- **New words start over.** When you change a monitor's query, the results
+  kept so far are deleted, and the next check only marks what exists as
+  seen: it keeps nothing and is free.
+- **Resume.** Resuming a paused monitor runs one check right away that
+  catches up on what it missed. With `backfill=false`, that check only marks
+  it as seen, for free.
+- A monitor someone shared with you shows as `shared with you`, with `view`
+  (read only) or `edit` access. Only its creator can delete it or change its
+  webhooks. See [Sharing](/news/monitors#sharing).
+
+News monitors are separate from the agent's [monitors](/agent/monitors):
+`get_monitor` and `update_monitor` do not see them, and the news monitor
+tools do not see agent monitors.
 
 ### Load only some tools
 
@@ -281,9 +331,16 @@ Tool calls cost the same as the API requests behind them. See
 - Adding rows to a run (`continue_run_id`) costs only the 50-row blocks the
   new rows start beyond the blocks the run already paid for, and nothing if it
   adds no rows.
+- A search news monitor costs 1, 5 or 10 credits a check by effort, even
+  when nothing is new. An articles news monitor costs 5 credits per started
+  block of up to 100 new articles (so at most 5 credits a check by default),
+  and a check with nothing new is free. The first check, each **check now**
+  and the catch-up check when you resume are billed the same way. See
+  [Credits and pricing](/get-started/credits-and-pricing#news-api-monitors).
 - `get_account`, `get_research`, `cancel_research`, `resend_results`,
-  `get_monitor`, `get_monitor_updates`, `start_research` with `dry_run` and
-  the company list tools are free.
+  `get_monitor`, `get_monitor_updates`, `get_news_monitor`,
+  `get_news_monitor_results`, `start_research` with `dry_run` and the company
+  list tools are free.
 
 <Tip>
   The server tells the assistant to confirm large agent jobs with you before
@@ -316,6 +373,11 @@ Tool calls cost the same as the API requests behind them. See
 
 > That table filled up. Add 50 more rows to it.
 
+**A news monitor**
+
+> Watch the news for "Nvidia" AND (export OR tariffs) every weekday at 9:00
+> Berlin time, and show me what it finds.
+
 **Companies**
 
 > Get the last 90 days of funding and acquisition news for stripe.com,
@@ -331,6 +393,13 @@ Tool calls cost the same as the API requests behind them. See
   [exports](/agent/results-and-exports).
 - An events run asks for 100 rows at most. Adding rows to it brings up to 100
   more at a time, and a run reaches 1,000 rows at most.
+- Your plan limits how many news monitors are active at once: 10 on the Free
+  plan, 100 on others. Paused monitors do not count. `get_news_monitor`
+  shows how many you have, and `get_account` shows the limits. See
+  [Rate limits](/get-started/rate-limits#news-api-monitors).
+- A news monitor checks at most every 10 minutes (60 on the Free plan), and
+  keeps its last 100 results. A **check now** within a minute of the
+  monitor's last check is refused, and nothing is charged.
 - A tool call answers within about four minutes. If a run is still going,
   `get_research` returns what it has; ask the assistant to check again. If
   the API is slow to answer, the tool returns an error with a Correlation-ID
@@ -383,6 +452,23 @@ Tool calls cost the same as the API requests behind them. See
     rows has nothing more to give: ask for a new run instead (`standard` and
     `max` search more widely). A run that is already getting more rows has to
     finish that first. See [Get more rows](/agent/event-research#get-more-rows).
+  </Accordion>
+
+  <Accordion title="A news monitor did not send results to my webhook">
+    What a check finds is kept in `get_news_monitor_results`, whatever your
+    webhook answers. A refused batch is sent again a few times before the
+    next check, at no charge. `get_news_monitor` shows the reason next to the
+    check, and the webhook's history in the
+    [platform](https://platform.newscatcherapi.com) shows what your endpoint
+    answered. After 10 failed checks in a row, the monitor pauses: fix the
+    webhook, then ask the assistant to resume it. See
+    [Webhook deliveries](/news/monitors#webhook-deliveries).
+  </Accordion>
+
+  <Accordion title="Research tools say the account does not have the Agent product">
+    Your organization does not have the agent, so research runs, company
+    lists and agent monitors are not available, and a smaller run does not
+    help. The news tools, news monitors included, still work.
   </Accordion>
 
   <Accordion title="The assistant mentions export_research or save_as">

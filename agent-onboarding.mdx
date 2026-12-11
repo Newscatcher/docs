@@ -45,7 +45,8 @@ server:
 | The news of each company in a list | `start_research` with `companies` or `company_list_id`, then `get_research` | Minutes |
 | More rows for a table that found every row it asked for | `start_research(continue_run_id=…)`, then `get_research` | Minutes |
 | Any of these again on a schedule | `start_research(keep_updated=true)` or `create_monitor`, then `get_monitor_updates` | Scheduled |
-| Results sent to the person's webhooks | `webhook_ids` on `start_research` or `create_monitor` (ids from the Platform's **Webhooks** page; ask, never invent); `resend_results` sends them again | When the run ends |
+| A news search or article query checked on a schedule, keeping only what is new | `create_news_monitor`, then `get_news_monitor_results`; `get_news_monitor` and `update_news_monitor` to manage it | Scheduled |
+| Results sent to the person's webhooks | `webhook_ids` on `start_research`, `create_monitor` or `create_news_monitor` (ids from the Platform's **Webhooks** page; no tool creates or lists webhooks, so ask, never invent); `resend_results` sends a run's results again | When the run or check ends |
 | Credits, plan and limits | `get_account` | Free |
 
 Use `search_news` when the top results are enough. Use `list_articles` when you
@@ -143,7 +144,9 @@ wrong, empty or narrower than asked. Follow them on every call.
 2. **`list_articles` covers only the last 7 days unless you set `from`.** A
    count of "every article that mentions X" with no `from` is a 7-day count.
    Set `from` and `to` (up to 12 months back). On `search_news`, the window
-   is `window` (default 7 days, up to 30).
+   is `window` (up to 30 days). Leave it empty when the request names its
+   dates in words ("this week", "since March"): the search reads them, and a
+   `window` you set overrides them. With neither, it is 7 days.
 3. **In `search_news`, the default window is cut to the plan's history
    without a flag.** A window you set that is longer than the plan allows is
    cut and marked as clamped; the default 7 days is cut with no mark. Set the
@@ -199,7 +202,7 @@ The server has four toolsets. All load by default.
 | `news` | `search_news`, `list_articles`, `count_articles`, `get_story`, `get_account` |
 | `research` | `start_research`, `get_research`, `cancel_research`, `resend_results` |
 | `lists` | `save_company_list`, `get_company_list`, `edit_company_list` |
-| `monitors` | `create_monitor`, `get_monitor`, `get_monitor_updates`, `update_monitor` |
+| `monitors` | `create_monitor`, `get_monitor`, `get_monitor_updates`, `update_monitor`, `create_news_monitor`, `get_news_monitor`, `get_news_monitor_results`, `update_news_monitor` |
 
 To load fewer tools and save context, add `?tools=` to the server URL:
 `https://mcp.newscatcherapi.com/mcp?tools=news` or `?tools=news,research`.
@@ -214,6 +217,15 @@ says which items of the feed's total it shows and the `offset` of the next
 page; call it again with that `offset` to read the rest. A company monitor's
 story feed covers the monitor's whole history by default; `days` only narrows
 it.
+
+News monitors and agent monitors are separate. `get_monitor`,
+`get_monitor_updates` and `update_monitor` do not see news monitors; use
+`get_news_monitor`, `get_news_monitor_results` and `update_news_monitor`.
+A news monitor runs its first check as soon as it is created. Changing its
+query deletes the results it kept so far. A news monitor belongs to the person
+who created it: one shared with them shows as `shared with you`, and only its
+creator can delete it or change its webhooks. News monitors are the News API's
+[monitors](/news/monitors).
 
 `resend_results` is marked destructive, because a webhook delivery cannot be
 undone. Your client may ask the person to confirm before you call it.
@@ -236,8 +248,9 @@ runs are free, and so is a run cancelled before it delivers anything.
 | `get_story` | 1 |
 | Agent events run | 1,000 (`fast`), 3,000 (`standard`) or 6,000 (`max`), 50 rows included; each extra 50 rows adds 500, 1,500 or 3,000 |
 | Agent company run | 500 per company searched (`found` or `no_news`) |
-| News API monitor run (REST) | `search`: 1, 5 or 10 by `effort`; `articles`: 5 per page of new articles, free when nothing is new |
-| `get_account`, `get_research`, `cancel_research`, `resend_results`, company lists, `get_monitor`, `get_monitor_updates`, `start_research(dry_run=true)` | Free |
+| News monitor, search (`endpoint=search`, MCP or REST `/monitors`) | 1, 5 or 10 per check by `effort` (`low` default), even when nothing is new |
+| News monitor, articles (`endpoint=articles`, MCP or REST `/monitors`) | 5 per started block of up to 100 new articles; a check with nothing new is free |
+| `get_account`, `get_research`, `cancel_research`, `resend_results`, company lists, `get_monitor`, `get_monitor_updates`, `get_news_monitor`, `get_news_monitor_results`, `start_research(dry_run=true)` | Free |
 
 - **Check before big jobs.** `start_research(dry_run=true)` is free and shows
   the time, the cost and your balance. Confirm `standard` or `max` runs, many
@@ -253,6 +266,12 @@ runs are free, and so is a run cancelled before it delivers anything.
   at most). It is charged only for
   the 50-row blocks its new rows start, so 50 rows then 50 more cost the same
   as 100 at once.
+- **News monitors are billed per check.** The first check runs at once, and
+  each check now (`update_news_monitor(action=run_now)`) is an extra billed
+  check: do not repeat it. Your plan allows 10 active news monitors and a
+  check every 60 minutes at most on Free, 100 and every 10 minutes on other
+  plans; paused monitors do not count. See
+  [Rate limits](/get-started/rate-limits#news-api-monitors).
 - **Your plan limits how many agent runs go at once.** One more gets
   `429 too_many_runs`; wait for a run to finish.
 
@@ -267,7 +286,8 @@ For every price and plan limit, see
 - `403`: the plan does not allow this (a field, a page depth, a mode, a window
   older than the plan's history). Do not retry unchanged. For the agent,
   `no_agent_access` means the organization does not have the Agent product;
-  tell the person, since no request can fix it.
+  tell the person, since no request can fix it. The news tools, news monitors
+  included, still work.
 - `422`: the request is invalid; the message names the field. Fix it and retry
   once.
 - `429`: wait for `Retry-After` when it is sent (for the daily limit it is the

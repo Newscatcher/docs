@@ -3,6 +3,27 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 11, 2026" description="MCP server 0.6.7">
+  ## News monitors
+
+  - **News monitors**: four new tools, `create_news_monitor`,
+    `get_news_monitor`, `get_news_monitor_results` and `update_news_monitor`,
+    save a news search or an article query and check it on a schedule:
+    from every 10 minutes to every 15 days, or at set times with `cron` and a
+    `timezone`. Each check keeps only what is new, and can send it to your
+    webhooks. They use the News API's [Monitors](/news/monitors); see
+    [News monitors](/integrations/mcp#news-monitors).
+  - **Costs**: a search monitor costs 1, 5 or 10 credits a check by effort;
+    an articles monitor costs 5 credits per started block of up to 100 new
+    articles. `get_account` shows your plan's news monitor limits and prices.
+    See [Credits](/integrations/mcp#credits).
+  - **Dates in words**: `search_news` reads dates such as "this week" or
+    "since March" from your request when no `window` is set, and its answer
+    shows the dates it searched.
+  - **Fixed**: an account without the Agent product gets a clear message that
+    research tools are not available and that the news tools still work.
+</Update>
+
 <Update label="December 11, 2026" description="News API 1.5.1">
   ## News API monitors
 
