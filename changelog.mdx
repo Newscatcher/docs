@@ -3,6 +3,17 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 11, 2026" description="MCP server 0.6.8">
+  ## Fewer sign-in errors
+
+  - **Fixed**: when you connect by signing in, a tool call no longer fails at
+    random with "Your NewsCatcher API key could not be looked up right now"
+    and then works a second later. This happened most when you used the
+    server from several chats or clients at once. The server now tries the
+    lookup again before it returns an error, and looks up your key less
+    often. See [Sign in](/integrations/mcp#sign-in).
+</Update>
+
 <Update label="December 11, 2026" description="MCP server 0.6.7">
   ## News monitors
 
