@@ -400,6 +400,9 @@ Tool calls cost the same as the API requests behind them. See
 - A news monitor checks at most every 10 minutes (60 on the Free plan), and
   keeps its last 100 results. A **check now** within a minute of the
   monitor's last check is refused, and nothing is charged.
+- Your plan limits how many research runs go at once. When they are all
+  still going, a new run is refused, not started and not charged. The
+  assistant waits for one to finish before it starts the run again.
 - A tool call answers within about four minutes. If a run is still going,
   `get_research` returns what it has; ask the assistant to check again. If
   the API is slow to answer, the tool returns an error with a Correlation-ID
@@ -444,6 +447,14 @@ Tool calls cost the same as the API requests behind them. See
     `fast` runs take a few minutes; `standard` and `max` runs can take 10 to 30
     minutes or more. Ask the assistant to check the run again later, or follow
     it in the [platform](https://platform.newscatcherapi.com).
+  </Accordion>
+
+  <Accordion title="A research run does not start because other runs are going">
+    Your plan allows only some research runs at once. While they are all
+    still going, a new run is refused, and nothing is started or charged.
+    Trying again at once does not help. Ask the assistant to list your runs
+    (`get_research` with no `run_id`), wait for one to finish, then start the
+    run again. See [Runs](/agent/runs).
   </Accordion>
 
   <Accordion title="The assistant cannot add rows to a run">
