@@ -13,14 +13,13 @@ There are two ways to connect:
 - **The server.** Sign in with your NewsCatcher account, or use an API key.
 - **The plugin** from [cursor.directory](/integrations/marketplaces/cursor-directory).
   The server plus ready-made [skills](/integrations/mcp#plugins-and-skills).
-  The plugin connects with an API key.
+  You sign in with your NewsCatcher account.
 
 ## Before you start
 
 - A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
   calls draw on the same credit balance as the API.
-- For the plugin, or to connect without signing in, an API key from the
-  platform.
+- To connect without signing in, an API key from the platform.
 
 ## Connect
 
@@ -64,16 +63,21 @@ There are two ways to connect:
     ```
   </Tab>
 
-  <Tab title="Plugin (API key)">
+  <Tab title="Plugin (sign in)">
     <Steps>
       <Step title="Open the plugin">
         Go to [cursor.directory/plugins/newscatcher](https://cursor.directory/plugins/newscatcher)
         and install the plugin.
       </Step>
-      <Step title="Add your key">
-        When Cursor asks, set `NEWSCATCHER_API_KEY` to your API key.
+      <Step title="Sign in">
+        The first time the assistant uses NewsCatcher, Cursor asks you to sign
+        in. Sign in to the NewsCatcher platform in your browser and approve
+        access.
       </Step>
     </Steps>
+
+    To use an API key instead of signing in, add an `x-api-key` header with
+    your key to the `newscatcher` server in Cursor's MCP settings.
   </Tab>
 </Tabs>
 
