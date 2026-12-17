@@ -3,6 +3,20 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 17, 2026" description="MCP server 0.6.11">
+  ## Sign in to the plugin in Cursor
+
+  - **Changed**: the NewsCatcher plugin in Cursor and other clients that read
+    its server settings now connects by signing in with your NewsCatcher
+    account. You no longer set an API key variable. Before, some of these
+    clients installed the plugin's skills without its tools. To use an API
+    key instead, add an `x-api-key` header in your client. The Claude Code
+    plugin still uses an API key. See [Cursor](/integrations/cursor) and
+    [Plugins and skills](/integrations/mcp#plugins-and-skills).
+  - **New**: steps to add the plugin with its skills in
+    [Rakazo](/integrations/marketplaces/rakazo).
+</Update>
+
 <Update label="December 11, 2026" description="MCP server 0.6.8">
   ## Fewer sign-in errors
 
