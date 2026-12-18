@@ -237,11 +237,14 @@ Defaults to know:
   creates or lists them.
 - `get_monitor` and `get_company_list` take `search`, `limit` and `cursor`
   for long lists. `get_news_monitor` takes `search`, `limit` and `offset`.
+- `get_monitor_updates` shows everything a monitor run delivered, 200 rows
+  or stories a page. When there are more, it says which ones it shows and
+  where the next page starts; the assistant passes that as `offset`.
 - `get_monitor_updates` with `feed=true` shows everything a monitor has
-  found, one page at a time. It says which items of the feed's total it shows
-  and where the next page starts; the assistant passes that as `offset`. A
-  company monitor's story feed covers the monitor's whole history unless you
-  ask for the last few days (`days`). See
+  found, 25 items a page unless you set `limit`. It says which items of the
+  feed's total it shows and where the next page starts; the assistant passes
+  that as `offset`. A company monitor's story feed covers the monitor's whole
+  history unless you ask for the last few days (`days`). See
   [Get what a monitor delivered](/agent/monitors#get-what-a-monitor-delivered).
 - `resend_results` is marked as an action that cannot be undone, because a
   webhook delivery cannot be taken back. Your client may ask you to confirm
@@ -265,7 +268,21 @@ sharing in full.
   `search_news` query and keeps ranked stories: 20 per check by default, up
   to 100 (`limit`), at `effort=low` unless you ask for `medium` or `high`. An
   articles monitor (`endpoint=articles`) saves a `list_articles` boolean
-  query and keeps every new article, up to 100 per check by default.
+  query and sends every new article, up to `max_articles` per check: 100 by
+  default, up to 50,000 or your plan's cap if it is lower. When more match,
+  a check sends the newest and skips the older ones of that period.
+- **Filters.** An articles monitor takes the `list_articles` filters
+  `search_in`, `exclude_duplicates`, `top_sources`, `max_source_rank` and
+  `min_words`. A search monitor takes `include_non_news` to also keep press
+  releases, blogs and opinion. A query you tuned with `search_news` or
+  `list_articles` can be saved as it is. A filter that belongs to the other
+  kind of monitor is refused before anything is created.
+- **Look-back.** A search monitor's check looks back to the check before it,
+  so it does not miss news published between checks, and it never sends a
+  story twice. By default it looks back 48 hours at most, or the whole gap
+  between checks when that is longer. Set `window_hours` (up to 720) to change it.
+  When your plan cannot look back that far, the answer says so and nothing
+  is created or changed.
 - **Schedule.** Daily by default. Set `every_minutes`, from 10 minutes (60 on
   the Free plan) to 15 days, or `cron` with a `timezone` for set times, such
   as weekdays at 9:00 in your zone. Give one or the other, not both.
@@ -273,14 +290,25 @@ sharing in full.
   what matches now, or with `backfill=true`, what matches from the last 2
   days.
 - **Results.** `get_news_monitor_results` shows what the monitor kept, by
-  check, latest first: the last 100 results, with source, date and link. To
-  also get each check's results at your endpoint, give up to 5 webhook ids
+  check, latest first: the last 100 results, with source, date and link. By
+  default it shows the latest check in full, then older checks up to 25
+  results in all. When it leaves results out, it says how many and which
+  `limit` shows them; `limit=100` shows everything kept. To also get each
+  check's results at your endpoint, give up to 5 webhook ids
   (`webhook_ids`).
+- **More than 100 articles a check.** Only the newest 100 results are kept
+  to read. A check that sent more shows as, for example, "100 of the 200
+  results it sent". Every article sent is billed, so when you set
+  `max_articles` above 100 on a monitor with no webhook, the assistant warns
+  you: add a webhook to receive every article.
 - **Manage it.** `get_news_monitor` lists your news monitors, or shows one
   with its schedule, state, recent checks and a link to its page in the
-  [platform](https://platform.newscatcherapi.com). `update_news_monitor`
-  pauses, resumes, checks now, renames, changes the words, schedule, effort
-  or webhooks, or deletes a monitor.
+  [platform](https://platform.newscatcherapi.com). When it lists, `ownership`
+  shows `all` (the default), only your `own` monitors or only the ones
+  `shared` with you. `update_news_monitor` pauses, resumes, checks now,
+  renames, changes the words, schedule, effort, `window_hours`,
+  `max_articles` or webhooks, or deletes a monitor. When you make a search
+  monitor check less often, it widens the look-back to cover the new gap.
 - **New words start over.** When you change a monitor's query, the results
   kept so far are deleted, and the next check only marks what exists as
   seen: it keeps nothing and is free.
@@ -333,9 +361,11 @@ Tool calls cost the same as the API requests behind them. See
   adds no rows.
 - A search news monitor costs 1, 5 or 10 credits a check by effort, even
   when nothing is new. An articles news monitor costs 5 credits per started
-  block of up to 100 new articles (so at most 5 credits a check by default),
-  and a check with nothing new is free. The first check, each **check now**
-  and the catch-up check when you resume are billed the same way. See
+  block of up to 100 new articles, and a check with nothing new is free. A
+  check costs at most 5 credits by default; with `max_articles`, it costs up
+  to 5 credits per 100 of the cap (50 credits for 1,000). The first check,
+  each **check now** and the catch-up check when you resume are billed the
+  same way. See
   [Credits and pricing](/get-started/credits-and-pricing#news-api-monitors).
 - `get_account`, `get_research`, `cancel_research`, `resend_results`,
   `get_monitor`, `get_monitor_updates`, `get_news_monitor`,
@@ -398,8 +428,10 @@ Tool calls cost the same as the API requests behind them. See
   shows how many you have, and `get_account` shows the limits. See
   [Rate limits](/get-started/rate-limits#news-api-monitors).
 - A news monitor checks at most every 10 minutes (60 on the Free plan), and
-  keeps its last 100 results. A **check now** within a minute of the
-  monitor's last check is refused, and nothing is charged.
+  keeps its last 100 results to read. An articles monitor sends up to 50,000
+  articles a check (`max_articles`), and a search monitor looks back up to
+  720 hours (`window_hours`), if your plan allows it. A **check now** within
+  a minute of the monitor's last check is refused, and nothing is charged.
 - A tool call answers within about four minutes. If a run is still going,
   `get_research` returns what it has; ask the assistant to check again. If
   the API is slow to answer, the tool returns an error with a Correlation-ID
