@@ -12,7 +12,7 @@ It also keeps the last 100 items it found, so you can read them with the API.
 |---|---|---|
 | Runs | [`/search`](/news/quickstart) at an `effort` | [`/articles`](/news/articles) |
 | Each run sends | Up to `limit` new results | Every new article, up to `max_results_per_run` |
-| Looks back | `window_seconds` (default 2 days) | Since its last run |
+| Looks back | Since its last run, at most `window_seconds` (default 2 days, or the interval when longer) | Since its last run |
 | Credits per run | 1, 5 or 10 NCC by `effort` | 5 NCC per page of new articles; free when nothing is new |
 
 To repeat agent research instead, see [Agent monitors](/agent/monitors).
@@ -72,7 +72,8 @@ The answer is `201` with the monitor. A new monitor runs at once.
   matches now. A `search` monitor sends up to `limit` results; an `articles`
   monitor sends the newest page, at most 100 articles. With `true`, an
   `articles` monitor sends what matched in the last 2 days, up to
-  `max_results_per_run`. The first check is charged like any run.
+  `max_results_per_run`, and a `search` monitor looks back over its whole
+  window, up to `limit`. The first check is charged like any run.
 
 <Warning>
   A monitor sets its own window, order and page, so it accepts and ignores
@@ -94,6 +95,20 @@ neither, gets `422`.
 
 The first check runs at once; a cron applies from the run after it. A run
 starts up to 30 seconds after each time of its cron.
+
+A `search` run looks back to the previous run, plus 5 minutes of overlap, but
+never further than the monitor's `window_seconds`. When you send no
+`window_seconds`, a `search` monitor gets a window long enough to reach its
+previous run: 2 days, or the interval plus 5 minutes when the interval is
+longer (for a cron, the longest gap between two runs). A `window_seconds` you
+send is kept as it is.
+
+<Warning>
+  The window is at most the time your plan searches back. When your plan
+  searches back less than the interval or the gap between two runs, for
+  example a 15-day interval on a plan that searches 7 days back, the days
+  before that are not searched, and no error says so.
+</Warning>
 
 The runs of a cron must be at least your plan's shortest interval apart, also
 where the gap is shortest (for example around the end of an hour). To check a
@@ -189,6 +204,9 @@ Each run in `GET /monitors/{monitor_id}/runs` has a `status`: `ok`, `empty`
   its next run marks what exists as seen, sends nothing and is free. A
   `search` monitor can change its `effort` without starting over. A shorter
   `interval_seconds`, a new `cron` or a new `timezone` moves the next run.
+  On a `search` monitor, a new `interval_seconds` or `cron` sent without
+  `window_seconds` raises the window when it is too short to reach the
+  previous run; it never lowers it.
   `webhook_ids` replaces the current set; `[]` removes them all. `endpoint`
   cannot change.
 - **Pause**: `POST /monitors/{monitor_id}/pause`. Nothing runs or is charged
