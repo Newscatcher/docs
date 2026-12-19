@@ -3,6 +3,18 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 19, 2026" description="MCP server 0.7.2">
+  ## Search windows in more forms
+
+  - **Fixed**: `search_news` reads a `window` written as `2w`, `2 weeks`,
+    `past week`, `the past 24 hours` or `15 mins`. Before, the search
+    refused some of these forms. See [Tools](/integrations/mcp#tools).
+  - **Fixed**: clients that listed the tools before the `llm_model`
+    parameter was removed, and still send it, no longer have every tool call
+    refused. The server ignores that one parameter; other unknown parameters
+    are still refused.
+</Update>
+
 <Update label="December 11, 2026" description="MCP server 0.6.8">
   ## Fewer sign-in errors
 
