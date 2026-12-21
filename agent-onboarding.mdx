@@ -144,9 +144,10 @@ wrong, empty or narrower than asked. Follow them on every call.
 2. **`list_articles` covers only the last 7 days unless you set `from`.** A
    count of "every article that mentions X" with no `from` is a 7-day count.
    Set `from` and `to` (up to 12 months back). On `search_news`, the window
-   is `window` (up to 30 days). Leave it empty when the request names its
-   dates in words ("this week", "since March"): the search reads them, and a
-   `window` you set overrides them. With neither, it is 7 days.
+   is `window` (up to 30 days), in forms such as `15m`, `24h`, `7d`, `2w`
+   or `past week`. Leave it empty when the request names its dates in words
+   ("this week", "since March"): the search reads them, and a `window` you
+   set overrides them. With neither, it is 7 days.
 3. **In `search_news`, the default window is cut to the plan's history
    without a flag.** A window you set that is longer than the plan allows is
    cut and marked as clamped; the default 7 days is cut with no mark. Set the

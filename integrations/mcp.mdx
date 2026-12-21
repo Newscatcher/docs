@@ -224,7 +224,8 @@ Defaults to know:
 
 - `search_news` searches the dates your request names in words ("this
   week", "yesterday", "since March"), or else the last 7 days, and returns 10
-  articles. Set `window` (up to 30 days) and `limit` for more; a `window`
+  articles. Set `window` (up to 30 days) and `limit` for more. `window`
+  takes forms such as `15m`, `24h`, `7d`, `2w` or `past week`, and it
   overrides the dates in the request. At `effort=high` it returns only the
   stories that match, so it can return fewer than `limit`.
 - `list_articles` covers the last 7 days unless `from` is set, so a count with
