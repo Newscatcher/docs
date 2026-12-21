@@ -15,6 +15,76 @@ description: New features and changes to the News API and the agent.
     are still refused.
 </Update>
 
+<Update label="December 18, 2026" description="MCP server 0.7.1">
+  ## News monitor caps, look-back and filters
+
+  - **More articles a check**: `create_news_monitor` and
+    `update_news_monitor` take `max_articles`, the most articles an articles
+    monitor sends a check: 100 by default, up to 50,000 if your plan allows.
+    A check costs 5 credits per started 100 articles, and the assistant warns
+    you when a cap above 100 has no webhook, since only the newest 100
+    results are kept to read. See
+    [News monitors](/integrations/mcp#news-monitors).
+  - **Look-back**: a search monitor takes `window_hours`, how far back a
+    check looks at most (up to 720 hours).
+  - **Filters**: articles monitors take the `list_articles` filters
+    `search_in`, `exclude_duplicates`, `top_sources`, `max_source_rank` and
+    `min_words`, and search monitors take `include_non_news`, so a tuned
+    query can be saved as it is.
+  - **Your monitors or shared ones**: `get_news_monitor` takes `ownership`
+    (`all`, `own` or `shared`) when it lists monitors.
+  - **Skills**: the plugin's news alert, weekly digest, brand crisis,
+    sanctions and local news skills now offer a news monitor for alerts on
+    words or a topic.
+  - **Fixed**: a search monitor that checks less often than every 2 days no
+    longer misses news published between checks. Its look-back now covers
+    the whole gap.
+  - **Fixed**: `get_news_monitor_results` shows the latest check in full
+    instead of its first 25 results, and says when it leaves results out. A
+    check that sent more than the 100 results kept says how many it sent.
+  - **Fixed**: `get_monitor_updates` shows a monitor run's whole delivery,
+    200 a page with `offset`, instead of its first 25 rows or stories. See
+    [Get what a monitor delivered](/agent/monitors#get-what-a-monitor-delivered).
+</Update>
+
+<Update label="December 18, 2026" description="News API 1.5.4">
+  ## Search monitors with long intervals
+
+  - **Fixed**: a `search` monitor with an interval longer than 2 days now
+    looks back to its previous run. Before, each run searched only the last
+    2 days, so a weekly monitor missed 5 days of every 7. When you send no
+    `window_seconds`, the window is now the interval plus 5 minutes, at most
+    what your plan searches back. Changing `interval_seconds` raises a window
+    that is too short. See [Schedule](/news/monitors#schedule).
+</Update>
+
+<Update label="December 17, 2026" description="MCP server 0.6.11">
+  ## Sign in to the plugin in Cursor
+
+  - **Changed**: the NewsCatcher plugin in Cursor and other clients that read
+    its server settings now connects by signing in with your NewsCatcher
+    account. You no longer set an API key variable. Before, some of these
+    clients installed the plugin's skills without its tools. To use an API
+    key instead, add an `x-api-key` header in your client. The Claude Code
+    plugin still uses an API key. See [Cursor](/integrations/cursor) and
+    [Plugins and skills](/integrations/mcp#plugins-and-skills).
+  - **New**: steps to add the plugin with its skills in
+    [Rakazo](/integrations/marketplaces/rakazo).
+</Update>
+
+<Update label="December 15, 2026" description="MCP server 0.6.10">
+  ## Clearer answer when research runs are busy
+
+  - **Fixed**: when every research run your plan allows at once is still
+    going, `start_research` no longer retries a run that cannot start. It
+    answers at once that the run was not started or charged, and that the
+    assistant should wait for a running one to finish before it tries again.
+    See [Troubleshooting](/integrations/mcp#troubleshooting).
+  - **Fixed**: tools no longer show an extra `llm_model` parameter that asked
+    the assistant to report which model it is. Each tool now lists only its
+    own parameters, as described in [Tools](/integrations/mcp#tools).
+</Update>
+
 <Update label="December 11, 2026" description="MCP server 0.6.8">
   ## Fewer sign-in errors
 
