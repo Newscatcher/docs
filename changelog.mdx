@@ -3,6 +3,17 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 18, 2026" description="News API 1.5.4">
+  ## Search monitors with long intervals
+
+  - **Fixed**: a `search` monitor with an interval longer than 2 days now
+    looks back to its previous run. Before, each run searched only the last
+    2 days, so a weekly monitor missed 5 days of every 7. When you send no
+    `window_seconds`, the window is now the interval plus 5 minutes, at most
+    what your plan searches back. Changing `interval_seconds` raises a window
+    that is too short. See [Schedule](/news/monitors#schedule).
+</Update>
+
 <Update label="December 11, 2026" description="MCP server 0.6.8">
   ## Fewer sign-in errors
 

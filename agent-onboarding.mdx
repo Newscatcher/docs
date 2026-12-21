@@ -191,7 +191,10 @@ wrong, empty or narrower than asked. Follow them on every call.
     and leaves out fields the plan does not include. An `articles` run sends
     at most `max_results_per_run` articles (default 100): when more are new,
     it sends the newest and skips the older ones for good. Check the run's
-    `error` in `GET /monitors/{monitor_id}/runs`.
+    `error` in `GET /monitors/{monitor_id}/runs`. A `search` run looks back
+    to its previous run, but never further than the plan searches back: with
+    a longer interval (say 15 days on a plan that searches 7 days back), the
+    days before that are not searched.
 
 ## The tools
 
