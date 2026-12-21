@@ -215,11 +215,16 @@ names are ignored; if none is valid, every toolset loads.
 Tools answer in compact text. Most take `format=json` for machine-readable
 output.
 
-`get_monitor_updates(feed=true)` returns one page of a monitor's feed. It
-says which items of the feed's total it shows and the `offset` of the next
-page; call it again with that `offset` to read the rest. A company monitor's
-story feed covers the monitor's whole history by default; `days` only narrows
-it.
+`get_monitor_updates` returns everything a monitor run delivered, 200 rows
+or stories a page. When there are more, it says which ones it shows and the
+`offset` of the next page (in `format=json`, a `shown` object). Call it again
+with that `offset` to read the rest.
+
+`get_monitor_updates(feed=true)` returns one page of a monitor's feed, 25
+items unless you set `limit`. It says which items of the feed's total it
+shows and the `offset` of the next page; call it again with that `offset` to
+read the rest. A company monitor's story feed covers the monitor's whole
+history by default; `days` only narrows it.
 
 News monitors and agent monitors are separate. `get_monitor`,
 `get_monitor_updates` and `update_monitor` do not see news monitors; use
@@ -229,6 +234,27 @@ query deletes the results it kept so far. A news monitor belongs to the person
 who created it: one shared with them shows as `shared with you`, and only its
 creator can delete it or change its webhooks. News monitors are the News API's
 [monitors](/news/monitors).
+
+For a news monitor:
+
+- An articles monitor (`endpoint=articles`) sends up to `max_articles` new
+  articles a check: 100 by default, up to 50,000 if the plan allows. When
+  more match, it sends the newest and skips the rest. Confirm a raise with
+  the person: it raises the most a check can cost.
+- Only the newest 100 results are kept to read with
+  `get_news_monitor_results`. Above `max_articles=100`, the rest reach the
+  person only through a webhook, so suggest one.
+- A search monitor (`endpoint=search`) looks back to its previous check, up
+  to `window_hours`: 48 by default, or the gap between checks when that is
+  longer, up to 720.
+- Articles monitors take `search_in`, `exclude_duplicates`, `top_sources`,
+  `max_source_rank` and `min_words`; search monitors take
+  `include_non_news`. A filter of the other kind is refused.
+- `get_news_monitor_results` shows the latest check in full by default, then
+  older checks up to 25 results in all. When it leaves results out, it names
+  the `limit` that shows them; `limit=100` shows everything kept.
+- `get_news_monitor` takes `ownership` (`all`, `own` or `shared`) when
+  listing.
 
 `resend_results` is marked destructive, because a webhook delivery cannot be
 undone. Your client may ask the person to confirm before you call it.
@@ -252,7 +278,7 @@ runs are free, and so is a run cancelled before it delivers anything.
 | Agent events run | 1,000 (`fast`), 3,000 (`standard`) or 6,000 (`max`), 50 rows included; each extra 50 rows adds 500, 1,500 or 3,000 |
 | Agent company run | 500 per company searched (`found` or `no_news`) |
 | News monitor, search (`endpoint=search`, MCP or REST `/monitors`) | 1, 5 or 10 per check by `effort` (`low` default), even when nothing is new |
-| News monitor, articles (`endpoint=articles`, MCP or REST `/monitors`) | 5 per started block of up to 100 new articles; a check with nothing new is free |
+| News monitor, articles (`endpoint=articles`, MCP or REST `/monitors`) | 5 per started block of up to 100 new articles, so at most 5 a check by default and 5 per 100 of a raised cap (`max_articles` in the MCP, `max_results_per_run` in REST); a check with nothing new is free |
 | `get_account`, `get_research`, `cancel_research`, `resend_results`, company lists, `get_monitor`, `get_monitor_updates`, `get_news_monitor`, `get_news_monitor_results`, `start_research(dry_run=true)` | Free |
 
 - **Check before big jobs.** `start_research(dry_run=true)` is free and shows
