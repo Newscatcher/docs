@@ -276,7 +276,9 @@ runs are free, and so is a run cancelled before it delivers anything.
   plans; paused monitors do not count. See
   [Rate limits](/get-started/rate-limits#news-api-monitors).
 - **Your plan limits how many agent runs go at once.** One more gets
-  `429 too_many_runs`; wait for a run to finish.
+  `429 too_many_runs`. It is not started or charged, and retrying at once
+  does not help: wait for a run to finish (`get_research` with no `run_id`
+  lists your runs in the MCP), then start it again.
 
 For every price and plan limit, see
 [Credits and pricing](/get-started/credits-and-pricing) and

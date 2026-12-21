@@ -2,7 +2,7 @@
 title: Changelog
 description: New features and changes to the News API and the agent.
 ---
-
+ 
 <Update label="December 18, 2026" description="News API 1.5.4">
   ## Search monitors with long intervals
 
@@ -12,6 +12,19 @@ description: New features and changes to the News API and the agent.
     `window_seconds`, the window is now the interval plus 5 minutes, at most
     what your plan searches back. Changing `interval_seconds` raises a window
     that is too short. See [Schedule](/news/monitors#schedule).
+</Update>
+
+<Update label="December 15, 2026" description="MCP server 0.6.10">
+  ## Clearer answer when research runs are busy
+
+  - **Fixed**: when every research run your plan allows at once is still
+    going, `start_research` no longer retries a run that cannot start. It
+    answers at once that the run was not started or charged, and that the
+    assistant should wait for a running one to finish before it tries again.
+    See [Troubleshooting](/integrations/mcp#troubleshooting).
+  - **Fixed**: tools no longer show an extra `llm_model` parameter that asked
+    the assistant to report which model it is. Each tool now lists only its
+    own parameters, as described in [Tools](/integrations/mcp#tools).
 </Update>
 
 <Update label="December 11, 2026" description="MCP server 0.6.8">
