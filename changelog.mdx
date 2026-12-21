@@ -2,6 +2,44 @@
 title: Changelog
 description: New features and changes to the News API and the agent.
 ---
+ 
+<Update label="December 18, 2026" description="News API 1.5.4">
+  ## Search monitors with long intervals
+
+  - **Fixed**: a `search` monitor with an interval longer than 2 days now
+    looks back to its previous run. Before, each run searched only the last
+    2 days, so a weekly monitor missed 5 days of every 7. When you send no
+    `window_seconds`, the window is now the interval plus 5 minutes, at most
+    what your plan searches back. Changing `interval_seconds` raises a window
+    that is too short. See [Schedule](/news/monitors#schedule).
+</Update>
+
+<Update label="December 15, 2026" description="MCP server 0.6.10">
+  ## Clearer answer when research runs are busy
+
+  - **Fixed**: when every research run your plan allows at once is still
+    going, `start_research` no longer retries a run that cannot start. It
+    answers at once that the run was not started or charged, and that the
+    assistant should wait for a running one to finish before it tries again.
+    See [Troubleshooting](/integrations/mcp#troubleshooting).
+  - **Fixed**: tools no longer show an extra `llm_model` parameter that asked
+    the assistant to report which model it is. Each tool now lists only its
+    own parameters, as described in [Tools](/integrations/mcp#tools).
+</Update>
+
+<Update label="December 17, 2026" description="MCP server 0.6.11">
+  ## Sign in to the plugin in Cursor
+
+  - **Changed**: the NewsCatcher plugin in Cursor and other clients that read
+    its server settings now connects by signing in with your NewsCatcher
+    account. You no longer set an API key variable. Before, some of these
+    clients installed the plugin's skills without its tools. To use an API
+    key instead, add an `x-api-key` header in your client. The Claude Code
+    plugin still uses an API key. See [Cursor](/integrations/cursor) and
+    [Plugins and skills](/integrations/mcp#plugins-and-skills).
+  - **New**: steps to add the plugin with its skills in
+    [Rakazo](/integrations/marketplaces/rakazo).
+</Update>
 
 <Update label="December 18, 2026" description="MCP server 0.7.1">
   ## News monitor caps, look-back and filters

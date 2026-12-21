@@ -191,7 +191,10 @@ wrong, empty or narrower than asked. Follow them on every call.
     and leaves out fields the plan does not include. An `articles` run sends
     at most `max_results_per_run` articles (default 100): when more are new,
     it sends the newest and skips the older ones for good. Check the run's
-    `error` in `GET /monitors/{monitor_id}/runs`.
+    `error` in `GET /monitors/{monitor_id}/runs`. A `search` run looks back
+    to its previous run, but never further than the plan searches back: with
+    a longer interval (say 15 days on a plan that searches 7 days back), the
+    days before that are not searched.
 
 ## The tools
 
@@ -299,7 +302,9 @@ runs are free, and so is a run cancelled before it delivers anything.
   plans; paused monitors do not count. See
   [Rate limits](/get-started/rate-limits#news-api-monitors).
 - **Your plan limits how many agent runs go at once.** One more gets
-  `429 too_many_runs`; wait for a run to finish.
+  `429 too_many_runs`. It is not started or charged, and retrying at once
+  does not help: wait for a run to finish (`get_research` with no `run_id`
+  lists your runs in the MCP), then start it again.
 
 For every price and plan limit, see
 [Credits and pricing](/get-started/credits-and-pricing) and

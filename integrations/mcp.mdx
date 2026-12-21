@@ -42,8 +42,8 @@ Connect in one of two ways:
 - **Sign in with your NewsCatcher account.** Add the server URL with no key,
   start the sign-in in your client, sign in to the platform and approve
   access. There is no key to copy. Claude, Claude Code, Cursor, VS Code,
-  Codex, Windsurf, Gemini CLI, OpenClaw and Hermes Agent all support it. The
-  Claude Code and Cursor plugins use an API key.
+  Codex, Windsurf, Gemini CLI, OpenClaw and Hermes Agent all support it, and
+  so does the Cursor plugin. The Claude Code plugin uses an API key.
 - **Use an API key.** For clients without sign-in, or when you want to choose
   the key yourself.
 
@@ -169,8 +169,12 @@ marketplace ([steps](/integrations/claude-code)) or from
 [cursor.directory](/integrations/marketplaces/cursor-directory)
 ([steps](/integrations/cursor)). It has:
 
-- **The server connection**, with an API key: kept in your system's secure
-  storage (Claude Code) or set in the plugin settings (Cursor).
+- **The server connection.** In Claude Code, it uses an API key that is kept
+  in your system's secure storage. In Cursor and other clients that read the
+  plugin's server settings, you sign in with your NewsCatcher account the
+  first time the assistant uses the server. To use an API key there instead,
+  add an `x-api-key` header with your key to the server in your client's MCP
+  settings.
 - **53 skills**. Each one tells the assistant which tools to call for a task
   and how to present the result.
 - **A `news-researcher` subagent** for research that takes several searches.
@@ -476,6 +480,14 @@ Tool calls cost the same as the API requests behind them. See
     `fast` runs take a few minutes; `standard` and `max` runs can take 10 to 30
     minutes or more. Ask the assistant to check the run again later, or follow
     it in the [platform](https://platform.newscatcherapi.com).
+  </Accordion>
+
+  <Accordion title="A research run does not start because other runs are going">
+    Your plan allows only some research runs at once. While they are all
+    still going, a new run is refused, and nothing is started or charged.
+    Trying again at once does not help. Ask the assistant to list your runs
+    (`get_research` with no `run_id`), wait for one to finish, then start the
+    run again. See [Runs](/agent/runs).
   </Accordion>
 
   <Accordion title="The assistant cannot add rows to a run">
