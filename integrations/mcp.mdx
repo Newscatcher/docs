@@ -477,6 +477,17 @@ Tool calls cost the same as the API requests behind them. See
     some tools appear, check the `?tools=` parameter on the URL.
   </Accordion>
 
+  <Accordion title="A list_articles or count_articles query is refused">
+    These tools take a boolean query with upper-case operators: `AND`, `OR`
+    and `NOT`. A space between words, phrases or groups counts as `AND`, and
+    `AND` and `OR` cannot be mixed at one level without parentheses. So
+    `AI OR artificial intelligence` is refused before the search runs: write
+    `AI OR "artificial intelligence"`. Group the rest, as in
+    `(Tesla AND recall) OR "battery fire"`, and close every `(` with a `)`.
+    A lower-case `or` or `and` is searched as a word. See
+    [Every matching article](/news/articles).
+  </Accordion>
+
   <Accordion title="A research run takes long">
     `fast` runs take a few minutes; `standard` and `max` runs can take 10 to 30
     minutes or more. Ask the assistant to check the run again later, or follow
