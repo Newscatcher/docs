@@ -3,6 +3,22 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 24, 2026" description="MCP server 0.7.3">
+  ## Boolean queries checked before the search
+
+  - **Fixed**: `list_articles` and `count_articles` catch a query the search
+    would refuse before it runs, and the message shows the fix. This covers
+    an unquoted phrase beside `OR`, such as `AI OR artificial intelligence`
+    (a space counts as `AND`, so write `AI OR "artificial intelligence"`),
+    a lower-case `or` beside an upper-case operator, and parentheses that
+    do not pair up. See
+    [Troubleshooting](/integrations/mcp#troubleshooting).
+  - **Query help**: the tool descriptions, the query syntax guide and the
+    plugin's query writing skills say that operators are upper case, that a
+    space means `AND`, that phrases need quotes and that each `OR` group
+    needs parentheses.
+</Update>
+
 <Update label="December 19, 2026" description="MCP server 0.7.2">
   ## Search windows in more forms
 

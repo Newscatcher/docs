@@ -196,6 +196,12 @@ wrong, empty or narrower than asked. Follow them on every call.
     to its previous run, but never further than the plan searches back: with
     a longer interval (say 15 days on a plan that searches 7 days back), the
     days before that are not searched.
+12. **In `list_articles` and `count_articles`, operators are upper case and a
+    space means `AND`.** A lower-case `or` or `and` is searched as a word:
+    `cats or dogs` finds articles that mention "cats", "or" and "dogs". Bare
+    words are all required, so `Tesla recall` means `Tesla AND recall`. Quote
+    every phrase and put each `OR` group in parentheses:
+    `"Nvidia" AND (earnings OR "profit warning")`.
 
 ## The tools
 
@@ -322,6 +328,11 @@ For every price and plan limit, see
   included, still work.
 - `422`: the request is invalid; the message names the field. Fix it and retry
   once.
+- A `list_articles` or `count_articles` query that mixes `AND` and `OR` at one
+  level, or has parentheses that do not pair up, is refused before the search
+  runs. A space counts as `AND`, so `AI OR artificial intelligence` is
+  refused: write `AI OR "artificial intelligence"`, and group the rest, as in
+  `(Tesla AND recall) OR "battery fire"`.
 - `429`: wait for `Retry-After` when it is sent (for the daily limit it is the
   next midnight UTC). For `too_many_runs`, wait for a run to finish.
 - `503` and `500`: retry once after a few seconds.
