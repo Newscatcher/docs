@@ -53,6 +53,7 @@ Parameters and response schema of every endpoint, as Markdown.
 - [Get a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/get-a-monitor.md): `GET /monitors/{monitor_id}`
 - [Change a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/change-a-monitor.md): `PATCH /monitors/{monitor_id}`
 - [Delete a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/delete-a-monitor.md): `DELETE /monitors/{monitor_id}`
+- [Copy a monitor to your account](https://www.newscatcherapi.com/docs/api-reference/monitors/copy-a-monitor-to-your-account.md): `POST /monitors/{monitor_id}/copy`
 - [Pause a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/pause-a-monitor.md): `POST /monitors/{monitor_id}/pause`
 - [Resume a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/resume-a-monitor.md): `POST /monitors/{monitor_id}/resume`
 - [Run a monitor now](https://www.newscatcherapi.com/docs/api-reference/monitors/run-a-monitor-now.md): `POST /monitors/{monitor_id}/run`

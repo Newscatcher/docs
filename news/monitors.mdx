@@ -242,6 +242,36 @@ shared with sees `webhook_ids` as an empty list. Use `ownership=own` or
 `ownership=shared` on `GET /monitors` to list only yours or only the shared
 ones. A monitor you cannot access gets `404`.
 
+A monitor you did not create also has `shared`, with your `permission` and
+`shared_by_user_id` (null when you see it because it is in a project). Both
+`shared` and `sharing_info` are null for a monitor you created.
+
+### Copy a monitor to your account
+
+`POST /monitors/{monitor_id}/copy` makes your own copy of a monitor that is
+shared with you (with any permission) or public. It answers `201` with the
+new monitor, whose `copied_from` is the id of the original.
+
+```bash
+curl -X POST "https://api.newscatcherapi.com/news-api/monitors/221deb25-3905-419a-8003-fa536f0b1cee/copy" \
+  -H "x-api-key: $NEWSCATCHER_API_KEY"
+```
+
+- The copy belongs to you, in your organization, and is active. Its runs are
+  charged to your organization, not to the owner of the original.
+- It has the original's name, query, schedule and limits, and the results the
+  original kept (the last 100). Those results have a null `run_id`, and
+  until its first run `last_success_at` is the original's. Webhooks, the
+  project, shares and the run history are not copied.
+- Copying is free and starts no run. The first run is on the schedule and
+  sends what is new since the original's last check. For an `articles`
+  monitor that run makes one call: at most the 100 newest articles.
+- Your plan applies: its limit of active monitors (`403`, `monitor_limit`),
+  its results per run (`403`, `max_results_above_plan` or
+  `limit_above_plan`) and its shortest interval (`422`, `invalid_schedule`).
+  Nothing is copied when the request is refused. The copied results show
+  only the fields your plan includes.
+
 ## Limits and credits
 
 Your plan sets how many monitors can be active at once, the shortest time

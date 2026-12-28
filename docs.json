@@ -158,6 +158,7 @@
                       "GET /monitors/{monitor_id}",
                       "PATCH /monitors/{monitor_id}",
                       "DELETE /monitors/{monitor_id}",
+                      "POST /monitors/{monitor_id}/copy",
                       "POST /monitors/{monitor_id}/pause",
                       "POST /monitors/{monitor_id}/resume",
                       "POST /monitors/{monitor_id}/run",
