@@ -10,7 +10,7 @@
       "url": "https://newscatcherapi.com/",
       "email": "support@newscatcherapi.com"
     },
-    "version": "1.5.4"
+    "version": "1.6.2"
   },
   "servers": [
     {
@@ -6949,6 +6949,335 @@
           }
         }
       }
+    },
+    "/monitors/{monitor_id}/copy": {
+      "post": {
+        "tags": [
+          "Monitors"
+        ],
+        "summary": "Copy a monitor to your account",
+        "description": "Make your own copy of a monitor that is shared with you (with any permission) or publicly. The copy belongs to you, in your organization: **its runs are charged to you**, not to the owner of the original. It has the same name, query, schedule and limits, and the results the original kept (the last 100, with a null `run_id`); the webhooks, the project and the run history are not copied. Copying is free and starts no run: the first one is on the schedule and sends what is new since the original's last check (an `articles` monitor: one call, at most the 100 newest articles). Your plan applies: its limit of active monitors, shortest interval and results per run; results that came with the copy show only the fields your plan includes. Monitors are not charged by these calls: a **run** is charged by its calls (`low` 1 NCC, `medium` 5, `high` 10 for `/search`; 5 NCC per page of new articles for `/articles`), from the balance of your organization.",
+        "operationId": "monitorsCopy",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "monitor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The id of the monitor.",
+              "title": "Monitor Id"
+            },
+            "description": "The id of the monitor.",
+            "example": "221deb25-3905-419a-8003-fa536f0b1cee"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Your new monitor; `copied_from` is the id of the original.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonitorResponse"
+                },
+                "examples": {
+                  "copy": {
+                    "summary": "A copy of a shared monitor",
+                    "value": {
+                      "id": "b7a4c1de-52f3-4c0e-9d1a-6f0e2b8c7a35",
+                      "name": "Tesla recalls",
+                      "endpoint": "search",
+                      "effort": "low",
+                      "params": {
+                        "q": "Tesla recall",
+                        "limit": 20,
+                        "languages": [
+                          "en"
+                        ]
+                      },
+                      "interval_seconds": 3600,
+                      "window_seconds": 172800,
+                      "webhook_ids": [],
+                      "status": "active",
+                      "initialized": true,
+                      "next_run_at": "2026-12-08T11:00:00Z",
+                      "last_success_at": "2026-12-08T10:00:00Z",
+                      "consecutive_failures": 0,
+                      "created_at": "2026-12-07T09:30:00Z",
+                      "updated_at": "2026-12-08T10:00:00Z",
+                      "copied_from": "221deb25-3905-419a-8003-fa536f0b1cee"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "401": {
+            "description": "The `x-api-key` header is missing, or the key is not valid.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "missing_key": {
+                    "summary": "Missing key",
+                    "value": {
+                      "message": "The 'x-api-key' header is missing. Please provide your API key.",
+                      "status_code": 401,
+                      "status": "Unauthorized"
+                    }
+                  },
+                  "invalid_key": {
+                    "summary": "Invalid key",
+                    "value": {
+                      "message": "The 'x-api-key' parameter has an invalid value. Please provide a valid API key.",
+                      "status_code": 401,
+                      "status": "Unauthorized"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "403": {
+            "description": "Your plan does not allow the copy (`code` says why: `monitor_limit`, `max_results_above_plan` or `limit_above_plan`), or your role may not create monitors. Nothing was copied.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "monitor_limit": {
+                    "summary": "Monitor limit",
+                    "value": {
+                      "message": "Your plan allows up to 10 active monitors. Pause or delete one first.",
+                      "status_code": 403,
+                      "status": "Forbidden",
+                      "code": "monitor_limit"
+                    }
+                  },
+                  "max_results_above_plan": {
+                    "summary": "Max results above plan",
+                    "value": {
+                      "message": "max_results_per_run: your plan reads at most 10000 articles per run.",
+                      "status_code": 403,
+                      "status": "Forbidden",
+                      "code": "max_results_above_plan"
+                    }
+                  },
+                  "limit_above_plan": {
+                    "summary": "Limit above plan",
+                    "value": {
+                      "message": "Your plan allows up to 50 results per request, but you requested limit=51.",
+                      "status_code": 403,
+                      "status": "Forbidden",
+                      "code": "limit_above_plan"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "404": {
+            "description": "The monitor does not exist, or is neither yours, shared with you nor public.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "monitor_not_found": {
+                    "summary": "Monitor not found",
+                    "value": {
+                      "message": "Unknown monitor.",
+                      "status_code": 404,
+                      "status": "Not found",
+                      "code": "monitor_not_found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "422": {
+            "description": "The monitor runs more often than your plan allows. Nothing was copied.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_schedule": {
+                    "summary": "Invalid schedule",
+                    "value": {
+                      "message": "interval_seconds: your plan allows an interval of at least 3600 seconds (every 60 minutes).",
+                      "status_code": 422,
+                      "status": "Validation error",
+                      "code": "invalid_schedule"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "429": {
+            "description": "You are over a rate limit of your plan: requests per second (per effort level, and in all) or requests per day. Wait for `Retry-After` seconds and send the request again; a refused request is not charged.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "per_second": {
+                    "summary": "Per second",
+                    "value": {
+                      "message": "Rate limit reached: your plan allows 1 requests per second for your organization. Please slow down and retry.",
+                      "status_code": 429,
+                      "status": "Too many requests"
+                    }
+                  },
+                  "per_day": {
+                    "summary": "Per day",
+                    "value": {
+                      "message": "Daily request limit reached: your plan allows 500 requests per day. The count restarts at 00:00 UTC.",
+                      "status_code": 429,
+                      "status": "Too many requests"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before sending the request again: until the next second for the per-second limits, until 00:00 UTC for the daily limit.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "examples": [
+                    1
+                  ]
+                }
+              },
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "500": {
+            "description": "Something failed on our side. Quote the `Correlation-ID` response header when you contact support. A failed request is not charged.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "internal_error": {
+                    "summary": "Internal error",
+                    "value": {
+                      "message": "Internal server error occurred. Please contact support.",
+                      "status_code": 500,
+                      "status": "Internal error occurred"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          },
+          "503": {
+            "description": "A part of the service is temporarily unavailable. Send the same request again after a short wait; it was not charged.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "limits_unavailable": {
+                    "summary": "Limits unavailable",
+                    "value": {
+                      "message": "Request limits are temporarily unavailable. Please retry shortly.",
+                      "status_code": 503,
+                      "status": "Service unavailable"
+                    }
+                  },
+                  "search_unavailable": {
+                    "summary": "Search unavailable",
+                    "value": {
+                      "message": "The news search backend is not available.",
+                      "status_code": 503,
+                      "status": "Service unavailable"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Correlation-ID": {
+                "$ref": "#/components/headers/Correlation-ID"
+              },
+              "X-Process-Time": {
+                "$ref": "#/components/headers/X-Process-Time"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7881,6 +8210,20 @@
             "examples": [
               "Validation error"
             ]
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reason as a word a program can read. Only some errors of the `/monitors` routes have it: `monitor_not_found`, `monitor_limit`, `invalid_schedule`, `max_results_above_plan`, `limit_above_plan`, `sharing_unavailable`.",
+            "examples": [
+              "monitor_limit"
+            ]
           }
         },
         "type": "object",
@@ -7911,7 +8254,7 @@
                 "type": "null"
               }
             ],
-            "description": "The check: the id of the run in `GET /monitors/{monitor_id}/runs`.",
+            "description": "The check: the id of the run in `GET /monitors/{monitor_id}/runs`; null for results that came with a copy of a monitor.",
             "examples": [
               "5d0c9d3a-8f0e-4f6c-b1d2-7e8a9c0b1a31"
             ]
@@ -8468,6 +8811,32 @@
               }
             ],
             "description": "Null for a monitor you created. For a monitor shared with you: who shared it, when, and what you may do with it. Its `webhook_ids` are then empty (they are the creator's)."
+          },
+          "shared": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SharedInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a monitor you created; otherwise your permission and who shared it. `POST /monitors/{monitor_id}/copy` makes your own copy of it."
+          },
+          "copied_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The monitor this one was copied from; null when it is not a copy. The results that came with the copy have a null `run_id`, and until its first run `last_success_at` is the original's.",
+            "examples": [
+              "221deb25-3905-419a-8003-fa536f0b1cee"
+            ]
           }
         },
         "type": "object",
@@ -10471,6 +10840,42 @@
         ],
         "title": "SchedulePreviewResponse",
         "description": "What a cron schedule would do, before a monitor is saved with it."
+      },
+      "SharedInfo": {
+        "properties": {
+          "permission": {
+            "type": "string",
+            "enum": [
+              "view",
+              "edit",
+              "manage"
+            ],
+            "description": "What you may do with it: the same as `permission` in `sharing_info`.",
+            "examples": [
+              "view"
+            ]
+          },
+          "shared_by_user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The id of the user who shared it; null when you see it because it is in a project.",
+            "examples": [
+              "16ce5078-2cb8-4470-89e9-8b8b24a7bb52"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "permission"
+        ],
+        "title": "SharedInfo",
+        "description": "What you may do with a monitor that is not yours, and who shared it."
       },
       "SharingInfo": {
         "properties": {

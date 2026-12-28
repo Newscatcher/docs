@@ -71,7 +71,7 @@ with `active_count`, the number of monitors active now.
 
 | Field | What it tells you |
 |---|---|
-| `max_active` | The most monitors your organization can have active at once; `null` when there is no limit. Paused monitors do not count. Creating or resuming one more gets `403`. |
+| `max_active` | The most monitors your organization can have active at once; `null` when there is no limit. Paused monitors do not count. Creating, resuming or copying one more gets `403`. |
 | `min_interval_seconds` | The shortest time between two runs, for `interval_seconds` and for the closest two runs of a `cron`. A shorter schedule gets `422`. |
 | `max_results_per_run` | The largest `max_results_per_run` of an `articles` monitor. A larger one gets `403`. |
 | `credits_per_run` | Credits one run of a `search` monitor costs, per effort level. |
