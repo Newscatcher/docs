@@ -93,6 +93,7 @@
                     "expanded": false,
                     "pages": [
                       "integrations/vscode",
+                      "integrations/antigravity",
                       "integrations/windsurf",
                       "integrations/gemini-cli",
                       "integrations/openclaw",

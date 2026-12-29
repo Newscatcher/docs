@@ -3,6 +3,25 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+
+<Update label="December 29, 2026" description="MCP server 0.7.4">
+  ## Every query needs a keyword
+
+  - **Fixed**: `list_articles` and `count_articles` catch a `*` with no
+    letter or digit before it, such as `*` alone or `(*)`, before the search
+    runs. No query matches every article, and filters only narrow a query,
+    so the message asks for at least one keyword or a group of topic words.
+    `*` still ends a word, as in `regulat*`. See
+    [Troubleshooting](/integrations/mcp#troubleshooting).
+  - **Fixed**: an articles news monitor's query is checked by the same rules
+    as `list_articles` when you create the monitor or change its words. A
+    query the search would refuse is caught, and nothing is saved. See
+    [News monitors](/integrations/mcp#news-monitors).
+  - **Query help**: the `list_articles` description, the query syntax guide
+    and the plugin's query writing and News API skills say that at least one
+    keyword is required.
+</Update>
+
 <Update label="December 28, 2026" description="News API 1.6.2">
   ## Copy a monitor to your account
 
@@ -18,6 +37,22 @@ description: New features and changes to the News API and the agent.
   - **Error codes for monitors**: some errors of the `/monitors` routes now
     carry a `code`, such as `monitor_limit` or `invalid_schedule`, that your
     code can check. See [Errors](/get-started/errors#error-body).
+</Update>
+
+<Update label="December 24, 2026" description="MCP server 0.7.3">
+  ## Boolean queries checked before the search
+
+  - **Fixed**: `list_articles` and `count_articles` catch a query the search
+    would refuse before it runs, and the message shows the fix. This covers
+    an unquoted phrase beside `OR`, such as `AI OR artificial intelligence`
+    (a space counts as `AND`, so write `AI OR "artificial intelligence"`),
+    a lower-case `or` beside an upper-case operator, and parentheses that
+    do not pair up. See
+    [Troubleshooting](/integrations/mcp#troubleshooting).
+  - **Query help**: the tool descriptions, the query syntax guide and the
+    plugin's query writing skills say that operators are upper case, that a
+    space means `AND`, that phrases need quotes and that each `OR` group
+    needs parentheses.
 </Update>
 
 <Update label="December 19, 2026" description="MCP server 0.7.2">

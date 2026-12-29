@@ -1,0 +1,79 @@
+---
+title: Antigravity
+description: Add NewsCatcher to Google Antigravity as an MCP server.
+icon: "/logos/integrations/antigravity.svg"
+---
+
+Connect Google Antigravity to the NewsCatcher [MCP server](/integrations/mcp)
+to search the news, count articles over time, follow one story across
+newsrooms and run the [agent](/agent/overview) while you work. The same setup
+works in the Antigravity app, the IDE and the `agy` CLI.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- To connect without signing in, an API key from the platform.
+
+## Connect
+
+<Tabs>
+  <Tab title="Sign in">
+    <Steps>
+      <Step title="Add the server">
+        In a terminal, run:
+
+        ```bash
+        agy mcp add newscatcher https://mcp.newscatcherapi.com/mcp
+        ```
+
+        Or add it to `~/.gemini/config/mcp_config.json` yourself. The app,
+        the IDE and the CLI all read this file.
+
+        ```json
+        {
+          "mcpServers": {
+            "newscatcher": {
+              "serverUrl": "https://mcp.newscatcherapi.com/mcp"
+            }
+          }
+        }
+        ```
+      </Step>
+      <Step title="Sign in">
+        - **App:** open **Customizations**, then **Installed**. Under
+          **MCP Servers**, select **Authenticate** next to `newscatcher`.
+        - **CLI:** run `agy`, then `/mcp`. Select `newscatcher`, marked
+          `[Auth Needed]`, and choose **Authenticate**.
+
+        Your browser opens the NewsCatcher sign-in. Sign in, approve access,
+        and paste the code back into Antigravity if it asks. Antigravity uses
+        your workspace's default API key. If you have no key yet, create one in
+        the [platform](https://platform.newscatcherapi.com).
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="API key">
+    ```bash
+    agy mcp add --header "x-api-key: YOUR_API_KEY" newscatcher https://mcp.newscatcherapi.com/mcp
+    ```
+
+    Or add `"headers": { "x-api-key": "YOUR_API_KEY" }` to the server in
+    `~/.gemini/config/mcp_config.json`. With a key, you don't need to sign in.
+  </Tab>
+</Tabs>
+
+To add NewsCatcher to one project only, put the same config in
+`.agents/mcp_config.json` in that project.
+
+## Check the connection
+
+In the app, `newscatcher` shows a green dot under **MCP Servers**. In the CLI,
+`/mcp` shows it with `✓` and `[Authed]`. Then ask: "Check my NewsCatcher
+account." This calls `get_account`, which is free, and shows your plan and
+balance.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.

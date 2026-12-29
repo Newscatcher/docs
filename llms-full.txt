@@ -175,6 +175,7 @@ Every page is available as Markdown: the links below end in `.md`. Drop `.md` fo
 - [Codex](https://www.newscatcherapi.com/docs/integrations/codex.md): Add NewsCatcher to Codex as a plugin with skills, or as an MCP server.
 - [Cursor](https://www.newscatcherapi.com/docs/integrations/cursor.md): Add NewsCatcher to Cursor as an MCP server, or as a plugin with skills.
 - [VS Code](https://www.newscatcherapi.com/docs/integrations/vscode.md): Add the NewsCatcher MCP server to GitHub Copilot in VS Code.
+- [Antigravity](https://www.newscatcherapi.com/docs/integrations/antigravity.md): Add NewsCatcher to Google Antigravity as an MCP server.
 - [Windsurf (Devin Desktop)](https://www.newscatcherapi.com/docs/integrations/windsurf.md): Add the NewsCatcher MCP server to Windsurf, now called Devin Desktop.
 - [Gemini CLI](https://www.newscatcherapi.com/docs/integrations/gemini-cli.md): Add the NewsCatcher MCP server to Gemini CLI.
 - [OpenClaw](https://www.newscatcherapi.com/docs/integrations/openclaw.md): Add the NewsCatcher MCP server to OpenClaw.
