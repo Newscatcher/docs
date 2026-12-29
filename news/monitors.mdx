@@ -65,7 +65,11 @@ The answer is `201` with the monitor. A new monitor runs at once.
 
 - **`params`**: the query syntax, filters and plan limits are the same as for
   the endpoint. See [Writing queries](/news/writing-queries) and
-  [Filters](/news/filters).
+  [Filters](/news/filters). On an `articles` monitor, a `q` that `/articles`
+  would refuse, such as a lone `*`, an unclosed quote or bracket, or `AND`
+  beside `OR` without parentheses, gets `422` with a message that starts with
+  `params.q:`. The same check applies when you change `params` or copy a
+  monitor.
 - **`webhook_ids`**: 0 to 5 webhooks you created in the Platform. An inactive
   webhook, or another organization's, gets `403`; an unknown one gets `404`.
 - **`backfill`** (default `false`): the first check is one call for what
@@ -167,9 +171,11 @@ instead of `results`. Requests come with the user agent
 
 When a webhook does not accept a delivery, it is sent again a few times before
 the next run, and each webhook gets only what it did not accept. `400`, `404`
-and `410` answers are not retried. Results are kept in the monitor's results
-either way. After 10 failed runs in a row the monitor is paused with
-`paused_reason: "webhook_failing"`.
+and `410` answers are not retried, and neither is a webhook whose headers
+cannot be sent, for example a header value with `€`. The other webhooks get
+the results once, and later runs do not charge for or send them again.
+Results are kept in the monitor's results either way. After 10 failed runs in
+a row the monitor is paused with `paused_reason: "webhook_failing"`.
 
 ## Read what a monitor found
 
@@ -179,11 +185,13 @@ either way. After 10 failed runs in a row the monitor is paused with
 | Get one monitor | `GET /monitors/{monitor_id}` |
 | Read the last 100 items it found, by run | `GET /monitors/{monitor_id}/results` |
 | Read its runs | `GET /monitors/{monitor_id}/runs` |
+| Make your own copy | [`POST /monitors/{monitor_id}/copy`](#copy-a-monitor) |
 
 `GET /monitors/{monitor_id}/results` returns `checks`, the latest first. Each
 check has the `run_id`, `delivered_at`, `count` and `items`. A monitor keeps
 100 items in all; the oldest go first. `limit` (1 to 100) and `offset` page
-through the checks.
+through the checks. Results that came with a
+[copy](#copy-a-monitor) have a `null` `run_id`.
 
 Each run in `GET /monitors/{monitor_id}/runs` has a `status`: `ok`, `empty`
 (nothing new), `search_failed` or `delivery_failed`. It also has `new`,
@@ -232,7 +240,10 @@ A monitor you paused has `paused_reason: "user"`. Resuming is always manual.
 
 A monitor belongs to the user who created it. Other members of your
 organization see it only when it is shared with them in the Platform. A
-shared monitor has `sharing_info` with its `permission`:
+shared monitor has `sharing_info` (`shared_at`, `shared_by_user_id` and
+`permission`) and `shared` (`permission` and `shared_by_user_id`, which is
+`null` when you see the monitor because it is in a project). Both are `null`
+for a monitor you created. The `permission` is:
 
 - `view`: read the monitor, its runs and its results;
 - `edit`: also change, pause, resume and run it.
@@ -241,6 +252,33 @@ Only the creator can delete a monitor or change its webhooks. Someone it is
 shared with sees `webhook_ids` as an empty list. Use `ownership=own` or
 `ownership=shared` on `GET /monitors` to list only yours or only the shared
 ones. A monitor you cannot access gets `404`.
+
+### Copy a monitor
+
+To run a monitor that is shared with you, or public, on your own account,
+copy it:
+
+```bash
+curl -X POST "https://api.newscatcherapi.com/news-api/monitors/MONITOR_ID/copy" \
+  -H "x-api-key: $NEWSCATCHER_API_KEY"
+```
+
+The answer is `201` with your new monitor, active and in your organization.
+Its `copied_from` is the id of the original. Any permission is enough, and
+you can also copy your own monitors.
+
+- **What is copied**: the name, query, schedule, limits and the last 100
+  results the original kept. Not its webhooks, project, shares or runs. Add
+  webhooks with `PATCH`.
+- **Credits**: copying is free and starts no run. The runs of the copy are
+  charged to your organization, not to the owner of the original.
+- **First run**: on the schedule. It sends what is new since the original's
+  last check, in one call; an `articles` monitor sends at most the 100 newest
+  articles. Until then, `last_success_at` is the original's.
+- **Your plan applies**: a copy over your limit of active monitors, your
+  largest `max_results_per_run` or your `limit` gets `403`, and a schedule
+  under your shortest interval gets `422`. Nothing is copied then. The copied
+  results show only the fields your plan includes.
 
 ## Limits and credits
 

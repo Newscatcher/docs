@@ -164,6 +164,7 @@
                       "POST /monitors/{monitor_id}/run",
                       "GET /monitors/{monitor_id}/runs",
                       "GET /monitors/{monitor_id}/results",
+                      "POST /monitors/{monitor_id}/copy",
                       "POST /monitors/schedule/preview"
                     ]
                   },

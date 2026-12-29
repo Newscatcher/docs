@@ -3,6 +3,37 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 29, 2026" description="News API 1.7.0">
+  ## Copy a monitor, and safer monitor runs
+
+  - **Copy a monitor**: `POST /monitors/{monitor_id}/copy` makes your own
+    copy of a monitor that is shared with you or public, with its query,
+    schedule and last 100 results. Copying is free; the copy's runs are
+    charged to your organization. A monitor now has `copied_from`, and
+    `shared` with your `permission` and who shared it. See
+    [Copy a monitor](/news/monitors#copy-a-monitor).
+  - **Error codes for monitors**: some `/monitors` errors have a `code`, such
+    as `monitor_limit` or `invalid_schedule`, that your code can read. See
+    [Errors](/get-started/errors#error-body).
+  - **Query check for articles monitors**: an `articles` monitor whose `q`
+    `/articles` would refuse now gets `422` when you create, copy or change
+    it. Before, it was saved and every run failed. A monitor saved before
+    with such a query keeps failing, without a charge, until you change its
+    query. See [Create a monitor](/news/monitors#create-a-monitor).
+  - **Fixed**: a webhook whose headers cannot be sent no longer makes a
+    monitor charge for and send the same articles on every run. That webhook
+    is not retried, and the other webhooks get the articles once. See
+    [Webhook deliveries](/news/monitors#webhook-deliveries).
+  - **Fixed**: in `/articles`, a wildcard after a symbol, such as `?*`, is
+    refused with `422` like a lone `*`. See
+    [Writing queries](/news/writing-queries#boolean-queries-for-articles).
+  - **Fixed**: `null` for `page` and `page_size` of `/articles`, and for
+    `limit` and `min_newsrooms` of `/search`, means the default. Some
+    malformed bodies and keys that returned `500` now return `422` or `401`.
+    A request that fails on our side does not count toward your daily
+    request limit.
+</Update>
+
 <Update label="December 19, 2026" description="MCP server 0.7.2">
   ## Search windows in more forms
 

@@ -58,6 +58,7 @@ Parameters and response schema of every endpoint, as Markdown.
 - [Run a monitor now](https://www.newscatcherapi.com/docs/api-reference/monitors/run-a-monitor-now.md): `POST /monitors/{monitor_id}/run`
 - [List the runs of a monitor](https://www.newscatcherapi.com/docs/api-reference/monitors/list-the-runs-of-a-monitor.md): `GET /monitors/{monitor_id}/runs`
 - [Read what a monitor found](https://www.newscatcherapi.com/docs/api-reference/monitors/read-what-a-monitor-found.md): `GET /monitors/{monitor_id}/results`
+- [Copy a monitor to your account](https://www.newscatcherapi.com/docs/api-reference/monitors/copy-a-monitor-to-your-account.md): `POST /monitors/{monitor_id}/copy`
 - [Preview a cron schedule](https://www.newscatcherapi.com/docs/api-reference/monitors/preview-a-cron-schedule.md): `POST /monitors/schedule/preview`
 - [Get subscription info](https://www.newscatcherapi.com/docs/api-reference/subscription/get-subscription-info.md): `GET /subscription`
 
