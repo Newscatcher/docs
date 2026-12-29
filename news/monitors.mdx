@@ -179,6 +179,7 @@ either way. After 10 failed runs in a row the monitor is paused with
 | Get one monitor | `GET /monitors/{monitor_id}` |
 | Read the last 100 items it found, by run | `GET /monitors/{monitor_id}/results` |
 | Read its runs | `GET /monitors/{monitor_id}/runs` |
+| Make your own copy of a shared or public monitor | [`POST /monitors/{monitor_id}/copy`](#copy-a-monitor) |
 
 `GET /monitors/{monitor_id}/results` returns `checks`, the latest first. Each
 check has the `run_id`, `delivered_at`, `count` and `items`. A monitor keeps
@@ -242,12 +243,45 @@ shared with sees `webhook_ids` as an empty list. Use `ownership=own` or
 `ownership=shared` on `GET /monitors` to list only yours or only the shared
 ones. A monitor you cannot access gets `404`.
 
+A monitor that is not yours also has `shared`, with your `permission` and
+`shared_by_user_id`, the user who shared it (`null` when you see it because it
+is in a project). `shared` is `null` for a monitor you created.
+
+### Copy a monitor
+
+To own a monitor that is shared with you, with any permission, or public,
+make your own copy:
+
+```bash
+curl -X POST "https://api.newscatcherapi.com/news-api/monitors/MONITOR_ID/copy" \
+  -H "x-api-key: $NEWSCATCHER_API_KEY"
+```
+
+The answer is `201` with your new monitor, active and in your organization.
+Its `copied_from` is the id of the original.
+
+- **What is copied**: the name, query, schedule and limits, and the results
+  the original kept (the last 100). Those results have `run_id: null`. The
+  webhooks, the project, the shares and the runs are not copied.
+- **First run**: copying is free and starts no run. The first run is on the
+  schedule and sends what is new since the original's last check, in one call.
+  For an `articles` monitor, that is at most the 100 newest articles. Until
+  then, `last_success_at` is the original's.
+- **Your plan applies**: the copy counts toward your active monitors and must
+  respect your shortest interval and `max_results_per_run`. Otherwise the copy
+  is refused and nothing is copied. Results that came with the copy show only
+  the fields your plan includes.
+- **Credits**: the runs of the copy are charged to your organization, not to
+  the owner of the original.
+
 ## Limits and credits
 
 Your plan sets how many monitors can be active at once, the shortest time
 between runs and the largest `max_results_per_run`. Paused monitors do not
-count. Creating or resuming a monitor over the limit gets `403`; a schedule
-under the shortest interval gets `422`. See
+count. Creating, copying or resuming a monitor over the limit gets `403`; a
+schedule under the shortest interval gets `422`. Some of these errors have a
+[`code`](/get-started/errors#error-body), such as `monitor_limit` or
+`invalid_schedule`. See
 [Rate limits](/get-started/rate-limits#news-api-monitors) for the
 `monitors` fields of `GET /subscription`, and
 [Credits and pricing](/get-started/credits-and-pricing#news-api-monitors) for

@@ -3,6 +3,24 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 29, 2026" description="News API 1.6.2">
+  ## Copy a shared monitor
+
+  - **Copy a monitor**: `POST /monitors/{monitor_id}/copy` makes your own
+    copy of a monitor that is shared with you or public, with its query,
+    schedule, limits and kept results. Copying is free; the copy's runs are
+    charged to your organization. A monitor has `copied_from`, and `shared`
+    with your permission and who shared it. See
+    [Copy a monitor](/news/monitors#copy-a-monitor).
+  - **Error codes for monitors**: some errors of the `/monitors` routes have
+    a `code`, such as `monitor_limit` or `invalid_schedule`, that your code
+    can read. See [Errors](/get-started/errors#error-body).
+  - **Fixed**: in `/articles`, a wildcard after a symbol, such as `?*` or
+    `.*`, is refused with `422`, like a lone `*`. A saved `articles` monitor
+    with such a query now fails: change its query. See
+    [Writing queries](/news/writing-queries#boolean-queries-for-articles).
+</Update>
+
 <Update label="December 19, 2026" description="MCP server 0.7.2">
   ## Search windows in more forms
 
