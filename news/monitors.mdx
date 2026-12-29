@@ -65,7 +65,10 @@ The answer is `201` with the monitor. A new monitor runs at once.
 
 - **`params`**: the query syntax, filters and plan limits are the same as for
   the endpoint. See [Writing queries](/news/writing-queries) and
-  [Filters](/news/filters).
+  [Filters](/news/filters). An `articles` monitor whose `q` `/articles`
+  would refuse, such as a lone `*` or an unclosed bracket or quote, gets
+  `422` when you create or copy it or change its `params`. The message
+  starts with `params.q:`.
 - **`webhook_ids`**: 0 to 5 webhooks you created in the Platform. An inactive
   webhook, or another organization's, gets `403`; an unknown one gets `404`.
 - **`backfill`** (default `false`): the first check is one call for what
@@ -167,8 +170,10 @@ instead of `results`. Requests come with the user agent
 
 When a webhook does not accept a delivery, it is sent again a few times before
 the next run, and each webhook gets only what it did not accept. `400`, `404`
-and `410` answers are not retried. Results are kept in the monitor's results
-either way. After 10 failed runs in a row the monitor is paused with
+and `410` answers are not retried. A webhook whose headers cannot be sent,
+for example a header value with a character such as `€`, is a refused
+delivery: it is not retried, and the other webhooks still get the results.
+Results are kept in the monitor's results either way. After 10 failed runs in a row the monitor is paused with
 `paused_reason: "webhook_failing"`.
 
 ## Read what a monitor found
@@ -241,6 +246,32 @@ Only the creator can delete a monitor or change its webhooks. Someone it is
 shared with sees `webhook_ids` as an empty list. Use `ownership=own` or
 `ownership=shared` on `GET /monitors` to list only yours or only the shared
 ones. A monitor you cannot access gets `404`.
+
+A monitor that is not yours has `shared`, with your `permission` and
+`shared_by_user_id`; `shared` is `null` for a monitor you created.
+
+### Copy a monitor
+
+To run a monitor that is shared with you, or public, as your own, copy it:
+
+```bash
+curl -X POST "https://api.newscatcherapi.com/news-api/monitors/MONITOR_ID/copy" \
+  -H "x-api-key: $NEWSCATCHER_API_KEY"
+```
+
+The answer is `201` with your new monitor. Its `copied_from` is the id of the
+original.
+
+- The copy has the original's name, query, schedule and limits, and the
+  results it kept (the last 100, with a `null` `run_id`). Its webhooks,
+  project and runs are not copied.
+- Copying is free and starts no run. The first run is on the schedule and
+  sends what is new since the original's last check, in one call (an
+  `articles` monitor: at most the 100 newest articles).
+- The copy belongs to you: its runs are charged to your organization, on your
+  plan. A copy over your limit of active monitors, `max_results_per_run` or
+  `limit` gets `403`, and a schedule under your shortest interval gets `422`.
+  The results that came with the copy show only the fields your plan includes.
 
 ## Limits and credits
 

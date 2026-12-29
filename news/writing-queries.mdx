@@ -89,7 +89,8 @@ characters, searched in the fields of
 - Mixing `AND` and `OR` at the same level needs parentheses:
   `Tesla AND (recall OR lawsuit)`. Without them the query is refused with
   `422`.
-- A query that is only a wildcard, such as `*`, is refused with `422`.
+- A query that is only a wildcard, such as `*`, is refused with `422`. A
+  wildcard needs a letter or a digit before it: `?*` or `.*` is refused too.
 
 <Warning>
   A query that is only `NOT` something, such as `NOT Tesla`, is accepted and

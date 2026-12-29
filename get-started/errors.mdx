@@ -35,6 +35,11 @@ The News API and the agent return different error bodies.
     ```
 
     `message` is meant for people: do not parse it. Use `status_code`.
+
+    Some errors of the [`/monitors`](/news/monitors) routes also have `code`,
+    a reason your code can read: `monitor_not_found`, `monitor_limit`,
+    `invalid_schedule`, `max_results_above_plan`, `limit_above_plan` or
+    `sharing_unavailable`. Other errors have no `code`.
   </Tab>
   <Tab title="Agent">
     ```json

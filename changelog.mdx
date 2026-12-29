@@ -3,6 +3,33 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 29, 2026" description="News API 1.7.0">
+  ## Copy a monitor, and query checks on save
+
+  - **Copy a monitor**: `POST /monitors/{monitor_id}/copy` makes your own copy
+    of a monitor that is shared with you or public, with its query, schedule
+    and kept results. Copying is free; the copy's runs are charged to you.
+    Monitors now show `shared` and `copied_from`. See
+    [Copy a monitor](/news/monitors#copy-a-monitor).
+  - **Error codes for monitors**: some errors of the `/monitors` routes have a
+    `code`, such as `monitor_limit` or `invalid_schedule`. See
+    [Errors](/get-started/errors#error-body).
+  - **Query checked on save**: an `articles` monitor whose `q` `/articles`
+    would refuse, such as a lone `*` or an unclosed bracket, gets `422` when
+    you create, copy or edit it. Before, it was saved and every run failed.
+    See [Create a monitor](/news/monitors#create-a-monitor).
+  - **Fixed**: a webhook whose headers cannot be sent no longer makes a
+    monitor charge and send the same articles on every run. That delivery is
+    refused and not retried. See
+    [Webhook deliveries](/news/monitors#webhook-deliveries).
+  - **Fixed**: `?*`, `.*` and similar wildcards in `/articles` queries get
+    `422`, like a lone `*`. See
+    [Writing queries](/news/writing-queries#boolean-queries-for-articles).
+  - **Fixed**: `null` for `page` and `page_size` (`/articles`) or `limit` and
+    `min_newsrooms` (`/search`) means the default. Some invalid input that
+    returned `500`, such as `NaN` in a body, now gets `422`.
+</Update>
+
 <Update label="December 19, 2026" description="MCP server 0.7.2">
   ## Search windows in more forms
 

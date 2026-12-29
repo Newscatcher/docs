@@ -162,6 +162,7 @@
                       "POST /monitors/{monitor_id}/pause",
                       "POST /monitors/{monitor_id}/resume",
                       "POST /monitors/{monitor_id}/run",
+                      "POST /monitors/{monitor_id}/copy",
                       "GET /monitors/{monitor_id}/runs",
                       "GET /monitors/{monitor_id}/results",
                       "POST /monitors/schedule/preview"
