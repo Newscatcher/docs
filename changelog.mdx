@@ -3,6 +3,7 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+
 <Update label="December 29, 2026" description="MCP server 0.7.4">
   ## Every query needs a keyword
 
@@ -19,6 +20,23 @@ description: New features and changes to the News API and the agent.
   - **Query help**: the `list_articles` description, the query syntax guide
     and the plugin's query writing and News API skills say that at least one
     keyword is required.
+</Update>
+
+<Update label="December 28, 2026" description="News API 1.6.2">
+  ## Copy a monitor to your account
+
+  - **Copy a monitor**: `POST /monitors/{monitor_id}/copy` makes your own copy
+    of a monitor that is shared with you or public, with its query, schedule
+    and last 100 results. Copying is free; the copy's runs are charged to your
+    organization, on your plan. See
+    [Copy a monitor](/news/monitors#copy-a-monitor).
+  - **New monitor fields**: `copied_from` is the monitor a copy was made from,
+    and `shared` gives your `permission` on a shared monitor and who shared
+    it. Results that came with a copy have a `null` `run_id`. See
+    [Sharing](/news/monitors#sharing).
+  - **Error codes for monitors**: some errors of the `/monitors` routes now
+    carry a `code`, such as `monitor_limit` or `invalid_schedule`, that your
+    code can check. See [Errors](/get-started/errors#error-body).
 </Update>
 
 <Update label="December 24, 2026" description="MCP server 0.7.3">
