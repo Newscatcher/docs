@@ -65,7 +65,11 @@ The answer is `201` with the monitor. A new monitor runs at once.
 
 - **`params`**: the query syntax, filters and plan limits are the same as for
   the endpoint. See [Writing queries](/news/writing-queries) and
-  [Filters](/news/filters).
+  [Filters](/news/filters). On an `articles` monitor, a `q` that `/articles`
+  would refuse, such as a lone `*`, an unclosed quote or bracket, or `AND`
+  beside `OR` without parentheses, gets `422` with a message that starts with
+  `params.q:`. The same check applies when you change `params` or copy a
+  monitor.
 - **`webhook_ids`**: 0 to 5 webhooks you created in the Platform. An inactive
   webhook, or another organization's, gets `403`; an unknown one gets `404`.
 - **`backfill`** (default `false`): the first check is one call for what
@@ -167,9 +171,11 @@ instead of `results`. Requests come with the user agent
 
 When a webhook does not accept a delivery, it is sent again a few times before
 the next run, and each webhook gets only what it did not accept. `400`, `404`
-and `410` answers are not retried. Results are kept in the monitor's results
-either way. After 10 failed runs in a row the monitor is paused with
-`paused_reason: "webhook_failing"`.
+and `410` answers are not retried, and neither is a webhook whose headers
+cannot be sent, for example a header value with `€`. The other webhooks get
+the results once, and later runs do not charge for or send them again.
+Results are kept in the monitor's results either way. After 10 failed runs in
+a row the monitor is paused with `paused_reason: "webhook_failing"`.
 
 ## Read what a monitor found
 
@@ -179,6 +185,7 @@ either way. After 10 failed runs in a row the monitor is paused with
 | Get one monitor | `GET /monitors/{monitor_id}` |
 | Read the last 100 items it found, by run | `GET /monitors/{monitor_id}/results` |
 | Read its runs | `GET /monitors/{monitor_id}/runs` |
+| Make your own copy | [`POST /monitors/{monitor_id}/copy`](#copy-a-monitor) |
 
 `GET /monitors/{monitor_id}/results` returns `checks`, the latest first. Each
 check has the `run_id`, `delivered_at`, `count` and `items`. A monitor keeps
@@ -280,7 +287,9 @@ original; it is `null` on a monitor that is not a copy.
 Your plan sets how many monitors can be active at once, the shortest time
 between runs and the largest `max_results_per_run`. Paused monitors do not
 count. Creating, resuming or copying a monitor over the limit gets `403`; a
-schedule under the shortest interval gets `422`. See
+schedule under the shortest interval gets `422`. Some of these errors have a
+[`code`](/get-started/errors#error-body), such as `monitor_limit` or
+`invalid_schedule`. See
 [Rate limits](/get-started/rate-limits#news-api-monitors) for the
 `monitors` fields of `GET /subscription`, and
 [Credits and pricing](/get-started/credits-and-pricing#news-api-monitors) for
