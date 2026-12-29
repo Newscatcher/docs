@@ -3,6 +3,19 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 29, 2026" description="Agent 1.29.1">
+  ## Shorter Slack and Teams messages
+
+  - **Slack and Teams webhooks**: a message shows up to 10 results, says how
+    many it left out and links to the run or monitor in the Platform. See
+    [Webhooks](/agent/runs#webhooks).
+  - **Limits for `.xlsx` company lists**: a sheet with more than 20,000 rows
+    or more than 20 MB of data once unpacked gets `413` `file_too_large`.
+    Only the first 256 columns are read. A damaged file gets `422`
+    `invalid_file` instead of `500`. See
+    [Create a list](/agent/company-lists#create-a-list).
+</Update>
+
 <Update label="December 29, 2026" description="News API 1.7.0">
   ## Monitor queries checked on save
 

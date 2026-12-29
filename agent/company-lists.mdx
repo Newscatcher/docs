@@ -37,6 +37,10 @@ curl -X POST "https://api.newscatcherapi.com/agent/companies/lists/from-run/RUN_
 
 - A file can be `.csv`, `.xlsx`, `.json` or `.txt`. Lines that give no company
   come back in `skipped`, with the line number and the reason.
+- An `.xlsx` file is read from its first sheet, up to 256 columns. A sheet
+  with more than 20,000 rows, or more than 20 MB of data once unpacked, gets
+  `413` `file_too_large`. A file that cannot be read gets `422`
+  `invalid_file`.
 - Repeated companies are dropped.
 - When you create a list from JSON, send your own `list_id` (a UUID) to make
   the request safe to retry: the same id returns the same list.
