@@ -284,6 +284,11 @@ sharing in full.
   releases, blogs and opinion. A query you tuned with `search_news` or
   `list_articles` can be saved as it is. A filter that belongs to the other
   kind of monitor is refused before anything is created.
+- **Query checks.** An articles monitor's query follows the `list_articles`
+  rules. When you create a monitor or change its words, a query the search
+  would refuse, such as `*` alone or `AND` beside `OR` without parentheses,
+  is caught and nothing is saved. See
+  [Troubleshooting](#troubleshooting).
 - **Look-back.** A search monitor's check looks back to the check before it,
   so it does not miss news published between checks, and it never sends a
   story twice. By default it looks back 48 hours at most, or the whole gap
@@ -477,6 +482,21 @@ Tool calls cost the same as the API requests behind them. See
     Restart the client after editing its configuration file. A connector added
     in Claude.ai or Claude Desktop needs no restart: open a new chat. If only
     some tools appear, check the `?tools=` parameter on the URL.
+  </Accordion>
+
+  <Accordion title="A list_articles or count_articles query is refused">
+    These tools take a boolean query with upper-case operators: `AND`, `OR`
+    and `NOT`. A space between words, phrases or groups counts as `AND`, and
+    `AND` and `OR` cannot be mixed at one level without parentheses. So
+    `AI OR artificial intelligence` is refused before the search runs: write
+    `AI OR "artificial intelligence"`. Group the rest, as in
+    `(Tesla AND recall) OR "battery fire"`, and close every `(` with a `)`.
+    A lower-case `or` or `and` is searched as a word. A query needs at least
+    one keyword: `*` only ends a word, as in `regulat*`, so `*` alone or in
+    front of a word is refused, with or without filters. Filters only narrow a
+    query. For everything from some sources or countries, use topic words,
+    such as `(economy OR politics OR business)`, with `sources`, `countries`
+    or `languages`. See [Every matching article](/news/articles).
   </Accordion>
 
   <Accordion title="A research run takes long">
