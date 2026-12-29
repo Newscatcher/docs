@@ -102,6 +102,11 @@ you can allowlist them. A `User-Agent` set in the webhook's own headers
 replaces it. Each delivery is added to the webhook's history in the Platform,
 with the response your endpoint returned (up to 4 KB).
 
+A Slack or Microsoft Teams webhook gets one message with up to 10 results,
+or fewer when the message would be too large. The message says how many
+results it left out and ends with a link to the run or monitor in the
+Platform.
+
 With `keep_updated`, the monitor gets the run's `webhook_ids` too. Set
 `keep_updated.webhook_ids` to give it others, or `[]` for none.
 
