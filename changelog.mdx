@@ -3,6 +3,17 @@ title: Changelog
 description: New features and changes to the News API and the agent.
 ---
 
+<Update label="December 30, 2026" description="Agent 1.29.3">
+  ## Fewer Google redirect links in company stories
+
+  - **Fixed**: fewer stories in a companies run link to a Google redirect
+    (`google.com/goto`) instead of the article. The agent now follows these
+    links in web search results, so `url` and `source` point to the
+    article's site. A link the agent cannot follow stays as it is, so no
+    story is lost. See
+    [Story columns](/agent/company-research#story-columns).
+</Update>
+
 <Update label="December 29, 2026" description="Agent 1.29.1">
   ## Shorter Slack and Teams messages
 
