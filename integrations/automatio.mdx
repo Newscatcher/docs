@@ -1,0 +1,41 @@
+---
+title: Automatio
+description: Add the NewsCatcher MCP server to Automatio.
+icon: "/logos/integrations/automatio.svg"
+---
+
+Connect [Automatio](https://automatio.ai) to the NewsCatcher
+[MCP server](/integrations/mcp) to search the news, count articles over time,
+follow one story across newsrooms and run the [agent](/agent/overview) from a
+chat.
+
+## Before you start
+
+- A NewsCatcher [platform](https://platform.newscatcherapi.com) account. Tool
+  calls draw on the same credit balance as the API.
+- An Automatio account.
+
+## Connect
+
+<Steps>
+  <Step title="Add the server">
+    In Automatio, open **Integrations**, select **MCP** and click **Add by
+    URL**. Enter `NewsCatcher` as the name and
+    `https://mcp.newscatcherapi.com/mcp` as the URL. Keep **Sign in with the
+    provider (OAuth)** and click **Save and continue**.
+  </Step>
+  <Step title="Sign in">
+    Sign in to the NewsCatcher platform and click **Authorize**. You return to
+    Automatio, which lists the server's tools. You can choose which ones chats
+    may use.
+  </Step>
+</Steps>
+
+## Check the connection
+
+Start a new chat and ask: "Check my NewsCatcher account." This calls
+`get_account`, which is free, and shows your plan and balance.
+
+See the [tools](/integrations/mcp#tools), [credits](/integrations/mcp#credits),
+[limits](/integrations/mcp#limits) and more
+[troubleshooting](/integrations/mcp#troubleshooting) on the MCP server page.
