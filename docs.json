@@ -97,7 +97,8 @@
                       "integrations/windsurf",
                       "integrations/gemini-cli",
                       "integrations/openclaw",
-                      "integrations/hermes"
+                      "integrations/hermes",
+                      "integrations/automatio"
                     ]
                   },
                   {
